@@ -3,3 +3,5 @@ _reference/
 *.local.*
 Thumbs.db
 .DS_Store
+.env
+REAL/.env
