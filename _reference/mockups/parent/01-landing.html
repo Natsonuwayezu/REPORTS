@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#c0242c">
+    <title>Student Records · Ecole La Fontaine</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../shared/tokens.css">
+    <link rel="stylesheet" href="../shared/base.css">
+    <link rel="stylesheet" href="../shared/components.css">
+    <link rel="stylesheet" href="../shared/layout.css">
+    <style>
+        /* ═══════════════ PAGE-SPECIFIC (this file only) ═══════════════ */
+
+        /* Hero */
+        .land-hero {
+            text-align: center;
+            margin-bottom: var(--sp-6);
+        }
+
+        .land-hero__title {
+            font-family: var(--font-display);
+            font-size: var(--fs-fluid-2xl);
+            font-weight: var(--fw-bold);
+            color: var(--fg-strong);
+            line-height: var(--lh-tight);
+            letter-spacing: var(--tracking-tight);
+            margin-top: var(--sp-2);
+        }
+
+        .land-hero__sub {
+            margin-top: var(--sp-3);
+            font-size: var(--fs-base);
+            color: var(--fg-muted);
+            line-height: var(--lh-loose);
+            max-width: 480px;
+            margin-inline: auto;
+        }
+
+        /* Student card */
+        .student-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--bd-subtle);
+            border-radius: var(--r-xl);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            animation: land-card-in var(--dur-4) var(--ease-out);
+        }
+
+        @keyframes land-card-in {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .student-card__head {
+            padding: var(--sp-5) var(--sp-5) var(--sp-4);
+            border-bottom: 1px solid var(--bd-subtle);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--sp-4);
+        }
+
+        @media (min-width: 480px) {
+            .student-card__head {
+                padding: var(--sp-6) var(--sp-6) var(--sp-5);
+            }
+        }
+
+        .student-card__avatar {
+            width: clamp(56px, 16vw, 72px);
+            height: clamp(56px, 16vw, 72px);
+            flex: 0 0 auto;
+            border-radius: var(--r-lg);
+            background: linear-gradient(135deg, var(--accent-soft), var(--gold-soft));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-weight: var(--fw-black);
+            font-size: clamp(var(--fs-lg), 4vw, var(--fs-xl));
+            color: var(--accent);
+            border: 2px solid var(--bg-surface);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .student-card__meta {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .student-card__name {
+            font-family: var(--font-display);
+            font-size: var(--fs-fluid-xl);
+            font-weight: var(--fw-bold);
+            color: var(--fg-strong);
+            line-height: var(--lh-tight);
+            letter-spacing: var(--tracking-tight);
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .student-card__status {
+            margin-top: var(--sp-2);
+        }
+
+        /* Details grid */
+        .student-card__grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        @media (max-width: 520px) {
+            .student-card__grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .student-card__row {
+            padding: var(--sp-4) var(--sp-5);
+            border-bottom: 1px solid var(--bd-subtle);
+        }
+
+        .student-card__row:nth-child(odd) {
+            border-right: 1px solid var(--bd-subtle);
+        }
+
+        @media (max-width: 520px) {
+            .student-card__row:nth-child(odd) {
+                border-right: none;
+            }
+        }
+
+        .student-card__row:last-child,
+        .student-card__row:nth-last-child(2) {
+            border-bottom: none;
+        }
+
+        .student-card__label {
+            font-size: var(--fs-xs);
+            font-weight: var(--fw-semibold);
+            letter-spacing: var(--tracking-caps);
+            text-transform: uppercase;
+            color: var(--fg-muted);
+            margin-bottom: var(--sp-1);
+        }
+
+        .student-card__value {
+            font-size: var(--fs-base);
+            font-weight: var(--fw-medium);
+            color: var(--fg-strong);
+            overflow-wrap: anywhere;
+        }
+
+        .student-card__value--mono {
+            font-family: var(--font-mono);
+            font-size: var(--fs-sm);
+            letter-spacing: 0.02em;
+        }
+
+        /* Action footer */
+        .student-card__action {
+            padding: var(--sp-5);
+            background: var(--bg-surface-alt);
+            border-top: 1px solid var(--bd-subtle);
+        }
+
+        @media (min-width: 480px) {
+            .student-card__action {
+                padding: var(--sp-5) var(--sp-6);
+            }
+        }
+
+        .student-card__privacy {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--sp-2);
+            margin-top: var(--sp-3);
+            font-size: var(--fs-xs);
+            color: var(--fg-muted);
+            line-height: var(--lh-snug);
+        }
+
+        .student-card__privacy i {
+            color: var(--fg-soft);
+            margin-top: 2px;
+            flex: 0 0 auto;
+        }
+
+        /* Loading -> content transition */
+        .land-loading {
+            display: block;
+        }
+
+        .land-content {
+            display: none;
+        }
+
+        body.land-ready .land-loading {
+            display: none;
+        }
+
+        body.land-ready .land-content {
+            display: block;
+        }
+
+        /* State screens */
+        .state-screen {
+            display: none;
+            text-align: center;
+            padding: var(--sp-9) var(--sp-4) var(--sp-7);
+        }
+
+        .state-screen[data-active="true"] {
+            display: block;
+        }
+
+        .state-screen__icon {
+            width: 72px;
+            height: 72px;
+            border-radius: var(--r-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--sp-5);
+            font-size: 28px;
+            background: var(--bg-surface-alt);
+            color: var(--fg-muted);
+            border: 1px solid var(--bd-subtle);
+        }
+
+        .state-screen__icon--warn {
+            background: var(--warn-soft);
+            color: var(--warn-fg);
+            border-color: transparent;
+        }
+
+        .state-screen__icon--err {
+            background: var(--err-soft);
+            color: var(--err-fg);
+            border-color: transparent;
+        }
+
+        .state-screen__icon--info {
+            background: var(--info-soft);
+            color: var(--info-fg);
+            border-color: transparent;
+        }
+
+        .state-screen__title {
+            font-family: var(--font-display);
+            font-size: var(--fs-fluid-xl);
+            font-weight: var(--fw-bold);
+            color: var(--fg-strong);
+            margin-bottom: var(--sp-2);
+            line-height: var(--lh-tight);
+            letter-spacing: var(--tracking-tight);
+        }
+
+        .state-screen__body {
+            font-size: var(--fs-base);
+            color: var(--fg-muted);
+            line-height: var(--lh-loose);
+            max-width: 440px;
+            margin: 0 auto var(--sp-5);
+        }
+
+        .state-screen__actions {
+            display: flex;
+            gap: var(--sp-2);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Dev panel */
+        .dev-panel {
+            position: fixed;
+            bottom: var(--sp-4);
+            right: var(--sp-4);
+            z-index: var(--z-toast);
+            display: none;
+            flex-direction: column;
+            gap: var(--sp-2);
+            align-items: flex-end;
+        }
+
+        body[data-dev="1"] .dev-panel {
+            display: flex;
+        }
+
+        .dev-panel__toggle {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--r-full);
+            background: var(--fg-strong);
+            color: var(--fg-inverse);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+            cursor: pointer;
+        }
+
+        .dev-panel__body {
+            background: var(--bg-elevated);
+            border: 1px solid var(--bd-base);
+            border-radius: var(--r-md);
+            padding: var(--sp-3);
+            box-shadow: var(--shadow-xl);
+            display: none;
+            max-width: 260px;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .dev-panel[data-open="true"] .dev-panel__body {
+            display: flex;
+        }
+
+        .dev-panel__heading {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--fg-soft);
+            margin-bottom: 2px;
+        }
+
+        .dev-panel button {
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: var(--bg-surface-alt);
+            color: var(--fg-base);
+            border: 1px solid var(--bd-subtle);
+            text-align: left;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .dev-panel button:hover {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .dev-panel button[data-active="true"] {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        /* Print */
+        @media print {
+
+            .elf-topbar,
+            .elf-footer,
+            .dev-panel,
+            .elf-skip,
+            .land-hero__sub {
+                display: none !important;
+            }
+
+            .land-hero__title {
+                font-size: 20pt !important;
+            }
+
+            .student-card {
+                border: 1px solid #999 !important;
+                box-shadow: none !important;
+            }
+
+            .student-card__action {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="elf-page">
+
+    <a href="#main" class="elf-skip">Skip to content</a>
+
+    <div class="elf-app elf-app--parent">
+
+        <div data-elf-topbar data-title="Ecole La Fontaine" data-sub-en="Parent Portal" data-sub-fr="Portail Parent"
+            data-sub-rw="Urubuga rw'Umubyeyi" data-help="18-help.html"></div>
+
+        <main id="main" class="elf-app__main">
+
+            <!-- LOADING -->
+            <div class="land-loading" aria-live="polite" aria-busy="true">
+                <div style="margin-bottom:var(--sp-6)">
+                    <div class="elf-skel elf-skel--title" style="width:50%;margin:0 auto var(--sp-3)"></div>
+                    <div class="elf-skel elf-skel--line" style="width:70%;margin:0 auto"></div>
+                </div>
+                <div class="elf-card elf-card--flush" style="margin-bottom:var(--sp-4)">
+                    <div
+                        style="padding:var(--sp-5);display:flex;gap:var(--sp-4);align-items:center;border-bottom:1px solid var(--bd-subtle)">
+                        <div class="elf-skel elf-skel--circle" style="width:64px;height:64px;flex:0 0 64px"></div>
+                        <div style="flex:1">
+                            <div class="elf-skel elf-skel--title" style="width:60%"></div>
+                            <div class="elf-skel elf-skel--line" style="width:30%;margin-top:8px"></div>
+                        </div>
+                    </div>
+                    <div style="padding:var(--sp-5)">
+                        <div class="elf-skel elf-skel--line" style="width:40%;margin-bottom:12px"></div>
+                        <div class="elf-skel elf-skel--line" style="width:70%;margin-bottom:12px"></div>
+                        <div class="elf-skel elf-skel--line" style="width:55%"></div>
+                    </div>
+                </div>
+                <span class="elf-sr">Loading student information</span>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="land-content">
+
+                <div class="state-screen" id="state-paused" role="alert" aria-live="assertive">
+                    <div class="state-screen__icon state-screen__icon--warn"><i class="fa-solid fa-clock"
+                            aria-hidden="true"></i></div>
+                    <h2 class="state-screen__title">
+                        <span data-lang="en">Temporarily unavailable</span>
+                        <span data-lang="fr" hidden>Temporairement indisponible</span>
+                        <span data-lang="rw" hidden>Ntibishoboka muri aka kanya</span>
+                    </h2>
+                    <p class="state-screen__body" id="state-paused-msg">
+                        <span data-lang="en">The portal is paused for a short time. Please try again later.</span>
+                        <span data-lang="fr" hidden>Le portail est temporairement suspendu. Veuillez réessayer plus
+                            tard.</span>
+                        <span data-lang="rw" hidden>Urubuga ntiruboneka muri aka kanya. Ongera ugerageze nyuma.</span>
+                    </p>
+                </div>
+
+                <div class="state-screen" id="state-not-found" role="alert" aria-live="assertive">
+                    <div class="state-screen__icon state-screen__icon--err"><i class="fa-solid fa-link-slash"
+                            aria-hidden="true"></i></div>
+                    <h2 class="state-screen__title">
+                        <span data-lang="en">Link not recognised</span>
+                        <span data-lang="fr" hidden>Lien non reconnu</span>
+                        <span data-lang="rw" hidden>Ihuza ntiramenyekanye</span>
+                    </h2>
+                    <p class="state-screen__body">
+                        <span data-lang="en">This QR code could not be found. Please check the booklet or contact the
+                            school office.</span>
+                        <span data-lang="fr" hidden>Ce code QR est introuvable. Vérifiez le livret ou contactez le
+                            secrétariat.</span>
+                        <span data-lang="rw" hidden>Iyi kode QR ntiyabonetse. Reba mu gatabo k'indangamanota cyangwa uvugane n'ibiro by'ishuri.</span>
+                    </p>
+                </div>
+
+                <div class="state-screen" id="state-inactive" role="alert" aria-live="assertive">
+                    <div class="state-screen__icon state-screen__icon--info"><i class="fa-solid fa-user-clock"
+                            aria-hidden="true"></i></div>
+                    <h2 class="state-screen__title">
+                        <span data-lang="en">Student record is inactive</span>
+                        <span data-lang="fr" hidden>Dossier de l'élève inactif</span>
+                        <span data-lang="rw" hidden>Dosiye y'umunyeshuri ntigikora</span>
+                    </h2>
+                    <p class="state-screen__body">
+                        <span data-lang="en">This record is no longer active. Please contact the school office for more
+                            information.</span>
+                        <span data-lang="fr" hidden>Ce dossier n'est plus actif. Veuillez contacter le secrétariat pour
+                            plus d'informations.</span>
+                        <span data-lang="rw" hidden>Iyi dosiye ntigikora. Saba ibisobanuro birambuye ku biro by'ishuri.</span>
+                    </p>
+                </div>
+
+                <div class="state-screen" id="state-unavailable" role="alert" aria-live="assertive">
+                    <div class="state-screen__icon state-screen__icon--info"><i class="fa-solid fa-lock"
+                            aria-hidden="true"></i></div>
+                    <h2 class="state-screen__title">
+                        <span data-lang="en">Records not available</span>
+                        <span data-lang="fr" hidden>Dossiers indisponibles</span>
+                        <span data-lang="rw" hidden>Dosiye ntiziboneka</span>
+                    </h2>
+                    <p class="state-screen__body">
+                        <span data-lang="en">Results for this student are not available at the moment. Please contact
+                            the school office.</span>
+                        <span data-lang="fr" hidden>Les résultats de cet élève ne sont pas disponibles pour le moment.
+                            Veuillez contacter le secrétariat.</span>
+                        <span data-lang="rw" hidden>Amanota y'uyu munyeshuri ntaraboneka. Vugana n'ibiro by'ishuri.</span>
+                    </p>
+                </div>
+
+                <div class="state-screen" id="state-network" role="alert" aria-live="assertive">
+                    <div class="state-screen__icon state-screen__icon--err"><i class="fa-solid fa-wifi"
+                            aria-hidden="true"></i></div>
+                    <h2 class="state-screen__title">
+                        <span data-lang="en">Cannot connect</span>
+                        <span data-lang="fr" hidden>Connexion impossible</span>
+                        <span data-lang="rw" hidden>Ntibishobotse guhuza</span>
+                    </h2>
+                    <p class="state-screen__body">
+                        <span data-lang="en">Please check your internet connection and try again.</span>
+                        <span data-lang="fr" hidden>Vérifiez votre connexion internet et réessayez.</span>
+                        <span data-lang="rw" hidden>Reba niba internet ihari, hanyuma wongere ugerageze.</span>
+                    </p>
+                    <div class="state-screen__actions">
+                        <button class="elf-btn elf-btn--secondary" onclick="location.reload()">
+                            <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+                            <span data-lang="en">Retry</span>
+                            <span data-lang="fr" hidden>Réessayer</span>
+                            <span data-lang="rw" hidden>Ongera ugerageze</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="state-screen" id="state-server" role="alert" aria-live="assertive">
+                    <div class="state-screen__icon state-screen__icon--err"><i class="fa-solid fa-triangle-exclamation"
+                            aria-hidden="true"></i></div>
+                    <h2 class="state-screen__title">
+                        <span data-lang="en">Something went wrong</span>
+                        <span data-lang="fr" hidden>Une erreur est survenue</span>
+                        <span data-lang="rw" hidden>Habaye ikibazo</span>
+                    </h2>
+                    <p class="state-screen__body">
+                        <span data-lang="en">The server is having trouble right now. Please try again in a
+                            moment.</span>
+                        <span data-lang="fr" hidden>Le serveur rencontre un problème. Veuillez réessayer dans un
+                            instant.</span>
+                        <span data-lang="rw" hidden>Seriveri ifite ikibazo muri aka kanya. Ongera ugerageze nyuma y'akanya.</span>
+                    </p>
+                    <div class="state-screen__actions">
+                        <button class="elf-btn elf-btn--secondary" onclick="location.reload()">
+                            <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+                            <span data-lang="en">Retry</span>
+                            <span data-lang="fr" hidden>Réessayer</span>
+                            <span data-lang="rw" hidden>Ongera ugerageze</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- MAIN STUDENT CARD -->
+                <section class="student-card" id="student-card" aria-labelledby="student-name">
+                    <div class="student-card__head">
+                        <div class="student-card__avatar" aria-hidden="true" id="student-initials">HE</div>
+                        <div class="student-card__meta">
+                            <div class="elf-eyebrow">
+                                <span data-lang="en">Student</span>
+                                <span data-lang="fr" hidden>Élève</span>
+                                <span data-lang="rw" hidden>Umunyeshuri</span>
+                            </div>
+                            <h2 class="student-card__name" id="student-name" style="margin-top:var(--sp-1)">HABIMANA
+                                Eric</h2>
+                            <div class="student-card__status" id="student-status-wrap">
+                                <span class="elf-chip elf-chip--ok">
+                                    <span class="elf-chip__dot" aria-hidden="true"></span>
+                                    <span id="student-status-label">
+                                        <span data-lang="en">Active</span>
+                                        <span data-lang="fr" hidden>Actif</span>
+                                        <span data-lang="rw" hidden>Aracyakora</span>
+                                    </span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="student-card__grid">
+                        <div class="student-card__row">
+                            <div class="student-card__label">
+                                <span data-lang="en">Class</span>
+                                <span data-lang="fr" hidden>Classe</span>
+                                <span data-lang="rw" hidden>Icyiciro</span>
+                            </div>
+                            <div class="student-card__value" id="student-class">Primary 4A</div>
+                        </div>
+                        <div class="student-card__row">
+                            <div class="student-card__label">
+                                <span data-lang="en">Student code</span>
+                                <span data-lang="fr" hidden>Code élève</span>
+                                <span data-lang="rw" hidden>Nimero iranga umunyeshuri</span>
+                            </div>
+                            <div class="student-card__value student-card__value--mono" id="student-code">ELF-2026-0148
+                            </div>
+                        </div>
+                        <div class="student-card__row">
+                            <div class="student-card__label">
+                                <span data-lang="en">Date of birth</span>
+                                <span data-lang="fr" hidden>Date de naissance</span>
+                                <span data-lang="rw" hidden>Itariki y'amavuko</span>
+                            </div>
+                            <div class="student-card__value" id="student-dob">14 March 2016</div>
+                        </div>
+                        <div class="student-card__row">
+                            <div class="student-card__label">
+                                <span data-lang="en">Place of birth</span>
+                                <span data-lang="fr" hidden>Lieu de naissance</span>
+                                <span data-lang="rw" hidden>Aho yavukiye</span>
+                            </div>
+                            <div class="student-card__value" id="student-birthplace">Rubavu</div>
+                        </div>
+                        <div class="student-card__row">
+                            <div class="student-card__label">
+                                <span data-lang="en">Nationality</span>
+                                <span data-lang="fr" hidden>Nationalité</span>
+                                <span data-lang="rw" hidden>Ubwenegihugu</span>
+                            </div>
+                            <div class="student-card__value" id="student-nationality">Rwandan</div>
+                        </div>
+                        <div class="student-card__row">
+                            <div class="student-card__label">
+                                <span data-lang="en">Gender</span>
+                                <span data-lang="fr" hidden>Sexe</span>
+                                <span data-lang="rw" hidden>Igitsina</span>
+                            </div>
+                            <div class="student-card__value" id="student-gender">Male</div>
+                        </div>
+                    </div>
+
+                    <div class="student-card__action">
+                        <a href="02-pin.html" class="elf-btn elf-btn--primary elf-btn--xl elf-btn--full"
+                            id="btn-view-records">
+                            <span data-lang="en">View records</span>
+                            <span data-lang="fr" hidden>Voir les résultats</span>
+                            <span data-lang="rw" hidden>Reba amanota</span>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <div class="student-card__privacy">
+                            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                            <span>
+                                <span data-lang="en">This link is personal. Do not share it.</span>
+                                <span data-lang="fr" hidden>Ce lien est personnel. Ne le partagez pas.</span>
+                                <span data-lang="rw" hidden>Iri huza ni iry'umuntu ku giti cye. Nturiha abandi.</span>
+                            </span>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <footer class="elf-footer">
+            <span data-lang="en">© 2026 Ecole La Fontaine · Rubavu, Rwanda</span>
+            <span data-lang="fr" hidden>© 2026 Ecole La Fontaine · Rubavu, Rwanda</span>
+            <span data-lang="rw" hidden>© 2026 Ecole La Fontaine · Rubavu, Rwanda</span>
+        </footer>
+    </div>
+
+    <div class="dev-panel" id="dev-panel" data-open="false">
+        <div class="dev-panel__body">
+            <div class="dev-panel__heading">Preview state</div>
+            <button data-state="ok">ok · student card</button>
+            <button data-state="paused">paused</button>
+            <button data-state="not_found">not_found</button>
+            <button data-state="inactive">inactive</button>
+            <button data-state="unavailable">records unavailable</button>
+            <button data-state="network_error">network error</button>
+            <button data-state="server_error">server error</button>
+        </div>
+        <div class="dev-panel__toggle" role="button" tabindex="0"
+            onclick="this.parentElement.dataset.open = this.parentElement.dataset.open === 'true' ? 'false' : 'true'"
+            aria-label="Toggle dev panel">
+            <i class="fa-solid fa-bug" aria-hidden="true"></i>
+        </div>
+    </div>
+
+    <script src="../shared/mock.js"></script>
+    <script>
+        /* ═══════════════════════════════════════════════════════════════════
+           MOCK DATA — change these values and reload to see different results
+           ═══════════════════════════════════════════════════════════════════ */
+        const MOCK = {
+            // 'ok' | 'paused' | 'not_found' | 'inactive' | 'unavailable' | 'network_error' | 'server_error'
+            state: 'ok',
+            paused_message: null,
+            student: {
+                name: 'NKURUNZIZA Jean-Baptiste-Marie',
+                class_name: 'Primary 4A',
+                student_code: 'ELF-2026-0148',
+                status: 'Active',
+                gender: 'M',
+                date_of_birth: '2016-03-14',
+                birthplace: 'Rubavu',
+                nationality: 'Rwandan'
+            },
+            pin_enabled: false,
+            records_available: true
+        };
+
+        /* Local i18n for dynamic values (names can stay as-is) */
+        const I18N = {
+            male: { en: 'Male', fr: 'Masculin', rw: 'Gabo' },
+            female: { en: 'Female', fr: 'Féminin', rw: 'Gore' },
+            active: { en: 'Active', fr: 'Actif', rw: 'Aracyakora' },
+            inactive: { en: 'Inactive', fr: 'Inactif', rw: 'Ntikora' },
+            graduated: { en: 'Graduated', fr: 'Diplômé', rw: 'Yarangije' }
+        };
+
+        function lang() {
+            return document.documentElement.getAttribute('lang') || 'en';
+        }
+
+        function formatDate(iso) {
+            if (!iso) return '—';
+            const d = new Date(iso + 'T00:00:00');
+            const locales = { en: 'en-GB', fr: 'fr-FR', rw: 'en-GB' };
+            return d.toLocaleDateString(locales[lang()] || 'en-GB', {
+                day: 'numeric', month: 'long', year: 'numeric'
+            });
+        }
+
+        function initials(name) {
+            return name.split(' ').filter(Boolean).slice(0, 2)
+                .map(w => w[0]).join('').toUpperCase();
+        }
+
+        function statusChipClass(status) {
+            const s = status.toLowerCase();
+            if (s === 'active') return 'elf-chip--ok';
+            if (s === 'inactive') return 'elf-chip--err';
+            if (s === 'graduated') return 'elf-chip--info';
+            return 'elf-chip--neutral';
+        }
+
+        function renderStudent() {
+            const s = MOCK.student;
+            document.getElementById('student-name').textContent = s.name;
+            document.getElementById('student-initials').textContent = initials(s.name);
+            document.getElementById('student-class').textContent = s.class_name;
+            document.getElementById('student-code').textContent = s.student_code;
+            document.getElementById('student-dob').textContent = formatDate(s.date_of_birth);
+            document.getElementById('student-birthplace').textContent = s.birthplace || '—';
+            document.getElementById('student-nationality').textContent = s.nationality || '—';
+            document.getElementById('student-gender').textContent =
+                I18N[s.gender === 'M' ? 'male' : 'female'][lang()] || '—';
+
+            const chip = document.getElementById('student-status-wrap').querySelector('.elf-chip');
+            chip.className = 'elf-chip ' + statusChipClass(s.status);
+            const label = document.getElementById('student-status-label');
+            const key = s.status.toLowerCase();
+            const t = I18N[key] || { en: s.status };
+            label.innerHTML =
+                '<span data-lang="en"' + (lang() === 'en' ? '' : ' hidden') + '>' + (t.en || s.status) + '</span>' +
+                '<span data-lang="fr"' + (lang() === 'fr' ? '' : ' hidden') + '>' + (t.fr || t.en || s.status) + '</span>' +
+                '<span data-lang="rw"' + (lang() === 'rw' ? '' : ' hidden') + '>' + (t.rw || t.en || s.status) + '</span>';
+        }
+
+        function showState(name) {
+            document.querySelectorAll('.state-screen').forEach(el => el.dataset.active = 'false');
+            const card = document.getElementById('student-card');
+            card.style.display = 'none';
+
+            if (name === 'ok') {
+                if (!MOCK.records_available) {
+                    showState('unavailable');
+                    return;
+                }
+                card.style.display = '';
+                renderStudent();
+                return;
+            }
+
+            const map = {
+                paused: 'state-paused',
+                not_found: 'state-not-found',
+                inactive: 'state-inactive',
+                unavailable: 'state-unavailable',
+                network_error: 'state-network',
+                server_error: 'state-server'
+            };
+            const target = document.getElementById(map[name] || 'state-not-found');
+            if (!target) return;
+            target.dataset.active = 'true';
+
+            if (name === 'paused' && MOCK.paused_message) {
+                const el = document.getElementById('state-paused-msg');
+                const l = lang();
+                el.innerHTML = '<span>' + (MOCK.paused_message[l] || MOCK.paused_message.en || '') + '</span>';
+            }
+        }
+
+        /* ── Boot ───────────────────────────────────────────────────── */
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(location.search);
+            if (params.get('state')) MOCK.state = params.get('state');
+            if (params.get('pin') === '1') MOCK.pin_enabled = true;
+            if (params.get('dev') === '1') document.body.dataset.dev = '1';
+
+            setTimeout(() => {
+                document.body.classList.add('land-ready');
+                showState(MOCK.state);
+            }, 900);
+
+            window.addEventListener('elf:lang', () => {
+                if (document.body.classList.contains('land-ready')) {
+                    renderStudent();
+                    showState(MOCK.state);
+                }
+            });
+
+            document.querySelectorAll('.dev-panel button[data-state]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    MOCK.state = btn.dataset.state;
+                    document.querySelectorAll('.dev-panel button[data-state]').forEach(b => b.dataset.active = 'false');
+                    btn.dataset.active = 'true';
+                    showState(MOCK.state);
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

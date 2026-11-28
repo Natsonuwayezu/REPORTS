@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-build="mockup">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#96131B">
+    <title>Amakuru arambuye y'umwaka · Ecole La Fontaine</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../shared/tokens.css">
+    <link rel="stylesheet" href="../shared/base.css">
+    <link rel="stylesheet" href="../shared/components.css">
+    <link rel="stylesheet" href="../shared/layout.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ═══════════════════════════════════════════════════════════════════
+           PAGE-SPECIFIC — details page (Report document style)
+           ═══════════════════════════════════════════════════════════════════ */
+
+        body.elf-page {
+            display: block;
+            padding: 0;
+            background: var(--bg-page);
+            min-height: 100vh;
+        }
+
+        /* Break out of the parent portal's 680px width limit */
+        .elf-app__main {
+            padding-top: var(--sp-4);
+            padding-bottom: var(--sp-6);
+            max-width: 100% !important;
+        }
+
+        .details-page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 var(--sp-3);
+        }
+
+        /* Action bar */
+        .details-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--sp-2);
+            margin-bottom: var(--sp-4);
+            align-items: center;
+        }
+
+        .details-actions__spacer {
+            flex: 1;
+        }
+
+        @media (max-width: 520px) {
+            .details-actions .elf-btn {
+                flex: 1 1 auto;
+            }
+
+            .details-actions__spacer {
+                display: none;
+            }
+        }
+
+        /* ── THE BIG CARD (THE CANVAS) ── */
+        .preview-scaler {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 10px 0;
+            overflow: hidden;
+        }
+
+        .preview-box {
+            box-sizing: border-box;
+            background: #ffffff;
+            width: 297mm;
+            /* Landscape A4 width */
+            min-height: 210mm;
+            box-shadow: 0 2px 8px rgba(15, 31, 61, 0.08);
+            border: 1px solid #d7dce3;
+            border-radius: 3px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            padding: 1.27cm;
+            flex-shrink: 0;
+            transform-origin: top center;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .glowing-card {
+            box-sizing: border-box;
+            flex: 1;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 3px;
+            box-shadow: none;
+            border: 1px solid #aeb7c2;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 0.4cm;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .sheet-inner {
+            padding: 10px 16px 0 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        /* ── THEME SUPPORT ── */
+        [data-theme="dark"] .preview-box {
+            background: #12203a;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        [data-theme="dark"] .glowing-card {
+            background: #12203a;
+            border-color: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        /* ── HEADER ── */
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding-bottom: 6px;
+        }
+
+        .header-logo-box {
+            width: 60px;
+            height: 60px;
+            background: #f8f9fa;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        [data-theme="dark"] .header-logo-box {
+            background: #1a2c49;
+            border-color: #2a4066;
+            color: #94a3b8;
+        }
+
+        .header-logo-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .header-logo-box {
+            flex: 0 0 60px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 15px;
+            letter-spacing: .04em;
+            color: #96131B;
+        }
+
+        .school-title-block {
+            text-align: center;
+        }
+
+        .school-name {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+            color: #000;
+            line-height: 1.1;
+            margin: 0;
+        }
+
+        [data-theme="dark"] .school-name {
+            color: #f2f5fa;
+        }
+
+        .school-motto {
+            font-size: 12px;
+            font-style: italic;
+            font-weight: 700;
+            color: #666;
+            letter-spacing: 2px;
+            margin: 1px 0 2px 0;
+        }
+
+        [data-theme="dark"] .school-motto {
+            color: #96a3ba;
+        }
+
+        .school-location {
+            font-size: 13px;
+            font-weight: 700;
+            color: #111;
+        }
+
+        [data-theme="dark"] .school-location {
+            color: #d6deea;
+        }
+
+        .crimson-rule {
+            width: 100%;
+            height: 2.5px;
+            background-color: #96131B;
+            border-radius: 2px;
+        }
+
+        .report-main-title {
+            text-align: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            padding: 4px 0;
+            color: #000;
+        }
+
+        [data-theme="dark"] .report-main-title {
+            color: #f2f5fa;
+        }
+
+        .report-term-subtitle {
+            text-align: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            padding: 2px 0 6px 0;
+            color: #000;
+        }
+
+        [data-theme="dark"] .report-term-subtitle {
+            color: #d6deea;
+        }
+
+        /* ── STUDENT BOX ── */
+        .student-box {
+            border: 1.5px solid #222;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        [data-theme="dark"] .student-box {
+            border-color: #3a5480;
+        }
+
+        .student-table {
+            box-sizing: border-box;
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        .student-table td {
+            padding: 4px 10px;
+            font-size: 12px;
+            color: #000;
+            border-bottom: 1.2px solid #222;
+            border-right: 1.2px solid #222;
+        }
+
+        [data-theme="dark"] .student-table td {
+            color: #f2f5fa;
+            border-color: #3a5480;
+        }
+
+        .student-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .student-table td:last-child {
+            border-right: none;
+        }
+
+        .field-label {
+            font-weight: 800;
+            margin-right: 4px;
+            color: #111;
+        }
+
+        [data-theme="dark"] .field-label {
+            color: #d6deea;
+        }
+
+        .field-value {
+            font-weight: 600;
+        }
+
+        /* ── NOTE BOX ── */
+        .details-note {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--sp-2);
+            padding: 8px 12px;
+            background: #fefce8;
+            border: 1px solid #fde68a;
+            border-left: 4px solid #d9a521;
+            border-radius: 6px;
+            font-size: 11px;
+            color: #422006;
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+
+        [data-theme="dark"] .details-note {
+            background: rgba(232, 183, 59, 0.1);
+            border-color: rgba(232, 183, 59, 0.3);
+            border-left-color: #e8b73b;
+            color: #fdfaf0;
+        }
+
+        .details-note i {
+            color: #a16207;
+            margin-top: 1px;
+            flex: 0 0 auto;
+        }
+
+        [data-theme="dark"] .details-note i {
+            color: #e8b73b;
+        }
+
+        /* ── TABLE (FIXED ALIGNMENT) ── */
+        .details-table-wrap {
+            box-sizing: border-box;
+            width: 100%;
+            border: 1.5px solid #222;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        [data-theme="dark"] .details-table-wrap {
+            border-color: #3a5480;
+        }
+
+        .details-table {
+            box-sizing: border-box;
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10.5px;
+            line-height: 1.35;
+            table-layout: fixed;
+        }
+
+        /* Lock the column widths */
+        .details-table th:nth-child(1) {
+            width: 20%;
+        }
+
+        /* Subject */
+        .details-table th:nth-child(2) {
+            width: 17%;
+        }
+
+        /* Year/Term */
+        .details-table th:nth-child(3) {
+            width: 27%;
+        }
+
+        /* Assessment */
+        .details-table th:nth-child(4) {
+            width: 18%;
+        }
+
+        /* Marks */
+        .details-table th:nth-child(5) {
+            width: 18%;
+        }
+
+        /* Rank */
+
+        .details-table th,
+        .details-table td {
+            box-sizing: border-box;
+            min-width: 0;
+            overflow-wrap: anywhere;
+            padding: 6px 7px;
+            text-align: left;
+            vertical-align: middle;
+            border-bottom: 1px solid #cbd5e1;
+            border-right: 1px solid #cbd5e1;
+            word-wrap: break-word;
+        }
+
+        [data-theme="dark"] .details-table th,
+        [data-theme="dark"] .details-table td {
+            border-color: #2a4066;
+        }
+
+        .details-table thead th {
+            background: #96131B;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            text-align: center;
+            padding: 8px 6px;
+            border-color: #96131B;
+            border-bottom: 1.5px solid #222;
+        }
+
+        .details-table th:last-child,
+        .details-table td:last-child {
+            border-right: none;
+        }
+
+        .details-table td.details-num {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .details-table td.details-center {
+            text-align: center;
+        }
+
+        /* ── SUBJECT ROW COLOURS ── */
+        .details-row td {
+            transition: background 0.2s;
+        }
+
+        .details-row.absent td {
+            opacity: 0.6;
+        }
+
+        .details-row td.mark-fail {
+            color: #b3261e;
+            font-weight: 800;
+        }
+
+        [data-theme="dark"] .details-row td.mark-fail {
+            color: #f0645c;
+        }
+
+        /* Light Theme Backgrounds */
+        .details-subj-bg--1 {
+            background: #edf3f8 !important;
+            color: #29465e !important;
+        }
+
+        .details-subj-bg--2 {
+            background: #f8eeee !important;
+            color: #7c3038 !important;
+        }
+
+        .details-subj-bg--3 {
+            background: #edf5ef !important;
+            color: #315b43 !important;
+        }
+
+        .details-subj-bg--4 {
+            background: #f8f3e8 !important;
+            color: #72552c !important;
+        }
+
+        .details-subj-bg--5 {
+            background: #f0eef6 !important;
+            color: #55456f !important;
+        }
+
+        .details-subj-bg--6 {
+            background: #f7f0e9 !important;
+            color: #76513a !important;
+        }
+
+        .details-subj-bg--7 {
+            background: #edf4f2 !important;
+            color: #315b56 !important;
+        }
+
+        .details-subj-bg--8 {
+            background: #f5eef5 !important;
+            color: #69466c !important;
+        }
+
+        /* Dark Theme Backgrounds */
+        [data-theme="dark"] .details-subj-bg--1 {
+            background: rgba(111, 153, 180, 0.16) !important;
+            color: #7dd3fc !important;
+        }
+
+        [data-theme="dark"] .details-subj-bg--2 {
+            background: rgba(174, 105, 113, 0.16) !important;
+            color: #fda4af !important;
+        }
+
+        [data-theme="dark"] .details-subj-bg--3 {
+            background: rgba(105, 151, 120, 0.16) !important;
+            color: #6ee7b7 !important;
+        }
+
+        [data-theme="dark"] .details-subj-bg--4 {
+            background: rgba(174, 143, 91, 0.16) !important;
+            color: #fcd34d !important;
+        }
+
+        [data-theme="dark"] .details-subj-bg--5 {
+            background: rgba(137, 121, 164, 0.16) !important;
+            color: #c4b5fd !important;
+        }
+
+        [data-theme="dark"] .details-subj-bg--6 {
+            background: rgba(172, 126, 99, 0.16) !important;
+            color: #fdba74 !important;
+        }
+
+        [data-theme="dark"] .details-subj-bg--7 {
+            background: rgba(103, 151, 145, 0.16) !important;
+            color: #5eead4 !important;
+        }
+
+        [data-theme="dark"] .details-subj-bg--8 {
+            background: rgba(157, 119, 157, 0.16) !important;
+            color: #f0abfc !important;
+        }
+
+        .subject-name-cell {
+            font-weight: 800;
+            font-size: 11.5px;
+        }
+
+        /* ── TOTAL ROW ── */
+        .details-total-row td {
+            background: #f1f5f9 !important;
+            color: #0f1f3d !important;
+            font-weight: 800;
+            border-top: 1.5px solid #222 !important;
+        }
+
+        [data-theme="dark"] .details-total-row td {
+            background: #1e3255 !important;
+            color: #f2f5fa !important;
+            border-top-color: #3a5480 !important;
+        }
+
+        /* ── OVERALL TOTAL: restrained, formal report styling ── */
+        .overall-box {
+            box-sizing: border-box;
+            display: grid;
+            grid-template-columns: minmax(150px, 34%) 1fr;
+            border: 1px solid #b8a99a;
+            border-left: 3px solid #96131B;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 14px 0 16px;
+            background: #fbfaf7;
+        }
+
+        [data-theme="dark"] .overall-box {
+            border-color: #b8a99a;
+            border-left-color: #96131B;
+        }
+
+        .overall-label {
+            background: #f1eee8;
+            color: #5b1820;
+            padding: 11px 15px;
+            font-weight: 700;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            display: flex;
+            align-items: center;
+            border-right: 1px solid #d8cec2;
+        }
+
+        [data-theme="dark"] .overall-label {
+            background: #f1eee8;
+            color: #5b1820;
+        }
+
+        .overall-value {
+            background: #fbfaf7;
+            color: #17263d;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-weight: 700;
+            font-size: 17px;
+            letter-spacing: 0.02em;
+        }
+
+        [data-theme="dark"] .overall-value {
+            background: #fbfaf7;
+            color: #17263d;
+        }
+
+        .overall-value span {
+            white-space: nowrap;
+        }
+
+        .overall-value .divider {
+            color: #cbd5e1;
+            font-weight: 400;
+            margin: 0 4px;
+        }
+
+        [data-theme="dark"] .overall-value .divider {
+            color: #3a5480;
+        }
+
+        /* ── OUTSIDE FOOTER ── */
+        .print-page-frame {
+            display: none;
+        }
+
+        .outside-footer {
+            width: 100%;
+            padding-top: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        body[data-state-active="true"] .outside-footer {
+            display: none !important;
+        }
+
+        .footer-motto {
+            font-size: 12px;
+            font-weight: bold;
+            font-style: italic;
+            color: #333;
+            white-space: nowrap;
+        }
+
+        [data-theme="dark"] .footer-motto {
+            color: #96a3ba;
+        }
+
+        .footer-contacts {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            white-space: normal;
+            font-size: 9px;
+            line-height: 1.5;
+            color: #000;
+            font-weight: 600;
+            width: 100%;
+            flex-wrap: wrap;
+            gap: 4px 6px;
+            text-align: center;
+        }
+
+        [data-theme="dark"] .footer-contacts {
+            color: #d6deea;
+        }
+
+        .footer-contacts span {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            min-width: 0;
+            white-space: nowrap;
+            overflow-wrap: normal;
+            flex-shrink: 0;
+        }
+
+        .footer-contacts i {
+            font-size: 11px;
+            color: #96131B;
+            flex-shrink: 0;
+        }
+
+        [data-theme="dark"] .footer-contacts i {
+            color: #e34a52;
+        }
+
+        .separator {
+            color: #888;
+            font-weight: normal;
+            margin: 0 3px;
+            flex-shrink: 0;
+        }
+
+
+        @media screen and (max-width: 640px) {
+            .details-page { padding-inline: 0; }
+            .preview-scaler { padding: 6px 0; }
+            .student-table td { padding: 5px 6px; overflow-wrap: anywhere; }
+            .field-label, .field-value { overflow-wrap: anywhere; }
+            .details-table th, .details-table td { padding: 5px 4px; }
+            .details-table thead th { font-size: 9px; letter-spacing: 0; }
+            .subject-name-cell { font-size: 10px; }
+            .overall-value { gap: 8px; padding: 9px 8px; font-size: 14px; flex-wrap: wrap; }
+            .footer-motto { white-space: normal; text-align: center; }
+        }
+
+        /* ── STATE SCREENS & SPINNER ── */
+        .details-loading {
+            padding: var(--sp-8) var(--sp-4);
+            text-align: center;
+        }
+
+        .details-loading__spinner {
+            width: 36px;
+            height: 36px;
+            margin: 0 auto var(--sp-3);
+            border-radius: 50%;
+            border: 3px solid var(--accent-soft);
+            border-top-color: var(--accent);
+            animation: details-spin 0.8s linear infinite;
+        }
+
+        @keyframes details-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .details-loading__spinner {
+                animation-duration: 2s;
+            }
+        }
+
+        .details-loading__label {
+            font-size: var(--fs-sm);
+            color: var(--fg-muted);
+        }
+
+        .state-screen {
+            display: none;
+            text-align: center;
+            padding: var(--sp-9) var(--sp-4) var(--sp-7);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .state-screen[data-active="true"] {
+            display: block;
+        }
+
+        .state-screen__icon {
+            width: 72px;
+            height: 72px;
+            border-radius: var(--r-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--sp-5);
+            font-size: 28px;
+            background: var(--bg-surface-alt);
+            color: var(--fg-muted);
+            border: 1px solid var(--bd-subtle);
+        }
+
+        .state-screen__icon--warn {
+            background: var(--warn-soft);
+            color: var(--warn-fg);
+            border-color: transparent;
+        }
+
+        .state-screen__icon--err {
+            background: var(--err-soft);
+            color: var(--err-fg);
+            border-color: transparent;
+        }
+
+        .state-screen__icon--info {
+            background: var(--info-soft);
+            color: var(--info-fg);
+            border-color: transparent;
+        }
+
+        .state-screen__title {
+            font-family: var(--font-display);
+            font-size: var(--fs-fluid-xl);
+            font-weight: var(--fw-bold);
+            color: var(--fg-strong);
+            margin-bottom: var(--sp-2);
+            line-height: var(--lh-tight);
+            letter-spacing: var(--tracking-tight);
+        }
+
+        .state-screen__body {
+            font-size: var(--fs-base);
+            color: var(--fg-muted);
+            line-height: var(--lh-loose);
+            max-width: 440px;
+            margin: 0 auto var(--sp-5);
+        }
+
+        .state-screen__actions {
+            display: flex;
+            gap: var(--sp-2);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        body[data-state-active="true"] .elf-footer {
+            display: none;
+        }
+
+        /* Dev panel */
+        .dev-panel {
+            position: fixed;
+            bottom: var(--sp-4);
+            right: var(--sp-4);
+            z-index: var(--z-toast);
+            display: none;
+            flex-direction: column;
+            gap: var(--sp-2);
+            align-items: flex-end;
+        }
+
+        html[data-build="mockup"] body[data-dev="1"] .dev-panel {
+            display: flex;
+        }
+
+        .dev-panel__toggle {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--r-full);
+            background: var(--fg-strong);
+            color: var(--fg-inverse);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+            cursor: pointer;
+        }
+
+        .dev-panel__body {
+            background: var(--bg-elevated);
+            border: 1px solid var(--bd-base);
+            border-radius: var(--r-md);
+            padding: var(--sp-3);
+            box-shadow: var(--shadow-xl);
+            display: none;
+            max-width: 280px;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .dev-panel[data-open="true"] .dev-panel__body {
+            display: flex;
+        }
+
+        .dev-panel__heading {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--fg-soft);
+            margin-bottom: 2px;
+        }
+
+        .dev-panel button {
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: var(--bg-surface-alt);
+            color: var(--fg-base);
+            border: 1px solid var(--bd-subtle);
+            text-align: left;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .dev-panel button:hover {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .dev-panel button[data-active="true"] {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        /* ── PRINT STYLES ── */
+        @page {
+            size: A4 landscape;
+            /* Reserve a separate bottom band for the repeated outside footer. */
+            margin: 12mm 12mm 23mm 12mm;
+
+            @bottom-right {
+                content: "Page " counter(page) " of " counter(pages);
+                font-family: 'Inter', sans-serif;
+                font-size: 9px;
+                color: #64748b;
+                padding-top: 4mm;
+            }
+        }
+
+        @media print {
+
+            :root,
+            html {
+                color-scheme: light !important;
+                background: #fff !important;
+            }
+
+            html,
+            body {
+                width: 100%;
+                height: auto !important;
+                min-height: 0 !important;
+                margin: 0;
+                padding: 0;
+                background: #fff !important;
+                color: #111 !important;
+                color-scheme: light !important;
+                -webkit-print-color-adjust: economy !important;
+                print-color-adjust: economy !important;
+            }
+
+            html,
+            body,
+            body.elf-page,
+            .elf-app,
+            .elf-app__main,
+            .details-page,
+            .preview-scaler,
+            .preview-box,
+            .glowing-card {
+                background: #fff !important;
+                color-scheme: light !important;
+            }
+
+            body.elf-page {
+                min-height: 0 !important;
+            }
+
+            body.elf-page::before {
+                content: "";
+                position: fixed;
+                inset: 12mm 12mm -16mm;
+                border: 1px solid #7b8794;
+                border-radius: 3px;
+                pointer-events: none;
+                z-index: 50;
+            }
+
+            body[data-state-active="true"] .outside-footer,
+            .elf-topbar,
+            [data-elf-topbar],
+            .elf-footer,
+            .elf-skip,
+            .dev-panel,
+            .details-actions,
+            .details-loading,
+            .state-screen,
+            .elf-toasts {
+                display: none !important;
+            }
+
+            .elf-app__main {
+                padding: 0 !important;
+                max-width: none !important;
+            }
+
+            /* Force Light Mode for printing */
+            [data-theme="dark"] .preview-box,
+            [data-theme="dark"] .glowing-card {
+                background: #fff !important;
+                box-shadow: none !important;
+                border: 1px solid #aeb7c2 !important;
+            }
+
+            [data-theme="dark"] .school-name,
+            [data-theme="dark"] .school-location,
+            [data-theme="dark"] .report-main-title,
+            [data-theme="dark"] .report-term-subtitle,
+            [data-theme="dark"] .student-table td,
+            [data-theme="dark"] .field-label {
+                color: #000 !important;
+            }
+
+            [data-theme="dark"] .student-box,
+            [data-theme="dark"] .details-table-wrap {
+                border-color: #222 !important;
+            }
+
+            [data-theme="dark"] .details-table th,
+            [data-theme="dark"] .details-table td {
+                border-color: #cbd5e1 !important;
+            }
+
+            [data-theme="dark"] .details-row td {
+                background: transparent !important;
+                color: #000 !important;
+            }
+
+            .preview-scaler {
+                display: block !important;
+                height: auto !important;
+                padding: 0 !important;
+                overflow: visible !important;
+            }
+
+            .elf-app,
+            .elf-app__main,
+            .details-page,
+            .preview-scaler,
+            .preview-box {
+                background: #fff !important;
+                color: #111 !important;
+                box-shadow: none !important;
+            }
+
+            .print-page-frame {
+                display: block !important;
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                bottom: 0 !important;
+                box-sizing: border-box !important;
+                border: none !important;
+                border-radius: 0 !important;
+                background: transparent !important;
+                pointer-events: none !important;
+                z-index: 1000 !important;
+            }
+
+            .preview-box {
+                transform: none !important;
+                transform-origin: top left !important;
+                border: none !important;
+                margin: 0 !important;
+                width: 100% !important;
+                height: auto !important;
+                min-height: 0 !important;
+                max-height: none !important;
+                padding: 0 !important;
+                page-break-after: auto !important;
+                break-after: auto !important;
+                overflow: visible !important;
+            }
+
+            /* Give every printed fragment a complete, rounded card border. */
+            .glowing-card {
+                box-sizing: border-box !important;
+                background: #fff !important;
+                color: #111 !important;
+                box-shadow: none !important;
+                border: 1px solid #aeb7c2 !important;
+                border-radius: 7px !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                display: block !important;
+                -webkit-box-decoration-break: clone !important;
+                box-decoration-break: clone !important;
+                page-break-inside: auto !important;
+                break-inside: auto !important;
+            }
+
+            .sheet-inner {
+                box-sizing: border-box !important;
+                padding: 10px 16px 12mm !important;
+                height: auto !important;
+                background: #fff !important;
+            }
+
+            /* Force table to break properly */
+            .details-table-wrap,
+            .details-table,
+            .details-table tbody {
+                overflow: visible !important;
+            }
+
+            .details-table tr {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .details-table thead {
+                display: table-header-group;
+            }
+
+            /* Force subject background colors to print */
+            .details-row td[class*="details-subj-bg"] {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .details-row td.mark-fail {
+                color: #b3261e !important;
+            }
+
+            /* Keep totals clean */
+            .details-total-row td {
+                background: #f1f5f9 !important;
+                border-top: 1.5px solid #222 !important;
+                color: #000 !important;
+            }
+
+            /* Formal overall-total panel */
+            .overall-box {
+                border: 1px solid #b8a99a !important;
+                border-left: 3px solid #96131B !important;
+                border-radius: 3px !important;
+                background: #fbfaf7 !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .overall-label {
+                background: #f1eee8 !important;
+                color: #5b1820 !important;
+                border-right: 1px solid #d8cec2 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .overall-value {
+                background: #fbfaf7 !important;
+                color: #17263d !important;
+            }
+
+            /* Footer */
+            .outside-footer {
+                position: fixed !important;
+                left: 0 !important;
+                right: 0 !important;
+                bottom: -16mm !important;
+                width: 100% !important;
+                min-height: 11mm !important;
+                box-sizing: border-box !important;
+                margin: 0 !important;
+                padding: 1.5mm 0 0 !important;
+                background: #fff !important;
+                border-top: 0.5pt solid #c8c0b6 !important;
+                z-index: 20 !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .footer-motto,
+            .footer-contacts {
+                color: #000 !important;
+            }
+
+            .footer-contacts {
+                font-size: 8.5px !important;
+                gap: 4px 7px !important;
+            }
+
+            .footer-contacts i {
+                color: #96131B !important;
+            }
+
+            body.elf-page,
+            body.elf-page .elf-app,
+            body.elf-page .elf-app__main,
+            body.elf-page .details-page,
+            body.elf-page .preview-scaler {
+                background: #fff !important;
+                color: #111 !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="elf-page" data-state-active="false">
+
+    <a href="#main" class="elf-skip">Skip to content</a>
+
+    <div class="elf-app elf-app--parent">
+
+        <div data-elf-topbar data-title="Ecole La Fontaine" data-sub-en="Annual details" data-sub-fr="Détails annuels"
+            data-sub-rw="Amakuru arambuye y’umwaka" data-back="05-report-annual.html" data-help="18-help.html"></div>
+
+        <main id="main" class="elf-app__main">
+            <div class="details-page">
+
+                <!-- ACTION BAR -->
+                <div class="details-actions" id="details-actions">
+                    <a href="05-report-annual.html" class="elf-btn elf-btn--ghost elf-btn--sm">
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                        <span data-lang="en">Back to report</span>
+                        <span data-lang="fr" hidden>Retour au bulletin</span>
+                        <span data-lang="rw" hidden>Subira ku rupapuro rw’indangamanota</span>
+                    </a>
+                    <div class="details-actions__spacer"></div>
+                    <button type="button" class="elf-btn elf-btn--ghost elf-btn--sm" onclick="window.print()">
+                        <i class="fa-solid fa-print" aria-hidden="true"></i>
+                        <span data-lang="en">Print</span>
+                        <span data-lang="fr" hidden>Imprimer</span>
+                        <span data-lang="rw" hidden>Capa</span>
+                    </button>
+                    <button type="button" class="elf-btn elf-btn--primary elf-btn--sm" onclick="exportPdf()">
+                        <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                        <span data-lang="en">Export PDF</span>
+                        <span data-lang="fr" hidden>Exporter en PDF</span>
+                        <span data-lang="rw" hidden>Kubika nka PDF</span>
+                    </button>
+                </div>
+
+                <!-- LOADING -->
+                <div class="details-loading" id="details-loading" aria-live="polite">
+                    <div class="details-loading__spinner" aria-hidden="true"></div>
+                    <div class="details-loading__label">
+                        <span data-lang="en">Loading assessment details…</span>
+                        <span data-lang="fr" hidden>Chargement des détails d'évaluation…</span>
+                        <span data-lang="rw" hidden>Turimo gufungura amanota arambuye…</span>
+                    </div>
+                </div>
+
+                <!-- STATE SCREENS -->
+                <div class="state-screen" id="state-paused" role="alert" aria-live="assertive">
+                    <div class="state-screen__icon state-screen__icon--warn"><i class="fa-solid fa-clock"
+                            aria-hidden="true"></i></div>
+                    <h2 class="state-screen__title"><span data-lang="en">Temporarily unavailable</span><span
+                            data-lang="fr" hidden>Temporairement indisponible</span><span data-lang="rw"
+                            hidden>Ntibishoboka muri aka kanya</span></h2>
+                    <p class="state-screen__body"><span data-lang="en">The portal is paused for a short time. Please try
+                            again later.</span><span data-lang="fr" hidden>Le portail est temporairement suspendu.
+                            Veuillez réessayer plus tard.</span><span data-lang="rw" hidden>Urubuga ntiruboneka muri aka
+                            kanya. Ongera ugerageze nyuma.</span></p>
+                </div>
+
+                <div class="state-screen" id="state-locked" role="alert" aria-live="assertive">
+                    <div class="state-screen__icon state-screen__icon--info"><i class="fa-solid fa-lock"
+                            aria-hidden="true"></i></div>
+                    <h2 class="state-screen__title"><span data-lang="en">Records not available</span><span
+                            data-lang="fr" hidden>Dossiers indisponibles</span><span data-lang="rw" hidden>Dosiye
+                            ntiziboneka</span></h2>
+                    <p class="state-screen__body"><span data-lang="en">Details for this student are not available.
+                            Please contact the school office.</span><span data-lang="fr" hidden>Les détails de cet élève
+                            ne sont pas disponibles. Veuillez contacter le secrétariat.</span><span data-lang="rw"
+                            hidden>Amakuru y'uyu munyeshuri ntaboneka. Vugana n'ibiro by'ishuri.</span></p>
+                </div>
+
+                <div class="state-screen" id="state-pin-required" role="alert" aria-live="assertive">
+                    <div class="state-screen__icon state-screen__icon--info"><i class="fa-solid fa-key"
+                            aria-hidden="true"></i></div>
+                    <h2 class="state-screen__title"><span data-lang="en">PIN required</span><span data-lang="fr"
+                            hidden>Code PIN requis</span><span data-lang="rw" hidden>PIN irakenewe</span></h2>
+                    <p class="state-screen__body"><span data-lang="en">Your PIN session has expired. Please enter your
+                            PIN again.</span><span data-lang="fr" hidden>Votre session PIN a expiré. Veuillez saisir
+                            votre code à nouveau.</span><span data-lang="rw" hidden>Igihe cyo gukoresha PIN yawe cyarangiye.
+                            Ongera wandike PIN yawe.</span></p>
+                    <div class="state-screen__actions"><a href="02-pin.html" class="elf-btn elf-btn--primary"><i
+                                class="fa-solid fa-key" aria-hidden="true"></i><span data-lang="en">Enter
+                                PIN</span><span data-lang="fr" hidden>Saisir le PIN</span><span data-lang="rw"
+                                hidden>Andika PIN</span></a></div>
+                </div>
+
+                <div class="state-screen" id="state-not-found" role="alert" aria-live="assertive">
+                    <div class="state-screen__icon state-screen__icon--err"><i class="fa-solid fa-link-slash"
+                            aria-hidden="true"></i></div>
+                    <h2 class="state-screen__title"><span data-lang="en">Link not recognised</span><span data-lang="fr"
+                            hidden>Lien non reconnu</span><span data-lang="rw" hidden>Ihuza ntiramenyekanye</span></h2>
+                    <p class="state-screen__body"><span data-lang="en">This QR code could not be found. Please check the
+                            booklet or contact the school office.</span><span data-lang="fr" hidden>Ce code QR est
+                            introuvable. Vérifiez le livret ou contactez le secrétariat.</span><span data-lang="rw"
+                            hidden>Iyi kode QR ntiyabonetse. Reba mu gatabo cyangwa uvugane n'ibiro by'ishuri.</span>
+                    </p>
+                </div>
+
+                <div class="state-screen" id="state-inactive" role="alert" aria-live="assertive">
+                    <div class="state-screen__icon state-screen__icon--info"><i class="fa-solid fa-user-clock"
+                            aria-hidden="true"></i></div>
+                    <h2 class="state-screen__title"><span data-lang="en">Student record is inactive</span><span
+                            data-lang="fr" hidden>Dossier de l'élève inactif</span><span data-lang="rw" hidden>Dosiye
+                            y'umunyeshuri ntikiri gukora</span></h2>
+                    <p class="state-screen__body"><span data-lang="en">This record is no longer active. Please contact
+                            the school office for more information.</span><span data-lang="fr" hidden>Ce dossier n'est
+                            plus actif. Veuillez contacter le secrétariat pour plus d'informations.</span><span
+                            data-lang="rw" hidden>Iyi dosiye ntikiri gukora. Baza ibiro by'ishuri ibisobanuro
+                            birambuye.</span></p>
+                </div>
+
+                <div class="state-screen" id="state-unavailable" role="alert" aria-live="assertive">
+                    <div class="state-screen__icon state-screen__icon--info"><i class="fa-solid fa-file-circle-question"
+                            aria-hidden="true"></i></div>
+                    <h2 class="state-screen__title"><span data-lang="en">Details not available</span><span
+                            data-lang="fr" hidden>Détails non disponibles</span><span data-lang="rw" hidden>Amakuru
+                            arambuye ntaraboneka</span></h2>
+                    <p class="state-screen__body"><span data-lang="en">Annual assessment details have not been
+                            published yet. Please contact the school office.</span><span data-lang="fr" hidden>Les
+                            détails d'évaluation de ce trimestre n'ont pas encore été publiés. Veuillez contacter le
+                            secrétariat.</span><span data-lang="rw" hidden>Ibisobanuro birambuye ku manota y'iki gihembwe
+                            ntibiratangazwa. Vugana n'ibiro by'ishuri.</span></p>
+                    <div class="state-screen__actions"><a href="03-select.html" class="elf-btn elf-btn--ghost"><i
+                                class="fa-solid fa-arrow-left" aria-hidden="true"></i><span data-lang="en">Back to
+                                selection</span><span data-lang="fr" hidden>Retour à la sélection</span><span
+                                data-lang="rw" hidden>Subira ku rupapuro rwo guhitamo</span></a></div>
+                </div>
+
+                <div class="state-screen" id="state-network" role="alert" aria-live="assertive">
+                    <div class="state-screen__icon state-screen__icon--err"><i class="fa-solid fa-wifi"
+                            aria-hidden="true"></i></div>
+                    <h2 class="state-screen__title"><span data-lang="en">Cannot connect</span><span data-lang="fr"
+                            hidden>Connexion impossible</span><span data-lang="rw" hidden>Ntibishobotse kwihuza na seriveri</span>
+                    </h2>
+                    <p class="state-screen__body"><span data-lang="en">Please check your internet connection and try
+                            again.</span><span data-lang="fr" hidden>Vérifiez votre connexion internet et
+                            réessayez.</span><span data-lang="rw" hidden>Reba niba ufite umurongo wa interineti, hanyuma wongere
+                            ugerageze.</span></p>
+                    <div class="state-screen__actions"><button class="elf-btn elf-btn--secondary"
+                            onclick="location.reload()"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i><span
+                                data-lang="en">Retry</span><span data-lang="fr" hidden>Réessayer</span><span
+                                data-lang="rw" hidden>Ongera ugerageze</span></button></div>
+                </div>
+
+                <div class="state-screen" id="state-server" role="alert" aria-live="assertive">
+                    <div class="state-screen__icon state-screen__icon--err"><i class="fa-solid fa-triangle-exclamation"
+                            aria-hidden="true"></i></div>
+                    <h2 class="state-screen__title"><span data-lang="en">Something went wrong</span><span data-lang="fr"
+                            hidden>Une erreur est survenue</span><span data-lang="rw" hidden>Habaye ikibazo</span></h2>
+                    <p class="state-screen__body"><span data-lang="en">The server is having trouble right now. Please
+                            try again in a moment.</span><span data-lang="fr" hidden>Le serveur rencontre un problème.
+                            Veuillez réessayer dans un instant.</span><span data-lang="rw" hidden>Seriveri ifite ikibazo
+                            muri aka kanya. Ongera ugerageze nyuma y'akanya.</span></p>
+                    <div class="state-screen__actions"><button class="elf-btn elf-btn--secondary"
+                            onclick="location.reload()"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i><span
+                                data-lang="en">Retry</span><span data-lang="fr" hidden>Réessayer</span><span
+                                data-lang="rw" hidden>Ongera ugerageze</span></button></div>
+                </div>
+
+                <!-- ═══════════════ DETAILS DOCUMENT ═══════════════ -->
+                <div class="preview-scaler" id="preview-wrap" hidden>
+                    <div class="preview-box" id="details-doc">
+                        <div class="glowing-card">
+                            <div class="sheet-inner">
+
+                                <!-- HEADER -->
+                                <header>
+                                    <div class="header-top">
+                                        <div class="header-logo-box">
+                                            <img src="../shared/assets/logo.png" alt="ECOLE LA FONTAINE logo"
+                                                onerror="this.remove();this.parentElement.textContent='ELF';this.parentElement.setAttribute('aria-label','ECOLE LA FONTAINE')">
+                                        </div>
+                                        <div class="school-title-block">
+                                            <h1 class="school-name" data-fill="school-name">ECOLE LA FONTAINE</h1>
+                                            <div class="school-motto" data-fill="school-motto">'WE EXCEL'</div>
+                                            <div class="school-location" data-fill="school-location">Rubavu, Rwanda
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="crimson-rule"></div>
+                                    <div class="report-main-title">
+                                        <span data-lang="en">ASSESSMENT DETAILS</span>
+                                        <span data-lang="fr" hidden>DÉTAILS D'ÉVALUATION</span>
+                                        <span data-lang="rw" hidden>AMAKURU ARAMBUYE Y'AMANOTA</span>
+                                    </div>
+                                    <div class="crimson-rule"></div>
+                                    <div class="report-term-subtitle" data-fill="term-subtitle">
+                                        <span data-lang="en">Annual — 2026-2027</span>
+                                        <span data-lang="fr" hidden>Annuel — 2026-2027</span>
+                                        <span data-lang="rw" hidden>Umwaka wose — 2026-2027</span>
+                                    </div>
+                                </header>
+
+                                <!-- STUDENT INFO -->
+                                <section class="student-box">
+                                    <table class="student-table">
+                                        <colgroup>
+                                            <col style="width: 50%;">
+                                            <col style="width: 50%;">
+                                        </colgroup>
+                                        <tbody>
+                                            <tr>
+                                                <td><span class="field-label"><span data-lang="en">STUDENT
+                                                            NAME:</span><span data-lang="fr" hidden>NOM DE L'ÉLÈVE
+                                                            :</span><span data-lang="rw" hidden>AMAZINA
+                                                            Y'UMUNYESHURI:</span></span><span class="field-value"
+                                                        data-fill="student-name">—</span></td>
+                                                <td><span class="field-label"><span data-lang="en">STUDENT
+                                                            CODE:</span><span data-lang="fr" hidden>CODE ÉLÈVE
+                                                            :</span><span data-lang="rw" hidden>NIMERO
+                                                            Y'UMUNYESHURI:</span></span><span class="field-value"
+                                                        data-fill="student-code">—</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><span class="field-label"><span data-lang="en">CLASS:</span><span
+                                                            data-lang="fr" hidden>CLASSE :</span><span data-lang="rw"
+                                                            hidden>ICYICIRO:</span></span><span class="field-value"
+                                                        data-fill="class-name">—</span></td>
+                                                <td><span class="field-label"><span data-lang="en">CLASS
+                                                            SIZE:</span><span data-lang="fr" hidden>EFFECTIF
+                                                            :</span><span data-lang="rw" hidden>UMUBARE
+                                                            W'ABANYESHURI:</span></span><span class="field-value"
+                                                        data-fill="class-size">—</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </section>
+
+                                <!-- NOTE -->
+                                <div class="details-note">
+                                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                                    <div>
+                                        <span data-lang="en">Raw marks, before report scaling. Each assessment is scored
+                                            against its own maximum. Subject totals below may differ from the graded
+                                            marks shown on the report card.</span>
+                                        <span data-lang="fr" hidden>Notes brutes, avant la mise à l'échelle du bulletin.
+                                            Chaque évaluation est notée sur son propre maximum. Les totaux par matière
+                                            ci-dessous peuvent différer des notes graduées figurant sur le
+                                            bulletin.</span>
+                                        <span data-lang="rw" hidden>Amanota y'ibanze, mbere yo guhuza n'indangamanota.
+                                            Buri gerageza rifite amanota ntarengwa yaryo. Igiteranyo cy'isomo gishobora
+                                            gutandukana n'amanota agaragara ku ndangamanota.</span>
+                                    </div>
+                                </div>
+
+                                <!-- TABLE -->
+                                <div class="details-table-wrap">
+                                    <table class="details-table">
+                                        <thead>
+                                            <tr>
+                                                <th class="details-table__subject-head" scope="col"><span
+                                                        data-lang="en">Subject</span><span data-lang="fr"
+                                                        hidden>Matière</span><span data-lang="rw" hidden>Isomo</span>
+                                                </th>
+                                                <th scope="col"><span data-lang="en">Year / Term</span><span
+                                                        data-lang="fr" hidden>Année / Trim.</span><span data-lang="rw"
+                                                        hidden>Umwaka / Igihembwe</span></th>
+                                                <th scope="col"><span data-lang="en">Assessment</span><span
+                                                        data-lang="fr" hidden>Évaluation</span><span data-lang="rw"
+                                                        hidden>Isuzuma</span></th>
+                                                <th scope="col" class="details-center"><span data-lang="en">Marks
+                                                        obtained</span><span data-lang="fr" hidden>Notes
+                                                        obtenues</span><span data-lang="rw" hidden>Amanota
+                                                        yabonye</span></th>
+                                                <th scope="col" class="details-center"><span
+                                                        data-lang="en">Rank</span><span data-lang="fr"
+                                                        hidden>Rang</span><span data-lang="rw" hidden>Umwanya</span>
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="details-rows">
+                                            <!-- rows injected by renderDetails() -->
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- OVERALL TOTAL -->
+                                <div class="overall-box">
+                                    <div class="overall-label">
+                                        <span data-lang="en">ANNUAL OVERALL TOTAL</span>
+                                        <span data-lang="fr" hidden>TOTAL GÉNÉRAL ANNUEL</span>
+                                        <span data-lang="rw" hidden>IGITERANYO RUSANGE CY'UMWAKA</span>
+                                    </div>
+                                    <div class="overall-value" data-fill="overall-total">—</div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                </div>
+
+                <div class="print-page-frame" aria-hidden="true"></div>
+
+            </div>
+        </main>
+
+        <!-- OUTSIDE FOOTER: repeated at the bottom of every printed page -->
+                            <div class="outside-footer">
+                            <div class="footer-motto">At ECOLE LA FONTAINE, We Excel</div>
+                            <div class="footer-contacts">
+                                <span><i class="fa-solid fa-location-dot"></i> Rubavu-Rugerero</span>
+                                <span class="separator">|</span>
+                                <span><i class="fa-solid fa-phone"></i> +250788534320</span>
+                                <span class="separator">|</span>
+                                <span><i class="fa-brands fa-facebook"></i><i class="fa-brands fa-youtube"></i><i
+                                        class="fa-brands fa-tiktok"></i><i class="fa-brands fa-instagram"></i><i
+                                        class="fa-brands fa-x-twitter"></i> @ecoleslafontaine</span>
+                                <span class="separator">|</span>
+                                <span><i class="fa-solid fa-envelope"></i> ecoleslafontaine@gmail.com</span>
+                                <span class="separator">|</span>
+                                <span><i class="fa-solid fa-globe"></i> ecoleslafontaine.com</span>
+                            </div>
+                        </div>
+                        </div>
+
+        <footer class="elf-footer">
+            <span data-lang="en">© 2026 Ecole La Fontaine · Rubavu, Rwanda</span>
+            <span data-lang="fr" hidden>© 2026 Ecole La Fontaine · Rubavu, Rwanda</span>
+            <span data-lang="rw" hidden>© 2026 Ecole La Fontaine · Rubavu, Rwanda</span>
+        </footer>
+    </div>
+
+    <!-- DEV PANEL -->
+    <div class="dev-panel" id="dev-panel" data-open="false">
+        <div class="dev-panel__body">
+            <div class="dev-panel__heading">Scenario</div>
+            <button data-state="default">default · Annual</button>
+            <button data-state="absent">absent · some missing</button>
+            <button data-state="long-names">long subject names</button>
+            <button data-state="edge-cases">zero / missing marks</button>
+            <button data-state="unavailable">unavailable</button>
+            <button data-state="paused">paused</button>
+            <button data-state="locked">locked</button>
+            <button data-state="pin-required">pin_required</button>
+            <button data-state="not-found">not_found</button>
+            <button data-state="inactive">inactive</button>
+            <button data-state="network-error">network_error</button>
+            <button data-state="server-error">server_error</button>
+        </div>
+        <button type="button" class="dev-panel__toggle" aria-label="Toggle development scenarios"
+            aria-expanded="false" onclick="const panel=this.parentElement; panel.dataset.open=panel.dataset.open==='true'?'false':'true'; this.setAttribute('aria-expanded', panel.dataset.open)">
+            <i class="fa-solid fa-bug" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <script src="../shared/mock.js"></script>
+    <script>
+        const SCENARIOS = {
+            'default': {
+                state: 'ok', academic_year: '2026-2027', term: 'annual', class_name: 'PRIMARY 4A', class_size: 38,
+                student: { name: 'HABIMANA Eric', student_code: 'ELF-2026-0148' },
+                school: { name: 'ECOLE LA FONTAINE', motto: 'WE EXCEL', location: 'Rubavu, Rwanda' },
+                assessments: [
+                    { subject: 'Mathematics', subject_index: 1, term: '1', name: 'Quiz 1', score: 23, max: 50, rank: 4, class_size: 38 },
+                    { subject: 'Mathematics', subject_index: 1, term: '1', name: 'Mid-term', score: 62, max: 100, rank: 5, class_size: 38 },
+                    { subject: 'Mathematics', subject_index: 1, term: '1', name: 'Final Exam', score: 78, max: 100, rank: 4, class_size: 38 },
+                    { subject: 'Mathematics', subject_index: 1, term: '1', is_total: true, total: 163, max_total: 250, rank: 4, class_size: 38 },
+                    { subject: 'Mathematics', subject_index: 1, term: '2', name: 'Quiz 1', score: 26, max: 50, rank: 3, class_size: 38 },
+                    { subject: 'Mathematics', subject_index: 1, term: '2', name: 'Mid-term', score: 68, max: 100, rank: 3, class_size: 38 },
+                    { subject: 'Mathematics', subject_index: 1, term: '2', name: 'Final Exam', score: 81, max: 100, rank: 3, class_size: 38 },
+                    { subject: 'Mathematics', subject_index: 1, term: '2', is_total: true, total: 175, max_total: 250, rank: 3, class_size: 38 },
+                    { subject: 'Mathematics', subject_index: 1, term: '3', name: 'Quiz 1', score: 28, max: 50, rank: 2, class_size: 38 },
+                    { subject: 'Mathematics', subject_index: 1, term: '3', name: 'Mid-term', score: 74, max: 100, rank: 2, class_size: 38 },
+                    { subject: 'Mathematics', subject_index: 1, term: '3', name: 'Final Exam', score: 86, max: 100, rank: 2, class_size: 38 },
+                    { subject: 'Mathematics', subject_index: 1, term: '3', is_total: true, total: 188, max_total: 250, rank: 2, class_size: 38 },
+
+                    { subject: 'English', subject_index: 2, term: '1', name: 'Quiz 1', score: 18, max: 30, rank: 8, class_size: 38 },
+                    { subject: 'English', subject_index: 2, term: '1', name: 'Mid-term', score: 55, max: 100, rank: 10, class_size: 38 },
+                    { subject: 'English', subject_index: 2, term: '1', name: 'Final Exam', score: 64, max: 100, rank: 12, class_size: 38 },
+                    { subject: 'English', subject_index: 2, term: '1', is_total: true, total: 137, max_total: 230, rank: 10, class_size: 38 },
+                    { subject: 'English', subject_index: 2, term: '2', name: 'Quiz 1', score: 21, max: 30, rank: 7, class_size: 38 },
+                    { subject: 'English', subject_index: 2, term: '2', name: 'Mid-term', score: 61, max: 100, rank: 8, class_size: 38 },
+                    { subject: 'English', subject_index: 2, term: '2', name: 'Final Exam', score: 69, max: 100, rank: 9, class_size: 38 },
+                    { subject: 'English', subject_index: 2, term: '2', is_total: true, total: 151, max_total: 230, rank: 8, class_size: 38 },
+                    { subject: 'English', subject_index: 2, term: '3', name: 'Quiz 1', score: 23, max: 30, rank: 5, class_size: 38 },
+                    { subject: 'English', subject_index: 2, term: '3', name: 'Mid-term', score: 66, max: 100, rank: 7, class_size: 38 },
+                    { subject: 'English', subject_index: 2, term: '3', name: 'Final Exam', score: 73, max: 100, rank: 7, class_size: 38 },
+                    { subject: 'English', subject_index: 2, term: '3', is_total: true, total: 162, max_total: 230, rank: 7, class_size: 38 },
+
+                    { subject: 'Kinyarwanda', subject_index: 3, term: '1', name: 'Quiz 1', score: 25, max: 30, rank: 2, class_size: 38 },
+                    { subject: 'Kinyarwanda', subject_index: 3, term: '1', name: 'Mid-term', score: 72, max: 100, rank: 4, class_size: 38 },
+                    { subject: 'Kinyarwanda', subject_index: 3, term: '1', name: 'Final Exam', score: 85, max: 100, rank: 2, class_size: 38 },
+                    { subject: 'Kinyarwanda', subject_index: 3, term: '1', is_total: true, total: 182, max_total: 230, rank: 2, class_size: 38 },
+                    { subject: 'Kinyarwanda', subject_index: 3, term: '2', name: 'Quiz 1', score: 26, max: 30, rank: 2, class_size: 38 },
+                    { subject: 'Kinyarwanda', subject_index: 3, term: '2', name: 'Mid-term', score: 76, max: 100, rank: 3, class_size: 38 },
+                    { subject: 'Kinyarwanda', subject_index: 3, term: '2', name: 'Final Exam', score: 88, max: 100, rank: 2, class_size: 38 },
+                    { subject: 'Kinyarwanda', subject_index: 3, term: '2', is_total: true, total: 190, max_total: 230, rank: 2, class_size: 38 },
+                    { subject: 'Kinyarwanda', subject_index: 3, term: '3', name: 'Quiz 1', score: 28, max: 30, rank: 1, class_size: 38 },
+                    { subject: 'Kinyarwanda', subject_index: 3, term: '3', name: 'Mid-term', score: 81, max: 100, rank: 2, class_size: 38 },
+                    { subject: 'Kinyarwanda', subject_index: 3, term: '3', name: 'Final Exam', score: 91, max: 100, rank: 1, class_size: 38 },
+                    { subject: 'Kinyarwanda', subject_index: 3, term: '3', is_total: true, total: 200, max_total: 230, rank: 1, class_size: 38 }
+                ],
+                overall: { total: 1548, max_total: 2130, rank: 4, class_size: 38 },
+                published_at: '2026-11-20T14:30:00Z', verification_code: 'ELF-2026-ANNUAL-A7K9M2X4'
+            },
+            'absent': { state: 'ok', academic_year: '2026-2027', term: 'annual', class_name: 'PRIMARY 4A', class_size: 38,
+                student: { name: 'KAMALI Moses', student_code: 'ELF-2026-0150' },
+                school: { name: 'ECOLE LA FONTAINE', motto: 'WE EXCEL', location: 'Rubavu, Rwanda' },
+                assessments: [
+                    { subject: 'Mathematics', subject_index: 1, term: '1', name: 'Quiz 1', score: 22, max: 30, rank: 8, class_size: 38 },
+                    { subject: 'Mathematics', subject_index: 1, term: '1', is_total: true, total: 22, max_total: 30, rank: 8, class_size: 38 },
+                    { subject: 'English', subject_index: 2, term: '2', name: 'Exam', absent: true },
+                    { subject: 'English', subject_index: 2, term: '2', is_total: true, absent: true, total: null, max_total: 100 }
+                ],
+                overall: { total: 22, max_total: 130, rank: 8, class_size: 38 },
+                published_at: '2026-11-20T14:30:00Z', verification_code: 'ELF-2026-ANNUAL-ABSENT'
+            },
+            'long-names': { state: 'ok', academic_year: '2026-2027', term: 'annual', class_name: 'PRIMARY 4A — SECTION FRANCOPHONE', class_size: 38,
+                student: { name: 'NKURUNZIZA Jean-Baptiste-Marie', student_code: 'ELF-2026-0148' },
+                school: { name: 'ECOLE LA FONTAINE', motto: 'WE EXCEL', location: 'Rubavu, Rwanda' },
+                assessments: [
+                    { subject: 'English Language Arts', subject_index: 2, term: '1', name: 'Reading Comprehension Quiz', score: 18, max: 30, rank: 8, class_size: 38 },
+                    { subject: 'English Language Arts', subject_index: 2, term: '1', is_total: true, total: 18, max_total: 30, rank: 8, class_size: 38 },
+                    { subject: 'Français (Langue 2)', subject_index: 5, term: '2', name: 'Compréhension écrite', score: 15, max: 30, rank: 15, class_size: 38 },
+                    { subject: 'Français (Langue 2)', subject_index: 5, term: '2', is_total: true, total: 15, max_total: 30, rank: 15, class_size: 38 }
+                ],
+                overall: { total: 33, max_total: 60, rank: 12, class_size: 38 },
+                published_at: '2026-11-20T14:30:00Z', verification_code: 'ELF-2026-ANNUAL-LONG'
+            },
+            'edge-cases': { state: 'ok', academic_year: '2026-2027', term: 'annual', class_name: 'PRIMARY 4A', class_size: 38,
+                student: { name: 'ZERO MARK TEST STUDENT', student_code: 'ELF-TEST-0000' },
+                school: { name: 'ECOLE LA FONTAINE', motto: 'WE EXCEL', location: 'Rubavu, Rwanda' },
+                assessments: [
+                    { subject: 'Mathematics', subject_index: 1, term: '1', name: 'Valid zero score', score: 0, max: 20, rank: 0, class_size: 38 },
+                    { subject: 'Mathematics', subject_index: 1, term: '1', is_total: true, total: 0, max_total: 20, rank: 0, class_size: 38 },
+                    { subject: 'Mathematics', subject_index: 1, term: '2', name: 'Missing score', score: '', max: 20, rank: '', class_size: 38 },
+                    { subject: 'Mathematics', subject_index: 1, term: '2', is_total: true, total: null, max_total: 20, rank: null, class_size: 38 },
+                    { subject: 'Science', subject_index: 4, term: '3', name: 'Absent assessment', absent: true },
+                    { subject: 'Science', subject_index: 4, term: '3', is_total: true, absent: true, total: null, max_total: 100 }
+                ],
+                overall: { total: 0, max_total: 40, rank: 0, class_size: 38 },
+                published_at: '2026-11-20T14:30:00Z', verification_code: 'ELF-TEST-ANNUAL-ZERO'
+            },
+            'unavailable': { state: 'unavailable' }, 'paused': { state: 'paused' }, 'locked': { state: 'locked' },
+            'pin-required': { state: 'pin_required' }, 'not-found': { state: 'not_found' }, 'inactive': { state: 'inactive' },
+            'network-error': { state: 'network_error' }, 'server-error': { state: 'server_error' }
+        };
+
+        let MOCK = SCENARIOS.default;
+
+        function fitA4Preview() {
+            const scaler = document.getElementById('preview-wrap');
+            const box = document.getElementById('details-doc');
+            if (!scaler || !box || scaler.hidden || window.matchMedia('print').matches) return;
+            const naturalWidth = box.offsetWidth;
+            const naturalHeight = box.offsetHeight;
+            if (!naturalWidth || !naturalHeight) return;
+            const availableWidth = Math.max(0, scaler.clientWidth - 2);
+            const scale = Math.min(1, availableWidth / naturalWidth);
+            box.style.transform = 'scale(' + scale + ')';
+            scaler.style.height = (naturalHeight * scale + 20) + 'px';
+        }
+
+        window.addEventListener('resize', fitA4Preview, { passive: true });
+        if ('ResizeObserver' in window) {
+            const previewObserver = new ResizeObserver(() => fitA4Preview());
+            window.addEventListener('DOMContentLoaded', () => {
+                const scaler = document.getElementById('preview-wrap');
+                if (scaler && scaler.parentElement) previewObserver.observe(scaler.parentElement);
+            }, { once: true });
+        }
+        window.addEventListener('beforeprint', () => {
+            const box = document.getElementById('details-doc');
+            const scaler = document.getElementById('preview-wrap');
+            if (box) box.style.transform = 'none';
+            if (scaler) scaler.style.height = 'auto';
+        });
+        window.addEventListener('afterprint', fitA4Preview);
+
+        function lang() { return document.documentElement.getAttribute('lang') || 'en'; }
+        function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+        function fmtDate(iso) { if (!iso) return '—'; const d = new Date(iso); return Number.isNaN(d.getTime()) ? '—' : d.toLocaleDateString(lang() === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
+
+        function termLabel(term) {
+            const labels = {
+                '1': { en: 'Term 1', fr: 'Trimestre 1', rw: 'Igihembwe cya 1' },
+                '2': { en: 'Term 2', fr: 'Trimestre 2', rw: 'Igihembwe cya 2' },
+                '3': { en: 'Term 3', fr: 'Trimestre 3', rw: 'Igihembwe cya 3' },
+                'annual': { en: 'Annual', fr: 'Annuel', rw: 'Umwaka wose' }
+            };
+            return (labels[term] && labels[term][lang()]) || ('Term ' + term);
+        }
+
+        function hasValue(value) {
+            return value !== null && value !== undefined && value !== '';
+        }
+
+        function hasNumericValue(value) {
+            return hasValue(value) && Number.isFinite(Number(value));
+        }
+
+        function rankLabel(rank, classSize) {
+            if (!hasValue(rank)) return '—';
+            if (!hasValue(classSize)) return String(rank);
+            return lang() === 'fr' ? rank + 'e / ' + classSize : lang() === 'rw' ? rank + ' / ' + classSize : rank + ' of ' + classSize;
+        }
+
+        function ordinal(n) {
+            const v = n % 100;
+            if (v >= 11 && v <= 13) return 'th';
+            switch (n % 10) { case 1: return 'st'; case 2: return 'nd'; case 3: return 'rd'; default: return 'th'; }
+        }
+
+        function renderDetails() {
+            const loading = document.getElementById('details-loading');
+            const doc = document.getElementById('preview-wrap');
+            const actions = document.getElementById('details-actions');
+
+            document.querySelectorAll('.state-screen').forEach(el => el.dataset.active = 'false');
+            document.body.dataset.stateActive = 'false';
+
+            if (MOCK.state !== 'ok') {
+                loading.hidden = true; doc.hidden = true; actions.hidden = true;
+                document.body.dataset.stateActive = 'true';
+                const map = { paused: 'state-paused', locked: 'state-locked', pin_required: 'state-pin-required', not_found: 'state-not-found', inactive: 'state-inactive', unavailable: 'state-unavailable', network_error: 'state-network', server_error: 'state-server' };
+                const target = document.getElementById(map[MOCK.state] || 'state-server');
+                if (target) target.dataset.active = 'true';
+                return;
+            }
+
+            loading.hidden = true; doc.hidden = false; actions.hidden = false;
+
+            const setText = (key, val) => { const el = document.querySelector('[data-fill="' + key + '"]'); if (el) el.textContent = val; };
+            setText('school-name', MOCK.school.name); setText('school-motto', "'" + MOCK.school.motto + "'"); setText('school-location', MOCK.school.location);
+            setText('student-name', MOCK.student.name); setText('student-code', MOCK.student.student_code); setText('class-name', MOCK.class_name); setText('class-size', MOCK.class_size);
+
+            const sub = document.querySelector('[data-fill="term-subtitle"]');
+            if (sub) sub.innerHTML = '<span data-lang="en">Annual — ' + esc(MOCK.academic_year) + '</span><span data-lang="fr" hidden>Annuel — ' + esc(MOCK.academic_year) + '</span><span data-lang="rw" hidden>Umwaka wose — ' + esc(MOCK.academic_year) + '</span>';
+
+            const tbody = document.getElementById('details-rows');
+            const groups = new Map();
+            (MOCK.assessments || []).forEach(a => {
+                const key = String(a.subject) + '|' + String(a.subject_index) + '|' + String(a.term || '');
+                if (!groups.has(key)) groups.set(key, []);
+                groups.get(key).push(a);
+            });
+
+            // A table has one tbody. Append rows directly; nested tbody elements are invalid HTML.
+            tbody.replaceChildren();
+
+            groups.forEach(rows => {
+                const subjectName = rows[0].subject;
+                const subjectIndex = rows[0].subject_index;
+                const total = rows.find(r => r.is_total);
+                const assessments = rows.filter(r => !r.is_total);
+                const colorClass = 'details-subj-bg--' + subjectIndex;
+                const rowCount = assessments.length + (total ? 1 : 0);
+                let subjectCellPending = rowCount > 0;
+
+                assessments.forEach(a => {
+                    const isAbsent = a.absent === true;
+                    const tr = document.createElement('tr');
+                    tr.className = 'details-row' + (isAbsent ? ' absent' : '');
+                    if (subjectCellPending) {
+                        const subjectCell = document.createElement('td');
+                        subjectCell.className = 'details-subject subject-name-cell ' + colorClass;
+                        subjectCell.rowSpan = rowCount;
+                        subjectCell.textContent = subjectName == null ? '' : String(subjectName);
+                        tr.appendChild(subjectCell);
+                        subjectCellPending = false;
+                    }
+
+                    const yearTerm = document.createElement('td');
+                    yearTerm.className = colorClass;
+                    yearTerm.textContent = String(MOCK.academic_year || '').slice(0, 4) + ' ' + termLabel(a.term);
+                    tr.appendChild(yearTerm);
+
+                    const assessmentName = document.createElement('td');
+                    assessmentName.className = colorClass;
+                    assessmentName.textContent = a.name == null ? '—' : String(a.name);
+                    if (isAbsent) {
+                        const absent = document.createElement('em');
+                        absent.style.cssText = 'opacity:.6;font-weight:400';
+                        absent.textContent = ' (' + (lang() === 'fr' ? 'absent' : lang() === 'rw' ? 'yari adahari' : 'absent') + ')';
+                        assessmentName.appendChild(absent);
+                    }
+                    tr.appendChild(assessmentName);
+
+                    const mark = document.createElement('td');
+                    mark.className = 'details-num ' + colorClass;
+                    if (!isAbsent && hasNumericValue(a.score) && hasNumericValue(a.max)) {
+                        mark.textContent = String(a.score) + '/' + String(a.max);
+                        if (Number(a.max) > 0 && Number(a.score) < Number(a.max) * 0.5) mark.classList.add('mark-fail');
+                    } else {
+                        mark.textContent = '—';
+                    }
+                    tr.appendChild(mark);
+
+                    const rank = document.createElement('td');
+                    rank.className = 'details-center ' + colorClass;
+                    rank.textContent = hasValue(a.rank) ? rankLabel(a.rank, a.class_size) : '—';
+                    tr.appendChild(rank);
+                    tbody.appendChild(tr);
+                });
+
+                if (total) {
+                    const tr = document.createElement('tr');
+                    tr.className = 'details-total-row' + (total.absent === true ? ' absent' : '');
+                    if (subjectCellPending) {
+                        const subjectCell = document.createElement('td');
+                        subjectCell.className = 'details-subject subject-name-cell ' + colorClass;
+                        subjectCell.rowSpan = 1;
+                        subjectCell.textContent = subjectName == null ? '' : String(subjectName);
+                        tr.appendChild(subjectCell);
+                        subjectCellPending = false;
+                    }
+                    const yearTerm = document.createElement('td');
+                    yearTerm.textContent = String(MOCK.academic_year || '').slice(0, 4) + ' ' + termLabel(total.term);
+                    tr.appendChild(yearTerm);
+
+                    const totalLabel = document.createElement('td');
+                    totalLabel.innerHTML = '<span data-lang="en">Subject total</span><span data-lang="fr" hidden>Total matière</span><span data-lang="rw" hidden>Igiteranyo cy\'isomo</span>';
+                    tr.appendChild(totalLabel);
+
+                    const totalMark = document.createElement('td');
+                    totalMark.className = 'details-num';
+                    totalMark.textContent = total.absent === true || !hasNumericValue(total.total) || !hasNumericValue(total.max_total)
+                        ? '—' : String(total.total) + '/' + String(total.max_total);
+                    tr.appendChild(totalMark);
+
+                    const totalRank = document.createElement('td');
+                    totalRank.className = 'details-center';
+                    totalRank.textContent = hasValue(total.rank) ? rankLabel(total.rank, total.class_size) : '—';
+                    tr.appendChild(totalRank);
+                    tbody.appendChild(tr);
+                }
+            });
+
+            const overall = MOCK.overall || {};
+            const overallEl = document.querySelector('[data-fill="overall-total"]');
+            if (overallEl) {
+                if (hasValue(overall.rank)) {
+                    const rankStr = lang() === 'fr' ? esc(overall.rank) + '<sup>e</sup> / ' + esc(overall.class_size) : lang() === 'rw' ? esc(overall.rank) + ' kuri ' + esc(overall.class_size) : esc(overall.rank) + '<sup>' + ordinal(Number(overall.rank)) + '</sup> of ' + esc(overall.class_size);
+                    overallEl.innerHTML = '<span>' + (hasNumericValue(overall.total) ? overall.total : '—') + '</span><span class="divider">/</span><span>' + (hasNumericValue(overall.max_total) ? overall.max_total : '—') + '</span><span class="divider">·</span><span>' + rankStr + '</span>';
+                } else {
+                    overallEl.innerHTML = '<span>' + (hasNumericValue(overall.total) ? overall.total : '—') + '</span><span class="divider">/</span><span>' + (hasNumericValue(overall.max_total) ? overall.max_total : '—') + '</span>';
+                }
+            }
+
+            setText('published-date', fmtDate(MOCK.published_at));
+            setText('verification-code', MOCK.verification_code);
+            requestAnimationFrame(fitA4Preview);
+        }
+
+        function exportPdf() {
+            if (typeof window.elfToast === 'function') window.elfToast('Opening print dialog — choose "Save as PDF"', 'info');
+            setTimeout(() => window.print(), 400);
+        }
+
+        window.addEventListener('elf:lang', () => { if (!document.getElementById('preview-wrap').hidden) renderDetails(); });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(location.search);
+            const isMockupBuild = document.documentElement.dataset.build === 'mockup';
+            const devPanel = document.getElementById('dev-panel');
+            if (!isMockupBuild) {
+                if (devPanel) devPanel.remove();
+                // Never expose the mock student's records in a production build.
+                MOCK = { state: 'unavailable' };
+            }
+            if (isMockupBuild && params.get('dev') === '1') document.body.dataset.dev = '1';
+            if (isMockupBuild && params.get('scenario') && SCENARIOS[params.get('scenario')]) MOCK = SCENARIOS[params.get('scenario')];
+            if (params.get('year')) MOCK.academic_year = params.get('year');
+            MOCK.term = 'annual';
+
+            setTimeout(renderDetails, 550);
+
+            document.querySelectorAll('.dev-panel button[data-state]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.dev-panel button[data-state]').forEach(b => b.dataset.active = 'false');
+                    btn.dataset.active = 'true';
+                    MOCK = SCENARIOS[btn.dataset.state] || SCENARIOS.default;
+                    renderDetails();
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#96131B">
+    <title>Term report · Ecole La Fontaine</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../shared/tokens.css">
+    <link rel="stylesheet" href="../shared/base.css">
+    <link rel="stylesheet" href="../shared/components.css">
+    <link rel="stylesheet" href="../shared/layout.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ═══════════════════════════════════════════════════════════════════
+           VERBATIM COPY OF REPORT TERM PREVIEW.html <style> BLOCK.
+           DO NOT EDIT HERE. If the design changes, edit the preview file
+           first, then copy the entire block back in. The only additions
+           are the i18n-hidden spans inside the markup, which do not affect
+           this CSS.
+           ═══════════════════════════════════════════════════════════════════ */
+
+        /* ── APP BASE ── */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #525659;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .top-bar {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1e1e24;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            border: 1px solid #444;
+            color: #fff;
+        }
+
+        .btn-print {
+            background: #10b981;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .btn-print:hover {
+            background: #059669;
+        }
+
+        /* ── SCALED WRAPPER ── */
+        .preview-scaler {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        /* ── WHITE A4 PREVIEW BOX ── */
+        .preview-box {
+            background: #ffffff;
+            width: 210mm;
+            height: 297mm;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transform-origin: top center;
+            transition: transform 0.1s ease;
+            padding: 1.27cm;
+            /* The 1.27cm margins from your image */
+        }
+
+        /* ── THE BIG CARD (THE CANVAS) ── */
+        .glowing-card {
+            flex: 1;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 1);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 0.4cm;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           THE REPORT CARD STYLES
+           ═══════════════════════════════════════════════════════════════ */
+        :root {
+            --crimson: #96131B;
+            --crimson-dark: #7B0E15;
+            --cream: #F5E7BD;
+            --gold: #E3A82B;
+            --ink: #111111;
+            --border-dark: #222222;
+            --border-cell: #333333;
+        }
+
+        .sheet-inner {
+            padding: 10px 16px 0 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            color: var(--ink);
+        }
+
+        /* Header */
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding-bottom: 4px;
+        }
+
+        .header-logo-box {
+            width: 70px;
+            height: 70px;
+            background: #f8f9fa;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .school-title-block {
+            text-align: center;
+        }
+
+        .school-name {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 25px;
+            font-weight: 800;
+            color: #000;
+            line-height: 1.1;
+        }
+
+        .school-motto {
+            font-size: 13px;
+            font-style: italic;
+            font-weight: 700;
+            color: #666;
+            letter-spacing: 2px;
+            margin: 1px 0 2px 0;
+        }
+
+        .school-location {
+            font-size: 15px;
+            font-weight: 700;
+            color: #111;
+        }
+
+        .crimson-rule {
+            width: 100%;
+            height: 3px;
+            background-color: var(--crimson);
+            border-radius: 2px;
+        }
+
+        .report-main-title {
+            text-align: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+            padding: 4px 0;
+            color: #000;
+        }
+
+        .report-term-subtitle {
+            text-align: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+            padding: 4px 0 6px 0;
+            color: #000;
+        }
+
+        /* Student Box */
+        .student-box {
+            border: 1.5px solid var(--border-dark);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+
+        .student-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        .student-table td {
+            padding: 4.5px 12px;
+            font-size: 15.5px;
+            color: #000;
+            border-bottom: 1.2px solid var(--border-dark);
+            border-right: 1.2px solid var(--border-dark);
+        }
+
+        .student-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .student-table td:last-child {
+            border-right: none;
+        }
+
+        .field-label {
+            font-weight: 800;
+            margin-right: 6px;
+        }
+
+        .field-value {
+            font-weight: 600;
+        }
+
+        /* Performance Table */
+        .perf-wrapper {
+            border: 1.5px solid var(--border-dark);
+            border-radius: 10px 10px 0 0;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+
+        .perf-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        .perf-banner {
+            background-color: var(--crimson);
+            color: #fff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            text-align: center;
+            padding: 4px 0;
+            border-bottom: 1.2px solid #fff;
+        }
+
+        .th-crimson {
+            background-color: var(--crimson);
+            color: #fff;
+            font-weight: 800;
+            font-size: 15.5px;
+            text-align: center;
+            border-right: 1.2px solid #fff;
+            border-bottom: 1.2px solid var(--border-dark);
+            padding: 3px 0;
+        }
+
+        .th-crimson:last-child {
+            border-right: none;
+        }
+
+        .th-cream-group {
+            background-color: var(--cream);
+            color: #000;
+            font-weight: 800;
+            font-size: 15.5px;
+            text-align: center;
+            padding: 2px 0;
+            border-right: 1.2px solid var(--border-dark);
+            border-bottom: 1.2px solid var(--border-dark);
+        }
+
+        .th-cream-sub {
+            background-color: var(--cream);
+            color: #000;
+            font-weight: 700;
+            font-size: 14.5px;
+            text-align: center;
+            padding: 2px 0;
+            border-right: 1.2px solid var(--border-dark);
+            border-bottom: 1.2px solid var(--border-dark);
+        }
+
+        .section-row td {
+            background-color: var(--cream);
+            color: #000;
+            font-weight: 800;
+            font-size: 14.5px;
+            text-align: left;
+            padding: 3px 10px;
+            border-bottom: 1.2px solid var(--border-dark);
+        }
+
+        .subject-row td {
+            background-color: #fff;
+            color: #000;
+            font-weight: 700;
+            font-size: 14.5px;
+            padding: 3px 6px;
+            text-align: center;
+            border-right: 1.2px solid var(--border-cell);
+            border-bottom: 1.2px solid var(--border-cell);
+        }
+
+        .subject-row td:first-child {
+            text-align: left;
+            padding-left: 8px;
+        }
+
+        .subject-row td:last-child {
+            border-right: none;
+        }
+
+        .perf-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ── UPDATED SUMMARY PILL (6 ITEMS, 6 COLUMNS) ── */
+        .summary-pill {
+            background-color: var(--crimson);
+            border-radius: 10px;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            /* 6 equal columns */
+            color: #fff;
+            padding: 5px 0;
+            margin-bottom: 6px;
+        }
+
+        .summary-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-right: 1.3px solid rgba(255, 255, 255, 0.75);
+            padding: 0 4px;
+            /* Slightly reduced padding to fit all 6 */
+        }
+
+        .summary-col:last-child {
+            border-right: none;
+        }
+
+        .summary-label {
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 1px;
+            white-space: nowrap;
+        }
+
+        .summary-val {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+
+        .summary-val sup {
+            font-size: 10px;
+            font-weight: 800;
+            vertical-align: super;
+        }
+
+        /* Grading Scale */
+        .grading-box {
+            border: 1.5px solid var(--border-dark);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+
+        .grading-header {
+            background-color: var(--cream);
+            text-align: center;
+            font-weight: 800;
+            font-size: 15px;
+            padding: 2px 0;
+            border-bottom: 1.2px solid var(--border-dark);
+        }
+
+        .grading-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+
+        .grade-cell {
+            text-align: center;
+            padding: 3px 2px;
+            border-right: 1.2px solid var(--border-dark);
+            font-weight: 700;
+            font-size: 13.5px;
+            line-height: 1.2;
+        }
+
+        .grade-cell:last-child {
+            border-right: none;
+        }
+
+        /* Signatures */
+        .auth-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 110px;
+            gap: 10px;
+            align-items: stretch;
+            margin-bottom: 6px;
+        }
+
+        .sig-box {
+            border: 1.5px solid var(--border-dark);
+            border-radius: 10px;
+            padding: 6px 14px 4px 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+        }
+
+        .sig-title {
+            font-weight: 800;
+            font-size: 14px;
+            color: #000;
+        }
+
+        .sig-line-wrap {
+            margin-top: 20px;
+        }
+
+        .sig-line {
+            width: 100%;
+            height: 1.5px;
+            background-color: #111;
+        }
+
+        .sig-name {
+            font-weight: 700;
+            font-size: 13px;
+            margin-top: 3px;
+            color: #000;
+        }
+
+        /* QR Card */
+        .qr-card {
+            border: 1.5px solid var(--border-dark);
+            border-radius: 10px;
+            padding: 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #fff;
+        }
+
+        .qr-svg {
+            width: 70px;
+            height: 70px;
+            display: block;
+        }
+
+        .qr-badge {
+            width: 100%;
+            background-color: var(--crimson);
+            color: #fff;
+            border-radius: 6px;
+            padding: 3px 4px;
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            font-size: 8px;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        /* Attestation / Done At */
+        .attestation-line {
+            width: 100%;
+            height: 2px;
+            background-color: var(--crimson);
+            margin-bottom: 4px;
+        }
+
+        .attestation-text {
+            text-align: center;
+            font-weight: 700;
+            font-size: 14px;
+            line-height: 1.2;
+            color: #000;
+        }
+
+        /* ── OUTSIDE FOOTER ── */
+        .outside-footer {
+            width: 100%;
+            padding-top: 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .footer-motto {
+            font-size: 13px;
+            font-weight: bold;
+            font-style: italic;
+            color: #333;
+            white-space: nowrap;
+        }
+
+        .footer-contacts {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            white-space: nowrap;
+            font-size: 10.5px;
+            color: #000;
+            font-weight: 600;
+            width: 100%;
+            flex-wrap: nowrap;
+            gap: 6px;
+        }
+
+        .footer-contacts span {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            flex-shrink: 1;
+        }
+
+        .footer-contacts i {
+            font-size: 12px;
+            color: #96131B;
+            flex-shrink: 0;
+        }
+
+        .separator {
+            color: #888;
+            font-weight: normal;
+            margin: 0 3px;
+            flex-shrink: 0;
+        }
+
+        /* ── PRINT MEDIA QUERY ── */
+        @page {
+            size: A4 portrait;
+            margin: 1.27cm;
+            /* NARROW MARGIN TOLERANCE */
+        }
+
+        @media print {
+
+            html,
+            body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+                background: #fff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .top-bar {
+                display: none !important;
+            }
+
+            .preview-scaler {
+                overflow: visible;
+                display: block;
+            }
+
+            /* Let the report scale exactly to A4 without clipping */
+            .preview-box {
+                transform: none !important;
+                box-shadow: none !important;
+                border: none !important;
+                margin: 0 !important;
+                width: 210mm !important;
+                height: 297mm !important;
+                padding: 1.27cm !important;
+                page-break-after: avoid;
+                page-break-inside: avoid;
+            }
+
+            .glowing-card {
+                box-shadow: none !important;
+                border: 1px solid #ccc !important;
+                border-radius: 12px;
+                margin-bottom: 0 !important;
+                height: 100% !important;
+                /* fill the remaining A4 space */
+                display: flex;
+                flex-direction: column;
+            }
+
+            .sheet-inner {
+                padding: 8px 12px 0 12px !important;
+                /* slightly tighter */
+                height: 100% !important;
+            }
+
+            /* Compress the table rows slightly so it fits inside the card */
+            .student-table td {
+                padding: 3px 10px !important;
+                font-size: 14px !important;
+            }
+
+            .subject-row td {
+                padding: 1.5px 4px !important;
+                font-size: 12.5px !important;
+            }
+
+            .section-row td {
+                padding: 2px 8px !important;
+                font-size: 12.5px !important;
+            }
+
+            .th-crimson,
+            .th-cream-group,
+            .th-cream-sub {
+                padding: 1.5px 0 !important;
+                font-size: 12.5px !important;
+            }
+
+            .summary-pill {
+                padding: 3px 0 !important;
+                margin-bottom: 4px !important;
+            }
+
+            .summary-val {
+                font-size: 15px !important;
+            }
+
+            .grading-header {
+                font-size: 13px !important;
+                padding: 1px 0 !important;
+            }
+
+            .grade-cell {
+                font-size: 11.5px !important;
+                padding: 1.5px 1px !important;
+            }
+
+            .sig-title {
+                font-size: 12px !important;
+            }
+
+            .sig-line-wrap {
+                margin-top: 12px !important;
+            }
+
+            .qr-svg {
+                width: 60px !important;
+                height: 60px !important;
+            }
+
+            .attestation-text {
+                font-size: 12px !important;
+            }
+
+            .footer-motto {
+                font-size: 11px !important;
+            }
+
+            .footer-contacts {
+                font-size: 8.5px !important;
+                gap: 3px !important;
+            }
+
+            .footer-contacts i {
+                font-size: 9px !important;
+            }
+
+            .separator {
+                margin: 0 1px !important;
+            }
+
+            /* Hide the toast notification during print */
+            .elf-toasts {
+                display: none !important;
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           SHELL OVERRIDES — page-specific.
+           These adjust the page's interaction with the ELF shell
+           (topbar + action bar + state screens). They do NOT touch
+           the report card itself.
+           ═══════════════════════════════════════════════════════════════════ */
+
+        /* When the page is wrapped in the ELF app shell, the preview's
+           body-level flex centering must be neutralised so the topbar
+           and footer can sit above/below the report. */
+        body.elf-page {
+            display: block;
+            padding: 0;
+            background: var(--bg-page);
+            min-height: 100vh;
+        }
+
+        .elf-app__main {
+            padding-top: var(--sp-4);
+            padding-bottom: var(--sp-6);
+        }
+
+        /* Action bar */
+        .report-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--sp-2);
+            max-width: 900px;
+            margin: 0 auto var(--sp-4);
+            align-items: center;
+        }
+
+        .report-actions__spacer {
+            flex: 1;
+        }
+
+        @media (max-width: 520px) {
+            .report-actions .elf-btn {
+                flex: 1 1 auto;
+            }
+
+            .report-actions__spacer {
+                display: none;
+            }
+        }
+
+        /* Loading */
+        .report-loading {
+            padding: var(--sp-8) var(--sp-4);
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .report-loading__spinner {
+            width: 36px;
+            height: 36px;
+            margin: 0 auto var(--sp-3);
+            border-radius: 50%;
+            border: 3px solid var(--accent-soft);
+            border-top-color: var(--accent);
+            animation: report-spin 0.8s linear infinite;
+        }
+
+        @keyframes report-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .report-loading__spinner {
+                animation-duration: 2s;
+            }
+        }
+
+        .report-loading__label {
+            font-size: var(--fs-sm);
+            color: var(--fg-muted);
+        }
+
+        /* State screens */
+        .state-screen {
+            display: none;
+            text-align: center;
+            padding: var(--sp-9) var(--sp-4) var(--sp-7);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .state-screen[data-active="true"] {
+            display: block;
+        }
+
+        .state-screen__icon {
+            width: 72px;
+            height: 72px;
+            border-radius: var(--r-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--sp-5);
+            font-size: 28px;
+            background: var(--bg-surface-alt);
+            color: var(--fg-muted);
+            border: 1px solid var(--bd-subtle);
+        }
+
+        .state-screen__icon--warn {
+            background: var(--warn-soft);
+            color: var(--warn-fg);
+            border-color: transparent;
+        }
+
+        .state-screen__icon--err {
+            background: var(--err-soft);
+            color: var(--err-fg);
+            border-color: transparent;
+        }
+
+        .state-screen__icon--info {
+            background: var(--info-soft);
+            color: var(--info-fg);
+            border-color: transparent;
+        }
+
+        .state-screen__title {
+            font-family: var(--font-display);
+            font-size: var(--fs-fluid-xl);
+            font-weight: var(--fw-bold);
+            color: var(--fg-strong);
+            margin-bottom: var(--sp-2);
+            line-height: var(--lh-tight);
+            letter-spacing: var(--tracking-tight);
+        }
+
+        .state-screen__body {
+            font-size: var(--fs-base);
+            color: var(--fg-muted);
+            line-height: var(--lh-loose);
+            max-width: 440px;
+            margin: 0 auto var(--sp-5);
+        }
+
+        .state-screen__actions {
+            display: flex;
+            gap: var(--sp-2);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        body[data-state-active="true"] .elf-footer {
+            display: none;
+        }
+
+        /* Grade chips — carried over from the good version */
+        .grade-chip {
+            display: inline-block;
+            min-width: 22px;
+            padding: 0 5px;
+            border-radius: 3px;
+            font-weight: 800;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .grade-chip--a {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .grade-chip--b {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .grade-chip--c {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .grade-chip--s {
+            background: #ffe4e6;
+            color: #9f1239;
+        }
+
+        .grade-chip--f {
+            background: #fecaca;
+            color: #7f1d1d;
+        }
+
+        .grade-chip--none {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        .subject-row.absent td {
+            color: #94a3b8;
+        }
+
+        .subject-row .mark-fail {
+            color: #b3261e;
+        }
+
+        /* Dev panel */
+        .dev-panel {
+            position: fixed;
+            bottom: var(--sp-4);
+            right: var(--sp-4);
+            z-index: var(--z-toast);
+            display: none;
+            flex-direction: column;
+            gap: var(--sp-2);
+            align-items: flex-end;
+        }
+
+        body[data-dev="1"] .dev-panel {
+            display: flex;
+        }
+
+        .dev-panel__toggle {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--r-full);
+            background: var(--fg-strong);
+            color: var(--fg-inverse);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+            cursor: pointer;
+        }
+
+        .dev-panel__body {
+            background: var(--bg-elevated);
+            border: 1px solid var(--bd-base);
+            border-radius: var(--r-md);
+            padding: var(--sp-3);
+            box-shadow: var(--shadow-xl);
+            display: none;
+            max-width: 280px;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .dev-panel[data-open="true"] .dev-panel__body {
+            display: flex;
+        }
+
+        .dev-panel__heading {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--fg-soft);
+            margin-bottom: 2px;
+        }
+
+        .dev-panel button {
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: var(--bg-surface-alt);
+            color: var(--fg-base);
+            border: 1px solid var(--bd-subtle);
+            text-align: left;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .dev-panel button:hover {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .dev-panel button[data-active="true"] {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        /* Print: also hide ELF chrome */
+        @media print {
+
+            .elf-topbar,
+            .elf-footer,
+            .elf-skip,
+            .dev-panel,
+            .report-actions,
+            .report-loading,
+            .state-screen {
+                display: none !important;
+            }
+
+            .elf-app__main {
+                padding: 0 !important;
+                max-width: none !important;
+            }
+
+            body.elf-page {
+                background: #fff !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="elf-page" data-state-active="false">
+
+    <a href="#main" class="elf-skip">Skip to content</a>
+
+    <div class="elf-app elf-app--parent">
+
+        <div data-elf-topbar data-title="Ecole La Fontaine" data-sub-en="Term report" data-sub-fr="Bulletin trimestriel"
+            data-sub-rw="Indangamanota y'igihembwe" data-back="03-select.html" data-help="18-help.html"></div>
+
+        <main id="main" class="elf-app__main">
+
+            <!-- ACTION BAR — hidden on state screens -->
+            <div class="report-actions" id="report-actions">
+                <a href="03-select.html" class="elf-btn elf-btn--ghost elf-btn--sm">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    <span data-lang="en">Back</span>
+                    <span data-lang="fr" hidden>Retour</span>
+                    <span data-lang="rw" hidden>Subira inyuma</span>
+                </a>
+                <button type="button" class="elf-btn elf-btn--ghost elf-btn--sm" onclick="window.print()">
+                    <i class="fa-solid fa-print" aria-hidden="true"></i>
+                    <span data-lang="en">Print</span>
+                    <span data-lang="fr" hidden>Imprimer</span>
+                    <span data-lang="rw" hidden>Capa</span>
+                </button>
+                <a href="06-details-term.html" class="elf-btn elf-btn--ghost elf-btn--sm">
+                    <i class="fa-solid fa-table-list" aria-hidden="true"></i>
+                    <span data-lang="en">View details</span>
+                    <span data-lang="fr" hidden>Voir les détails</span>
+                    <span data-lang="rw" hidden>Reba amanota arambuye</span>
+                </a>
+                <div class="report-actions__spacer"></div>
+                <button type="button" class="elf-btn elf-btn--primary elf-btn--sm" onclick="downloadPdf()">
+                    <i class="fa-solid fa-download" aria-hidden="true"></i>
+                    <span data-lang="en">Download PDF</span>
+                    <span data-lang="fr" hidden>Télécharger PDF</span>
+                    <span data-lang="rw" hidden>Kuramo PDF</span>
+                </button>
+            </div>
+
+            <!-- LOADING -->
+            <div class="report-loading" id="report-loading" aria-live="polite">
+                <div class="report-loading__spinner" aria-hidden="true"></div>
+                <div class="report-loading__label">
+                    <span data-lang="en">Loading report…</span>
+                    <span data-lang="fr" hidden>Chargement du bulletin…</span>
+                    <span data-lang="rw" hidden>Indangamanota irategurwa…</span>
+                </div>
+            </div>
+
+            <!-- STATE SCREENS -->
+            <div class="state-screen" id="state-paused" role="alert" aria-live="assertive">
+                <div class="state-screen__icon state-screen__icon--warn"><i class="fa-solid fa-clock"
+                        aria-hidden="true"></i></div>
+                <h2 class="state-screen__title">
+                    <span data-lang="en">Temporarily unavailable</span>
+                    <span data-lang="fr" hidden>Temporairement indisponible</span>
+                    <span data-lang="rw" hidden>Ntibishoboka muri aka kanya</span>
+                </h2>
+                <p class="state-screen__body" id="state-paused-msg">
+                    <span data-lang="en">The portal is paused for a short time. Please try again later.</span>
+                    <span data-lang="fr" hidden>Le portail est temporairement suspendu. Veuillez réessayer plus
+                        tard.</span>
+                    <span data-lang="rw" hidden>Urubuga ntiruboneka muri aka kanya. Ongera ugerageze nyuma.</span>
+                </p>
+            </div>
+
+            <div class="state-screen" id="state-locked" role="alert" aria-live="assertive">
+                <div class="state-screen__icon state-screen__icon--info"><i class="fa-solid fa-lock"
+                        aria-hidden="true"></i></div>
+                <h2 class="state-screen__title">
+                    <span data-lang="en">Records not available</span>
+                    <span data-lang="fr" hidden>Dossiers indisponibles</span>
+                    <span data-lang="rw" hidden>Dosiye ntiziboneka</span>
+                </h2>
+                <p class="state-screen__body">
+                    <span data-lang="en">Results for this student are not available. Please contact the school
+                        office.</span>
+                    <span data-lang="fr" hidden>Les résultats de cet élève ne sont pas disponibles. Veuillez contacter
+                        le secrétariat.</span>
+                    <span data-lang="rw" hidden>Amanota y'uyu munyeshuri ntiboneka. Vugana n'ibiro by'ishuri.</span>
+                </p>
+            </div>
+
+            <div class="state-screen" id="state-pin-required" role="alert" aria-live="assertive">
+                <div class="state-screen__icon state-screen__icon--info"><i class="fa-solid fa-key"
+                        aria-hidden="true"></i></div>
+                <h2 class="state-screen__title">
+                    <span data-lang="en">PIN required</span>
+                    <span data-lang="fr" hidden>Code PIN requis</span>
+                    <span data-lang="rw" hidden>PIN irakenewe</span>
+                </h2>
+                <p class="state-screen__body">
+                    <span data-lang="en">Your PIN session has expired. Please enter your PIN again.</span>
+                    <span data-lang="fr" hidden>Votre session PIN a expiré. Veuillez saisir votre code à nouveau.</span>
+                    <span data-lang="rw" hidden>Igihe cya PIN yawe cyarangiye. Ongera wandike PIN yawe.</span>
+                </p>
+                <div class="state-screen__actions">
+                    <a href="02-pin.html" class="elf-btn elf-btn--primary">
+                        <i class="fa-solid fa-key" aria-hidden="true"></i>
+                        <span data-lang="en">Enter PIN</span>
+                        <span data-lang="fr" hidden>Saisir le PIN</span>
+                        <span data-lang="rw" hidden>Andika PIN</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="state-screen" id="state-not-found" role="alert" aria-live="assertive">
+                <div class="state-screen__icon state-screen__icon--err"><i class="fa-solid fa-link-slash"
+                        aria-hidden="true"></i></div>
+                <h2 class="state-screen__title">
+                    <span data-lang="en">Link not recognised</span>
+                    <span data-lang="fr" hidden>Lien non reconnu</span>
+                    <span data-lang="rw" hidden>Ihuza ntiramenyekanye</span>
+                </h2>
+                <p class="state-screen__body">
+                    <span data-lang="en">This QR code could not be found. Please check the booklet or contact the
+                        school office.</span>
+                    <span data-lang="fr" hidden>Ce code QR est introuvable. Vérifiez le livret ou contactez le
+                        secrétariat.</span>
+                    <span data-lang="rw" hidden>Iyi kode QR ntiyabonetse. Reba mu gatabo cyangwa uvugane n'ibiro
+                        by'ishuri.</span>
+                </p>
+            </div>
+
+            <div class="state-screen" id="state-inactive" role="alert" aria-live="assertive">
+                <div class="state-screen__icon state-screen__icon--info"><i class="fa-solid fa-user-clock"
+                        aria-hidden="true"></i></div>
+                <h2 class="state-screen__title">
+                    <span data-lang="en">Student record is inactive</span>
+                    <span data-lang="fr" hidden>Dossier de l'élève inactif</span>
+                    <span data-lang="rw" hidden>Dosiye y'umunyeshuri ntigikora</span>
+                </h2>
+                <p class="state-screen__body">
+                    <span data-lang="en">This record is no longer active. Please contact the school office for more
+                        information.</span>
+                    <span data-lang="fr" hidden>Ce dossier n'est plus actif. Veuillez contacter le secrétariat pour
+                        plus d'informations.</span>
+                    <span data-lang="rw" hidden>Iyi dosiye ntigikora. Saba ibisobanuro birambuye ku biro
+                        by'ishuri.</span>
+                </p>
+            </div>
+
+            <div class="state-screen" id="state-unavailable" role="alert" aria-live="assertive">
+                <div class="state-screen__icon state-screen__icon--info"><i class="fa-solid fa-file-circle-question"
+                        aria-hidden="true"></i></div>
+                <h2 class="state-screen__title">
+                    <span data-lang="en">This report is not available</span>
+                    <span data-lang="fr" hidden>Ce bulletin n'est pas disponible</span>
+                    <span data-lang="rw" hidden>Iyi ndangamanota ntiboneka</span>
+                </h2>
+                <p class="state-screen__body">
+                    <span data-lang="en">Results for this term have not been published yet. Please contact the school
+                        office.</span>
+                    <span data-lang="fr" hidden>Les résultats de ce trimestre n'ont pas encore été publiés. Veuillez
+                        contacter le secrétariat.</span>
+                    <span data-lang="rw" hidden>Amanota y'iki gihembwe ntarasohoka. Vugana n'ibiro by'ishuri.</span>
+                </p>
+                <div class="state-screen__actions">
+                    <a href="03-select.html" class="elf-btn elf-btn--ghost">
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                        <span data-lang="en">Back to selection</span>
+                        <span data-lang="fr" hidden>Retour à la sélection</span>
+                        <span data-lang="rw" hidden>Subira ku guhitamo</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="state-screen" id="state-network" role="alert" aria-live="assertive">
+                <div class="state-screen__icon state-screen__icon--err"><i class="fa-solid fa-wifi"
+                        aria-hidden="true"></i></div>
+                <h2 class="state-screen__title">
+                    <span data-lang="en">Cannot connect</span>
+                    <span data-lang="fr" hidden>Connexion impossible</span>
+                    <span data-lang="rw" hidden>Ntibishobotse guhuza</span>
+                </h2>
+                <p class="state-screen__body">
+                    <span data-lang="en">Please check your internet connection and try again.</span>
+                    <span data-lang="fr" hidden>Vérifiez votre connexion internet et réessayez.</span>
+                    <span data-lang="rw" hidden>Reba niba internet ihari, hanyuma wongere ugerageze.</span>
+                </p>
+                <div class="state-screen__actions">
+                    <button class="elf-btn elf-btn--secondary" onclick="location.reload()">
+                        <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+                        <span data-lang="en">Retry</span>
+                        <span data-lang="fr" hidden>Réessayer</span>
+                        <span data-lang="rw" hidden>Ongera ugerageze</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="state-screen" id="state-server" role="alert" aria-live="assertive">
+                <div class="state-screen__icon state-screen__icon--err"><i class="fa-solid fa-triangle-exclamation"
+                        aria-hidden="true"></i></div>
+                <h2 class="state-screen__title">
+                    <span data-lang="en">Something went wrong</span>
+                    <span data-lang="fr" hidden>Une erreur est survenue</span>
+                    <span data-lang="rw" hidden>Habaye ikibazo</span>
+                </h2>
+                <p class="state-screen__body">
+                    <span data-lang="en">The server is having trouble right now. Please try again in a moment.</span>
+                    <span data-lang="fr" hidden>Le serveur rencontre un problème. Veuillez réessayer dans un
+                        instant.</span>
+                    <span data-lang="rw" hidden>Seriveri ifite ikibazo muri aka kanya. Ongera ugerageze nyuma
+                        y'akanya.</span>
+                </p>
+                <div class="state-screen__actions">
+                    <button class="elf-btn elf-btn--secondary" onclick="location.reload()">
+                        <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+                        <span data-lang="en">Retry</span>
+                        <span data-lang="fr" hidden>Réessayer</span>
+                        <span data-lang="rw" hidden>Ongera ugerageze</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════════════════════
+                 REPORT PREVIEW — verbatim from REPORT TERM PREVIEW.html
+                 The only additions are data-fill attributes and data-lang
+                 spans. Structure, classes, and CSS come straight from the
+                 preview.
+                 ═══════════════════════════════════════════════════════════ -->
+            <div class="preview-scaler" id="scaler-wrapper" hidden>
+                <div class="preview-box" id="report-preview">
+                    <div class="glowing-card">
+                        <div class="sheet-inner">
+
+                            <!-- HEADER SECTION -->
+                            <header>
+                                <div class="header-top">
+                                    <div class="header-logo-box">
+                                        <img src="../shared/assets/logo.png" alt=""
+                                            style="max-width:100%;max-height:100%;object-fit:contain;display:block"
+                                            onerror="this.style.display='none';this.parentElement.textContent='LOGO'">
+                                    </div>
+                                    <div class="school-title-block">
+                                        <h1 class="school-name" data-fill="school-name">ECOLE LA FONTAINE</h1>
+                                        <div class="school-motto" data-fill="school-motto">'WE EXCEL'</div>
+                                        <div class="school-location" data-fill="school-location">Rubavu, Rwanda</div>
+                                    </div>
+                                </div>
+                                <div class="crimson-rule"></div>
+                                <div class="report-main-title" data-fill="main-title">
+                                    <span data-lang="en">END OF TERM REPORT CARD</span>
+                                    <span data-lang="fr" hidden>BULLETIN DE FIN DE TRIMESTRE</span>
+                                    <span data-lang="rw" hidden>INDANGAMANOTA Y'IGIHEMBWE</span>
+                                </div>
+                                <div class="crimson-rule"></div>
+                                <div class="report-term-subtitle" data-fill="term-subtitle">
+                                    <span data-lang="en">First Term - 2026-2027</span>
+                                    <span data-lang="fr" hidden>Premier trimestre - 2026-2027</span>
+                                    <span data-lang="rw" hidden>Igihembwe cya mbere - 2026-2027</span>
+                                </div>
+                            </header>
+
+                            <!-- STUDENT INFO BOX -->
+                            <section class="student-box">
+                                <table class="student-table">
+                                    <colgroup>
+                                        <col style="width: 50%;" />
+                                        <col style="width: 50%;" />
+                                    </colgroup>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <span class="field-label">
+                                                    <span data-lang="en">GRADE:</span>
+                                                    <span data-lang="fr" hidden>NIVEAU :</span>
+                                                    <span data-lang="rw" hidden>ICYICIRO:</span>
+                                                </span>
+                                                <span class="field-value" data-fill="grade-level">PRIMARY 5</span>
+                                            </td>
+                                            <td>
+                                                <span class="field-label">
+                                                    <span data-lang="en">STUDENT NAME:</span>
+                                                    <span data-lang="fr" hidden>NOM DE L'ÉLÈVE :</span>
+                                                    <span data-lang="rw" hidden>AMAZINA Y'UMUNYESHURI:</span>
+                                                </span>
+                                                <span class="field-value" data-fill="student-name">NIYIGENA
+                                                    ESTHER</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <span class="field-label">
+                                                    <span data-lang="en">STUDENT CODE:</span>
+                                                    <span data-lang="fr" hidden>CODE ÉLÈVE :</span>
+                                                    <span data-lang="rw" hidden>NIMERO Y'UMUNYESHURI:</span>
+                                                </span>
+                                                <span class="field-value" data-fill="student-code">STU-2026-0223</span>
+                                            </td>
+                                            <td>
+                                                <span class="field-label">
+                                                    <span data-lang="en">CLASS:</span>
+                                                    <span data-lang="fr" hidden>CLASSE :</span>
+                                                    <span data-lang="rw" hidden>ISHURI:</span>
+                                                </span>
+                                                <span class="field-value" data-fill="class-name">PRIMARY 5</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </section>
+
+                            <!-- PERFORMANCE TABLE -->
+                            <section class="perf-wrapper">
+                                <div class="perf-banner">
+                                    <span data-lang="en">ACADEMIC PERFORMANCE</span>
+                                    <span data-lang="fr" hidden>PERFORMANCES ACADÉMIQUES</span>
+                                    <span data-lang="rw" hidden>UMUSARURO W'AMASOMO</span>
+                                </div>
+                                <table class="perf-table">
+                                    <colgroup>
+                                        <col style="width: 21.5%;" />
+                                        <col style="width: 9.2%;" />
+                                        <col style="width: 9.2%;" />
+                                        <col style="width: 9.6%;" />
+                                        <col style="width: 9.2%;" />
+                                        <col style="width: 9.2%;" />
+                                        <col style="width: 9.6%;" />
+                                        <col style="width: 11.5%;" />
+                                        <col style="width: 11.0%;" />
+                                    </colgroup>
+                                    <thead>
+                                        <tr>
+                                            <th class="th-crimson" rowspan="2">
+                                                <span data-lang="en">SUBJECTS</span>
+                                                <span data-lang="fr" hidden>MATIÈRES</span>
+                                                <span data-lang="rw" hidden>AMASOMO</span>
+                                            </th>
+                                            <th class="th-cream-group" colspan="3">
+                                                <span data-lang="en">MAXIMA</span>
+                                                <span data-lang="fr" hidden>MAXIMA</span>
+                                                <span data-lang="rw" hidden>MAXIMA</span>
+                                            </th>
+                                            <th class="th-cream-group" colspan="3" data-fill="term-header">
+                                                <span data-lang="en">TERM 1</span>
+                                                <span data-lang="fr" hidden>TRIMESTRE 1</span>
+                                                <span data-lang="rw" hidden>IGIHEMBWE 1</span>
+                                            </th>
+                                            <th class="th-crimson" rowspan="2">%</th>
+                                            <th class="th-crimson" rowspan="2">
+                                                <span data-lang="en">GRADE</span>
+                                                <span data-lang="fr" hidden>NOTE</span>
+                                                <span data-lang="rw" hidden>URWEGO</span>
+                                            </th>
+                                        </tr>
+                                        <tr>
+                                            <th class="th-cream-sub">
+                                                <span data-lang="en">Test</span>
+                                                <span data-lang="fr" hidden>Test</span>
+                                                <span data-lang="rw" hidden>Igerageza</span>
+                                            </th>
+                                            <th class="th-cream-sub">
+                                                <span data-lang="en">Exam</span>
+                                                <span data-lang="fr" hidden>Examen</span>
+                                                <span data-lang="rw" hidden>Ikizamini</span>
+                                            </th>
+                                            <th class="th-cream-sub">
+                                                <span data-lang="en">Total</span>
+                                                <span data-lang="fr" hidden>Total</span>
+                                                <span data-lang="rw" hidden>Igiteranyo</span>
+                                            </th>
+                                            <th class="th-cream-sub">
+                                                <span data-lang="en">Test</span>
+                                                <span data-lang="fr" hidden>Test</span>
+                                                <span data-lang="rw" hidden>Igerageza</span>
+                                            </th>
+                                            <th class="th-cream-sub">
+                                                <span data-lang="en">Exam</span>
+                                                <span data-lang="fr" hidden>Examen</span>
+                                                <span data-lang="rw" hidden>Ikizamini</span>
+                                            </th>
+                                            <th class="th-cream-sub">
+                                                <span data-lang="en">Total</span>
+                                                <span data-lang="fr" hidden>Total</span>
+                                                <span data-lang="rw" hidden>Igiteranyo</span>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="subject-rows">
+                                        <!-- rows injected by renderReport() -->
+                                    </tbody>
+                                </table>
+                            </section>
+
+                            <!-- SUMMARY PILL (6 ITEMS) -->
+                            <section class="summary-pill">
+                                <div class="summary-col">
+                                    <span class="summary-label">
+                                        <span data-lang="en">TOTAL TEST</span>
+                                        <span data-lang="fr" hidden>TOTAL TEST</span>
+                                        <span data-lang="rw" hidden>IGERAGEZA RYOSE</span>
+                                    </span>
+                                    <span class="summary-val" data-fill="total-test">—</span>
+                                </div>
+                                <div class="summary-col">
+                                    <span class="summary-label">
+                                        <span data-lang="en">TOTAL EXAM</span>
+                                        <span data-lang="fr" hidden>TOTAL EXAMEN</span>
+                                        <span data-lang="rw" hidden>IKIZAMINI CYOSE</span>
+                                    </span>
+                                    <span class="summary-val" data-fill="total-exam">—</span>
+                                </div>
+                                <div class="summary-col">
+                                    <span class="summary-label">
+                                        <span data-lang="en">TOTAL SCORE</span>
+                                        <span data-lang="fr" hidden>TOTAL GÉNÉRAL</span>
+                                        <span data-lang="rw" hidden>IGITERANYO</span>
+                                    </span>
+                                    <span class="summary-val" data-fill="total-score">—</span>
+                                </div>
+                                <div class="summary-col">
+                                    <span class="summary-label">
+                                        <span data-lang="en">AVERAGE</span>
+                                        <span data-lang="fr" hidden>MOYENNE</span>
+                                        <span data-lang="rw" hidden>IMPUZANDENGO</span>
+                                    </span>
+                                    <span class="summary-val" data-fill="average">—</span>
+                                </div>
+                                <div class="summary-col">
+                                    <span class="summary-label">
+                                        <span data-lang="en">GRADE</span>
+                                        <span data-lang="fr" hidden>NOTE</span>
+                                        <span data-lang="rw" hidden>URWEGO</span>
+                                    </span>
+                                    <span class="summary-val" data-fill="grade-summary">—</span>
+                                </div>
+                                <div class="summary-col">
+                                    <span class="summary-label">
+                                        <span data-lang="en">RANK</span>
+                                        <span data-lang="fr" hidden>RANG</span>
+                                        <span data-lang="rw" hidden>UMWANYA</span>
+                                    </span>
+                                    <span class="summary-val" data-fill="rank">—</span>
+                                </div>
+                            </section>
+
+                            <!-- GRADING SCALE -->
+                            <section class="grading-box">
+                                <div class="grading-header">
+                                    <span data-lang="en">GRADING SCALE</span>
+                                    <span data-lang="fr" hidden>BARÈME</span>
+                                    <span data-lang="rw" hidden>URWEGO RW'AMANOTA</span>
+                                </div>
+                                <div class="grading-grid">
+                                    <div class="grade-cell">90-100<br />A+</div>
+                                    <div class="grade-cell">80-89<br />A</div>
+                                    <div class="grade-cell">75-79<br />B</div>
+                                    <div class="grade-cell">70-74<br />C</div>
+                                    <div class="grade-cell">60-69<br />D</div>
+                                    <div class="grade-cell">50-59<br />S</div>
+                                    <div class="grade-cell">00-49<br />F</div>
+                                </div>
+                            </section>
+
+                            <!-- SIGNATURES & QR -->
+                            <section class="auth-row">
+                                <div class="sig-box">
+                                    <div class="sig-title">
+                                        <span data-lang="en">PARENT/GUARDIAN SIGNATURE</span>
+                                        <span data-lang="fr" hidden>SIGNATURE DU PARENT/TUTEUR</span>
+                                        <span data-lang="rw" hidden>UMUKONO W'UMUBYEYI/UMURERWA</span>
+                                    </div>
+                                    <div class="sig-line-wrap">
+                                        <div class="sig-line"></div>
+                                        <div class="sig-name">&nbsp;</div>
+                                    </div>
+                                </div>
+                                <div class="sig-box">
+                                    <div class="sig-title">
+                                        <span data-lang="en">THE SCHOOL HEADTEACHER</span>
+                                        <span data-lang="fr" hidden>LE DIRECTEUR DE L'ÉCOLE</span>
+                                        <span data-lang="rw" hidden>UMUYOBOZI W'ISHURI</span>
+                                    </div>
+                                    <div class="sig-line-wrap">
+                                        <div class="sig-line"></div>
+                                        <div class="sig-name" data-fill="headmaster">UWAYO GANZA Eugene</div>
+                                    </div>
+                                </div>
+                                <div class="qr-card" contenteditable="false">
+                                    <svg class="qr-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                        <rect width="100" height="100" fill="#ffffff" />
+                                        <rect x="4" y="4" width="24" height="24" fill="none" stroke="#111111"
+                                            stroke-width="4" />
+                                        <rect x="11" y="11" width="10" height="10" fill="#111111" />
+                                        <rect x="72" y="4" width="24" height="24" fill="none" stroke="#111111"
+                                            stroke-width="4" />
+                                        <rect x="79" y="11" width="10" height="10" fill="#111111" />
+                                        <rect x="4" y="72" width="24" height="24" fill="none" stroke="#111111"
+                                            stroke-width="4" />
+                                        <rect x="11" y="79" width="10" height="10" fill="#111111" />
+                                        <g fill="#111111">
+                                            <rect x="34" y="4" width="4" height="4" />
+                                            <rect x="42" y="4" width="8" height="4" />
+                                            <rect x="56" y="4" width="4" height="8" />
+                                            <rect x="64" y="8" width="4" height="8" />
+                                            <rect x="34" y="12" width="8" height="4" />
+                                            <rect x="46" y="12" width="4" height="8" />
+                                            <rect x="52" y="16" width="8" height="4" />
+                                            <rect x="34" y="24" width="4" height="8" />
+                                            <rect x="42" y="24" width="12" height="4" />
+                                            <rect x="60" y="24" width="8" height="4" />
+                                            <rect x="4" y="34" width="8" height="4" />
+                                            <rect x="16" y="34" width="12" height="4" />
+                                            <rect x="34" y="34" width="4" height="4" />
+                                            <rect x="64" y="34" width="8" height="4" />
+                                            <rect x="78" y="34" width="4" height="8" />
+                                            <rect x="88" y="34" width="8" height="4" />
+                                            <rect x="8" y="42" width="4" height="8" />
+                                            <rect x="20" y="42" width="8" height="4" />
+                                            <rect x="72" y="42" width="8" height="4" />
+                                            <rect x="86" y="42" width="4" height="8" />
+                                            <rect x="4" y="54" width="12" height="4" />
+                                            <rect x="22" y="52" width="6" height="6" />
+                                            <rect x="70" y="52" width="4" height="8" />
+                                            <rect x="80" y="54" width="12" height="4" />
+                                            <rect x="8" y="62" width="8" height="4" />
+                                            <rect x="24" y="62" width="4" height="6" />
+                                            <rect x="34" y="64" width="8" height="4" />
+                                            <rect x="48" y="64" width="8" height="4" />
+                                            <rect x="62" y="64" width="4" height="8" />
+                                            <rect x="76" y="62" width="8" height="4" />
+                                            <rect x="90" y="62" width="6" height="6" />
+                                            <rect x="34" y="72" width="4" height="8" />
+                                            <rect x="44" y="72" width="4" height="12" />
+                                            <rect x="54" y="74" width="8" height="4" />
+                                            <rect x="68" y="72" width="12" height="4" />
+                                            <rect x="86" y="72" width="4" height="8" />
+                                            <rect x="34" y="84" width="8" height="4" />
+                                            <rect x="52" y="84" width="8" height="4" />
+                                            <rect x="66" y="82" width="6" height="6" />
+                                            <rect x="78" y="84" width="8" height="4" />
+                                            <rect x="92" y="84" width="4" height="12" />
+                                            <rect x="34" y="92" width="12" height="4" />
+                                            <rect x="50" y="92" width="4" height="4" />
+                                            <rect x="60" y="92" width="12" height="4" />
+                                            <rect x="76" y="92" width="10" height="4" />
+                                        </g>
+                                        <rect x="39" y="39" width="22" height="22" rx="4" fill="#ffffff" />
+                                        <path d="M43 42 Q50 40 57 42 L57 51 C57 56 50 59 50 59 C50 59 43 56 43 51 Z"
+                                            fill="none" stroke="#111111" stroke-width="1.6" />
+                                        <path d="M46 47 L50 48 L54 47 L54 52 L50 53 L46 52 Z" fill="none"
+                                            stroke="#111111" stroke-width="1.1" />
+                                    </svg>
+                                    <div class="qr-badge">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="#ffffff">
+                                            <path
+                                                d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z" />
+                                        </svg>
+                                        <span>
+                                            <span data-lang="en">Verify this<br />Report Card</span>
+                                            <span data-lang="fr" hidden>Vérifier ce<br />bulletin</span>
+                                            <span data-lang="rw" hidden>Emeza iyi<br />ndangamanota</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- ATTESTATION / DONE AT -->
+                            <div>
+                                <div class="attestation-line"></div>
+                                <div class="attestation-text" data-fill="attestation">
+                                    <span data-lang="en">Done at ECOLE LA FONTAINE, on <span
+                                            data-fill="attestation-date">22 Nov 2026</span></span>
+                                    <span data-lang="fr" hidden>Fait à ECOLE LA FONTAINE, le <span
+                                            data-fill="attestation-date-fr">22 Nov 2026</span></span>
+                                    <span data-lang="rw" hidden>Byakorewe i ECOLE LA FONTAINE, ku <span
+                                            data-fill="attestation-date-rw">22 Nov 2026</span></span>
+                                    <br />
+                                    <span data-fill="attestation-name">UWAYO GANZA Eugene</span><br />
+                                    <span data-lang="en">THE SCHOOL HEADTEACHER</span>
+                                    <span data-lang="fr" hidden>LE DIRECTEUR DE L'ÉCOLE</span>
+                                    <span data-lang="rw" hidden>UMUYOBOZI W'ISHURI</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- OUTSIDE FOOTER -->
+                    <div class="outside-footer">
+                        <div class="footer-motto">At ECOLE LA FONTAINE, We Excel</div>
+                        <div class="footer-contacts">
+                            <span><i class="fa-solid fa-location-dot"></i> Rubavu-Rugerero</span>
+                            <span class="separator">|</span>
+                            <span><i class="fa-solid fa-phone"></i> +250788534320</span>
+                            <span class="separator">|</span>
+                            <span>
+                                <i class="fa-brands fa-facebook"></i>
+                                <i class="fa-brands fa-youtube"></i>
+                                <i class="fa-brands fa-tiktok"></i>
+                                <i class="fa-brands fa-instagram"></i>
+                                <i class="fa-brands fa-x-twitter"></i>
+                                @ecoleslafontaine
+                            </span>
+                            <span class="separator">|</span>
+                            <span><i class="fa-solid fa-envelope"></i> ecoleslafontaine@gmail.com</span>
+                            <span class="separator">|</span>
+                            <span><i class="fa-solid fa-globe"></i> ecoleslafontaine.com</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="elf-footer">
+            <span data-lang="en">© 2026 Ecole La Fontaine · Rubavu, Rwanda</span>
+            <span data-lang="fr" hidden>© 2026 Ecole La Fontaine · Rubavu, Rwanda</span>
+            <span data-lang="rw" hidden>© 2026 Ecole La Fontaine · Rubavu, Rwanda</span>
+        </footer>
+    </div>
+
+    <!-- DEV PANEL -->
+    <div class="dev-panel" id="dev-panel" data-open="false">
+        <div class="dev-panel__body">
+            <div class="dev-panel__heading">Scenario</div>
+            <button data-state="default">default · pass</button>
+            <button data-state="fail">fail · low marks</button>
+            <button data-state="absent">absent · missing</button>
+            <button data-state="long-names">long names</button>
+            <button data-state="unavailable">unavailable</button>
+            <button data-state="paused">paused</button>
+            <button data-state="locked">locked</button>
+            <button data-state="pin-required">pin_required</button>
+            <button data-state="not-found">not_found</button>
+            <button data-state="inactive">inactive</button>
+            <button data-state="network-error">network_error</button>
+            <button data-state="server-error">server_error</button>
+        </div>
+        <div class="dev-panel__toggle" role="button" tabindex="0"
+            onclick="this.parentElement.dataset.open = this.parentElement.dataset.open === 'true' ? 'false' : 'true'"
+            aria-label="Toggle dev panel">
+            <i class="fa-solid fa-bug" aria-hidden="true"></i>
+        </div>
+    </div>
+
+    <script src="../shared/mock.js"></script>
+    <script>
+        /* ═══════════════════════════════════════════════════════════════════
+           MOCK DATA — mirrors the API's `report` action.
+           Server decides everything. Browser displays what it is given.
+           ═══════════════════════════════════════════════════════════════════ */
+        const SCENARIOS = {
+            'default': {
+                state: 'ok',
+                academic_year: '2026-2027',
+                term: '1',
+                class_name: 'PRIMARY 5',
+                class_size: 26,
+                student: { name: 'NIYIGENA ESTHER', student_code: 'STU-2026-0223' },
+                school: { name: 'ECOLE LA FONTAINE', motto: 'WE EXCEL', location: 'Rubavu, Rwanda' },
+                report: {
+                    subjects: [
+                        { group: 'core', name: 'Mathematics', test: 25, test_max: 30, exam: 60, exam_max: 70, total_max: 100, mark: 85, percent: 25.1, grade: 'F' },
+                        { group: 'core', name: 'English', test: 21, test_max: 30, exam: 60, exam_max: 70, total_max: 100, mark: 81, percent: 24.4, grade: 'F' },
+                        { group: 'core', name: 'Kinyarwanda', test: 30, test_max: 30, exam: 60, exam_max: 70, total_max: 100, mark: 90, percent: 30.3, grade: 'F' },
+                        { group: 'core', name: 'French', test: 27, test_max: 30, exam: 60, exam_max: 70, total_max: 100, mark: 87, percent: 27.5, grade: 'F' },
+                        { group: 'core', name: 'SET', test: 26, test_max: 20, exam: 40, exam_max: 60, total_max: 80, mark: 66, percent: 33.1, grade: 'F' },
+                        { group: 'core', name: 'SSRE', test: 23, test_max: 20, exam: 40, exam_max: 60, total_max: 80, mark: 63, percent: 28.8, grade: 'F' },
+                        { group: 'noncore', name: 'Reading', test: null, test_max: null, exam: null, exam_max: null, total_max: 40, mark: null, percent: null, grade: '—' },
+                        { group: 'noncore', name: 'Creative Arts', test: null, test_max: null, exam: null, exam_max: null, total_max: 40, mark: null, percent: null, grade: '—' },
+                        { group: 'noncore', name: 'Sports', test: null, test_max: null, exam: null, exam_max: null, total_max: 20, mark: null, percent: null, grade: '—' }
+                    ]
+                },
+                summary: {
+                    total_test: 152.8, max_test: 330,
+                    total_exam: 100, max_exam: 330,
+                    total_marks: 252.8, max_marks: 660,
+                    average: 23.3, grade: 'F',
+                    rank: 16, class_size: 26
+                },
+                published_at: '2026-11-22T00:00:00Z',
+                verification_code: 'ELF-2026-1-T1-A7K9M2X4',
+                headmaster: 'UWAYO GANZA Eugene'
+            },
+            'fail': {
+                state: 'ok', academic_year: '2026-2027', term: '1',
+                class_name: 'PRIMARY 4', class_size: 38,
+                student: { name: 'NKURUNZIZA Alice', student_code: 'STU-2026-0152' },
+                school: { name: 'ECOLE LA FONTAINE', motto: 'WE EXCEL', location: 'Rubavu, Rwanda' },
+                report: {
+                    subjects: [
+                        { group: 'core', name: 'Mathematics', test: 8, test_max: 30, exam: 24, exam_max: 70, total_max: 100, mark: 32, percent: 32.0, grade: 'F' },
+                        { group: 'core', name: 'English', test: 12, test_max: 30, exam: 29, exam_max: 70, total_max: 100, mark: 41, percent: 41.0, grade: 'F' },
+                        { group: 'core', name: 'Kinyarwanda', test: 17, test_max: 30, exam: 38, exam_max: 70, total_max: 100, mark: 55, percent: 55.0, grade: 'S' },
+                        { group: 'core', name: 'Science', test: 11, test_max: 30, exam: 27, exam_max: 70, total_max: 100, mark: 38, percent: 38.0, grade: 'F' },
+                        { group: 'core', name: 'Social Studies', test: 13, test_max: 30, exam: 31, exam_max: 70, total_max: 100, mark: 44, percent: 44.0, grade: 'F' },
+                        { group: 'core', name: 'French', test: 14, test_max: 30, exam: 33, exam_max: 70, total_max: 100, mark: 47, percent: 47.0, grade: 'F' }
+                    ]
+                },
+                summary: { total_test: 92, max_test: 330, total_exam: 165, max_exam: 330, total_marks: 257, max_marks: 660, average: 42.8, grade: 'F', rank: 32, class_size: 38 },
+                published_at: '2026-11-22T00:00:00Z',
+                verification_code: 'ELF-2026-1-T1-X9M4P2K8',
+                headmaster: 'UWAYO GANZA Eugene'
+            },
+            'absent': {
+                state: 'ok', academic_year: '2026-2027', term: '1',
+                class_name: 'PRIMARY 4', class_size: 38,
+                student: { name: 'KAMALI Moses', student_code: 'STU-2026-0150' },
+                school: { name: 'ECOLE LA FONTAINE', motto: 'WE EXCEL', location: 'Rubavu, Rwanda' },
+                report: {
+                    subjects: [
+                        { group: 'core', name: 'Mathematics', test: 22, test_max: 30, exam: 50, exam_max: 70, total_max: 100, mark: 72, percent: 72.0, grade: 'C' },
+                        { group: 'core', name: 'English', test: null, test_max: 30, exam: null, exam_max: 70, total_max: 100, mark: null, percent: null, grade: '—', absent: true },
+                        { group: 'core', name: 'Kinyarwanda', test: 25, test_max: 30, exam: 55, exam_max: 70, total_max: 100, mark: 80, percent: 80.0, grade: 'A' },
+                        { group: 'core', name: 'Science', test: 19, test_max: 30, exam: 46, exam_max: 70, total_max: 100, mark: 65, percent: 65.0, grade: 'D' },
+                        { group: 'core', name: 'Social Studies', test: null, test_max: 30, exam: null, exam_max: 70, total_max: 100, mark: null, percent: null, grade: '—', absent: true },
+                        { group: 'core', name: 'French', test: 21, test_max: 30, exam: 49, exam_max: 70, total_max: 100, mark: 70, percent: 70.0, grade: 'C' }
+                    ]
+                },
+                summary: { total_test: 87, max_test: 180, total_exam: 200, max_exam: 420, total_marks: 287, max_marks: 600, average: 71.8, grade: 'C', rank: 8, class_size: 38 },
+                published_at: '2026-11-22T00:00:00Z',
+                verification_code: 'ELF-2026-1-T1-K2L9V4R6',
+                headmaster: 'UWAYO GANZA Eugene'
+            },
+            'long-names': {
+                state: 'ok', academic_year: '2026-2027', term: '1',
+                class_name: 'PRIMARY 4 — SECTION FRANCOPHONE', class_size: 38,
+                student: { name: 'NKURUNZIZA Jean-Baptiste-Marie', student_code: 'STU-2026-0148' },
+                school: { name: 'ECOLE LA FONTAINE', motto: 'WE EXCEL', location: 'Rubavu, Rwanda' },
+                report: {
+                    subjects: [
+                        { group: 'core', name: 'Mathematics', test: 25, test_max: 30, exam: 60, exam_max: 70, total_max: 100, mark: 85, percent: 78.0, grade: 'B' },
+                        { group: 'core', name: 'English Language Arts', test: 21, test_max: 30, exam: 60, exam_max: 70, total_max: 100, mark: 81, percent: 64.0, grade: 'D' },
+                        { group: 'core', name: 'Kinyarwanda', test: 30, test_max: 30, exam: 60, exam_max: 70, total_max: 100, mark: 90, percent: 85.0, grade: 'A' },
+                        { group: 'core', name: 'Integrated Science', test: 22, test_max: 30, exam: 49, exam_max: 70, total_max: 100, mark: 71, percent: 71.0, grade: 'C' },
+                        { group: 'core', name: 'Social Studies', test: 20, test_max: 30, exam: 48, exam_max: 70, total_max: 100, mark: 68, percent: 68.0, grade: 'D' },
+                        { group: 'core', name: 'Français (Langue 2)', test: 17, test_max: 30, exam: 41, exam_max: 70, total_max: 100, mark: 58, percent: 58.0, grade: 'S' }
+                    ]
+                },
+                summary: { total_test: 152.8, max_test: 330, total_exam: 100, max_exam: 330, total_marks: 424, max_marks: 660, average: 70.7, grade: 'C', rank: 5, class_size: 38 },
+                published_at: '2026-11-22T00:00:00Z',
+                verification_code: 'ELF-2026-1-T1-Z1Y2X3W4',
+                headmaster: 'UWAYO GANZA Eugene'
+            },
+            'unavailable': { state: 'unavailable' },
+            'paused': { state: 'paused', paused_message: null },
+            'locked': { state: 'locked' },
+            'pin-required': { state: 'pin_required' },
+            'not-found': { state: 'not_found' },
+            'inactive': { state: 'inactive' },
+            'network-error': { state: 'network_error' },
+            'server-error': { state: 'server_error' }
+        };
+
+        let MOCK = SCENARIOS.default;
+
+        function lang() {
+            return document.documentElement.getAttribute('lang') || 'en';
+        }
+
+        function esc(s) {
+            return String(s == null ? '' : s)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function fmtNum(n) {
+            if (n == null || n === '') return '—';
+            return Number(n).toFixed(1).replace(/\.0$/, '');
+        }
+
+        function fmtDate(iso) {
+            if (!iso) return '—';
+            const d = new Date(iso);
+            if (Number.isNaN(d.getTime())) return '—';
+            const locales = { en: 'en-GB', fr: 'fr-FR', rw: 'en-GB' };
+            return d.toLocaleDateString(locales[lang()] || 'en-GB', {
+                day: 'numeric', month: 'short', year: 'numeric'
+            });
+        }
+
+        function ordinal(n) {
+            if (n == null) return '';
+            const v = n % 100;
+            if (v >= 11 && v <= 13) return 'th';
+            switch (n % 10) {
+                case 1: return 'st';
+                case 2: return 'nd';
+                case 3: return 'rd';
+                default: return 'th';
+            }
+        }
+
+        function fmtRank(rank, classSize) {
+            if (rank == null || rank === '') return '—';
+            const L = lang();
+            if (L === 'fr') return rank + '<sup>e</sup> sur ' + classSize;
+            if (L === 'rw') return rank + ' kuri ' + classSize;
+            return rank + '<sup>' + ordinal(rank) + '</sup> of ' + classSize;
+        }
+
+        function gradeChip(grade) {
+            const g = String(grade || '').toUpperCase();
+            let mod = 'grade-chip--none';
+            if (g === 'A+' || g === 'A') mod = 'grade-chip--a';
+            else if (g === 'B') mod = 'grade-chip--b';
+            else if (g === 'C' || g === 'D') mod = 'grade-chip--c';
+            else if (g === 'S') mod = 'grade-chip--s';
+            else if (g === 'F') mod = 'grade-chip--f';
+            return '<span class="grade-chip ' + mod + '">' + esc(grade || '—') + '</span>';
+        }
+
+        function termTitle(term, year) {
+            const L = lang();
+            const titles = {
+                '1': { en: 'First Term', fr: 'Premier trimestre', rw: 'Igihembwe cya mbere' },
+                '2': { en: 'Second Term', fr: 'Deuxième trimestre', rw: 'Igihembwe cya kabiri' },
+                '3': { en: 'Third Term', fr: 'Troisième trimestre', rw: 'Igihembwe cya gatatu' },
+                'annual': { en: 'Annual', fr: 'Annuel', rw: 'Umwaka wose' }
+            };
+            const t = titles[term] || { en: 'Term ' + term };
+            return (t[L] || t.en) + ' - ' + year;
+        }
+
+        function termHeaderLabel(term) {
+            const L = lang();
+            const labels = {
+                '1': { en: 'TERM 1', fr: 'TRIMESTRE 1', rw: 'IGIHEMBWE 1' },
+                '2': { en: 'TERM 2', fr: 'TRIMESTRE 2', rw: 'IGIHEMBWE 2' },
+                '3': { en: 'TERM 3', fr: 'TRIMESTRE 3', rw: 'IGIHEMBWE 3' },
+                'annual': { en: 'ANNUAL', fr: 'ANNUEL', rw: 'UMWAKA WOSE' }
+            };
+            const t = labels[term] || { en: 'TERM ' + term };
+            return t[L] || t.en;
+        }
+
+        /* ── Render ──────────────────────────────────────────────── */
+        function renderReport() {
+            const loading = document.getElementById('report-loading');
+            const scaler = document.getElementById('scaler-wrapper');
+            const actions = document.getElementById('report-actions');
+
+            document.querySelectorAll('.state-screen').forEach(el => el.dataset.active = 'false');
+            document.body.dataset.stateActive = 'false';
+
+            if (MOCK.state !== 'ok') {
+                loading.hidden = true;
+                scaler.hidden = true;
+                actions.hidden = true;
+                document.body.dataset.stateActive = 'true';
+                const map = {
+                    paused: 'state-paused',
+                    locked: 'state-locked',
+                    pin_required: 'state-pin-required',
+                    not_found: 'state-not-found',
+                    inactive: 'state-inactive',
+                    unavailable: 'state-unavailable',
+                    network_error: 'state-network',
+                    server_error: 'state-server'
+                };
+                const target = document.getElementById(map[MOCK.state] || 'state-server');
+                if (target) target.dataset.active = 'true';
+                if (MOCK.state === 'paused' && MOCK.paused_message) {
+                    const el = document.getElementById('state-paused-msg');
+                    const L = lang();
+                    el.innerHTML = '<span>' + esc(MOCK.paused_message[L] || MOCK.paused_message.en || '') + '</span>';
+                }
+                return;
+            }
+
+            loading.hidden = true;
+            scaler.hidden = true;
+            actions.hidden = false;
+
+            requestAnimationFrame(() => {
+                const setText = (key, val) => {
+                    const el = document.querySelector('[data-fill="' + key + '"]');
+                    if (el) el.textContent = val;
+                };
+
+                setText('school-name', MOCK.school.name);
+                setText('school-motto', "'" + MOCK.school.motto + "'");
+                setText('school-location', MOCK.school.location);
+                setText('grade-level', (MOCK.class_name || '').toUpperCase());
+                setText('student-name', MOCK.student.name);
+                setText('student-code', MOCK.student.student_code);
+                setText('class-name', MOCK.class_name);
+
+                const th = document.querySelector('[data-fill="term-header"]');
+                if (th) {
+                    th.innerHTML = '<span data-lang="en">' + termHeaderLabel(MOCK.term) + '</span>'
+                        + '<span data-lang="fr" hidden>' + termHeaderLabel(MOCK.term) + '</span>'
+                        + '<span data-lang="rw" hidden>' + termHeaderLabel(MOCK.term) + '</span>';
+                }
+
+                const sub = document.querySelector('[data-fill="term-subtitle"]');
+                if (sub) {
+                    sub.innerHTML = '<span data-lang="en">' + termTitle(MOCK.term, MOCK.academic_year) + '</span>'
+                        + '<span data-lang="fr" hidden>' + termTitle(MOCK.term, MOCK.academic_year) + '</span>'
+                        + '<span data-lang="rw" hidden>' + termTitle(MOCK.term, MOCK.academic_year) + '</span>';
+                }
+
+                const tbody = document.getElementById('subject-rows');
+                const subjects = MOCK.report.subjects || [];
+                let html = '';
+
+                const groups = { core: [], noncore: [] };
+                subjects.forEach(s => {
+                    const g = (String(s.group || 'core').toLowerCase() === 'noncore') ? 'noncore' : 'core';
+                    groups[g].push(s);
+                });
+
+                const renderRows = (list) => list.map(s => {
+                    const absentClass = s.absent ? ' absent' : '';
+                    const markCls = (s.mark != null && s.mark < 50) ? ' class="mark-fail"' : '';
+                    const testDisplay = s.test == null ? '&mdash;' : s.test;
+                    const examDisplay = s.exam == null ? '&mdash;' : s.exam;
+                    const totalDisplay = s.mark == null ? '&mdash;' : s.mark;
+                    const testMax = s.test_max == null ? '&mdash;' : s.test_max;
+                    const examMax = s.exam_max == null ? '&mdash;' : s.exam_max;
+                    const totalMax = s.total_max == null ? '&mdash;' : s.total_max;
+                    const pct = s.percent == null ? '&mdash;' : (Number(s.percent).toFixed(1) + '%');
+                    const grade = s.grade ? s.grade : '—';
+                    const absentLabel = s.absent
+                        ? ' <em style="font-weight:400;color:#94a3b8">(' + (lang() === 'fr' ? 'absent' : lang() === 'rw' ? 'yari adahari' : 'absent') + ')</em>'
+                        : '';
+                    return '<tr class="subject-row' + absentClass + '">'
+                        + '<td>' + esc(s.name) + absentLabel + '</td>'
+                        + '<td>' + testMax + '</td>'
+                        + '<td>' + examMax + '</td>'
+                        + '<td>' + totalMax + '</td>'
+                        + '<td' + markCls + '>' + testDisplay + '</td>'
+                        + '<td' + markCls + '>' + examDisplay + '</td>'
+                        + '<td' + markCls + '>' + totalDisplay + '</td>'
+                        + '<td>' + pct + '</td>'
+                        + '<td>' + gradeChip(grade) + '</td>'
+                        + '</tr>';
+                }).join('');
+
+                if (groups.core.length) {
+                    html += '<tr class="section-row"><td colspan="9">'
+                        + '<span data-lang="en">CORE SUBJECTS</span>'
+                        + '<span data-lang="fr" hidden>MATIÈRES PRINCIPALES</span>'
+                        + '<span data-lang="rw" hidden>AMASOMO Y\'IBANZE</span>'
+                        + '</td></tr>';
+                    html += renderRows(groups.core);
+                }
+                if (groups.noncore.length) {
+                    html += '<tr class="section-row"><td colspan="9">'
+                        + '<span data-lang="en">NON-CORE SUBJECTS</span>'
+                        + '<span data-lang="fr" hidden>MATIÈRES SECONDAIRES</span>'
+                        + '<span data-lang="rw" hidden>AMASOMO Y\'INYONGERA</span>'
+                        + '</td></tr>';
+                    html += renderRows(groups.noncore);
+                }
+                tbody.innerHTML = html;
+
+                // Summary pill
+                const sum = MOCK.summary || {};
+                const show = (v, m) => (v == null || m == null) ? '—' : fmtNum(v) + ' / ' + fmtNum(m);
+                setText('total-test', show(sum.total_test, sum.max_test));
+                setText('total-exam', show(sum.total_exam, sum.max_exam));
+                setText('total-score', show(sum.total_marks, sum.max_marks));
+                setText('average', sum.average == null ? '—' : fmtNum(sum.average) + '%');
+
+                const gradeEl = document.querySelector('[data-fill="grade-summary"]');
+                if (gradeEl) gradeEl.innerHTML = gradeChip(sum.grade || '—');
+
+                const rankEl = document.querySelector('[data-fill="rank"]');
+                if (rankEl) rankEl.innerHTML = fmtRank(sum.rank, sum.class_size || MOCK.class_size);
+
+                // Signatures and attestation
+                setText('headmaster', MOCK.headmaster || '—');
+                setText('attestation-name', MOCK.headmaster || '—');
+
+                const dateStr = fmtDate(MOCK.published_at);
+                const dateEn = document.querySelector('[data-fill="attestation-date"]');
+                const dateFr = document.querySelector('[data-fill="attestation-date-fr"]');
+                const dateRw = document.querySelector('[data-fill="attestation-date-rw"]');
+                if (dateEn) dateEn.textContent = dateStr;
+                if (dateFr) dateFr.textContent = dateStr;
+                if (dateRw) dateRw.textContent = dateStr;
+
+                // Show sheet, scale it
+                scaler.hidden = false;
+                requestAnimationFrame(scaleReport);
+            });
+        }
+
+        /* ── Scaler — byte-identical to the preview's scalePreview ── */
+        function scaleReport() {
+            const wrapper = document.getElementById('scaler-wrapper');
+            const preview = document.getElementById('report-preview');
+            if (!wrapper || !preview || wrapper.hidden) return;
+            const availableWidth = wrapper.clientWidth;
+            const a4WidthPx = 793.7;
+            let scale = availableWidth / a4WidthPx;
+            if (scale > 1) scale = 1;
+            preview.style.transform = 'scale(' + scale + ')';
+            const a4HeightPx = 1122.5;
+            wrapper.style.height = (a4HeightPx * scale) + 'px';
+        }
+
+        window.addEventListener('resize', scaleReport);
+
+        function downloadPdf() {
+            if (typeof window.elfToast === 'function') {
+                window.elfToast('Opening print dialog — choose "Save as PDF"', 'info');
+            }
+            setTimeout(() => window.print(), 400);
+        }
+
+        window.addEventListener('elf:lang', () => {
+            if (!document.getElementById('scaler-wrapper').hidden) {
+                renderReport();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(location.search);
+            if (params.get('dev') === '1') document.body.dataset.dev = '1';
+            if (params.get('scenario') && SCENARIOS[params.get('scenario')]) {
+                MOCK = SCENARIOS[params.get('scenario')];
+            }
+            if (params.get('year')) MOCK.academic_year = params.get('year');
+            if (params.get('term')) MOCK.term = params.get('term');
+
+            setTimeout(renderReport, 550);
+
+            document.querySelectorAll('.dev-panel button[data-state]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.dev-panel button[data-state]').forEach(b => b.dataset.active = 'false');
+                    btn.dataset.active = 'true';
+                    MOCK = SCENARIOS[btn.dataset.state] || SCENARIOS.default;
+                    renderReport();
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

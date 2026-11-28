@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annual Report Card Builder</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        /* ── APP BASE ── */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #525659;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .top-bar {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1e1e24;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            border: 1px solid #444;
+            color: #fff;
+        }
+
+        .btn-print {
+            background: #10b981;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .btn-print:hover {
+            background: #059669;
+        }
+
+        /* ── SCALED WRAPPER ── */
+        .preview-scaler {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        /* ── LANDSCAPE A4 PREVIEW BOX ── */
+        .preview-box {
+            background: #ffffff;
+            width: 297mm;
+            height: 210mm;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transform-origin: top center;
+            transition: transform 0.1s ease;
+            padding: 0.8cm;
+        }
+
+        /* ── THE BIG CARD (THE CANVAS) ── */
+        .glowing-card {
+            flex: 1;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 1);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 0.3cm;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           THE REPORT CARD STYLES
+           ═══════════════════════════════════════════════════════════════ */
+        :root {
+            --crimson: #96131B;
+            --crimson-dark: #7B0E15;
+            --cream: #F5E7BD;
+            --gold: #E3A82B;
+            --ink: #111111;
+            --border-dark: #222222;
+            --border-cell: #333333;
+        }
+
+        .sheet-inner {
+            padding: 6px 10px 0 10px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            color: var(--ink);
+        }
+
+        /* Header */
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding-bottom: 2px;
+        }
+
+        .header-logo-box {
+            width: 55px;
+            height: 55px;
+            background: #f8f9fa;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .school-title-block {
+            text-align: center;
+        }
+
+        .school-name {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: #000;
+            line-height: 1.1;
+        }
+
+        .school-motto {
+            font-size: 11px;
+            font-style: italic;
+            font-weight: 700;
+            color: #666;
+            letter-spacing: 1px;
+            margin: 1px 0;
+        }
+
+        .school-location {
+            font-size: 12px;
+            font-weight: 700;
+            color: #111;
+        }
+
+        .crimson-rule {
+            width: 100%;
+            height: 2.5px;
+            background-color: var(--crimson);
+            border-radius: 2px;
+        }
+
+        .report-main-title {
+            text-align: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            padding: 2px 0;
+            color: #000;
+        }
+
+        .report-term-subtitle {
+            text-align: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            padding: 2px 0 4px 0;
+            color: #000;
+        }
+
+        /* Student Box */
+        .student-box {
+            border: 1.5px solid var(--border-dark);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 4px;
+        }
+
+        .student-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        .student-table td {
+            padding: 3px 10px;
+            font-size: 13px;
+            color: #000;
+            border-bottom: 1.2px solid var(--border-dark);
+            border-right: 1.2px solid var(--border-dark);
+        }
+
+        .student-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .student-table td:last-child {
+            border-right: none;
+        }
+
+        .field-label {
+            font-weight: 800;
+            margin-right: 5px;
+        }
+
+        .field-value {
+            font-weight: 600;
+        }
+
+        /* Annual Table (Tighter) */
+        .perf-wrapper {
+            border: 1.5px solid var(--border-dark);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 4px;
+        }
+
+        .perf-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        .perf-banner {
+            background-color: var(--crimson);
+            color: #fff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            text-align: center;
+            padding: 2px 0;
+            border-bottom: 1.2px solid #fff;
+        }
+
+        .th-crimson {
+            background-color: var(--crimson);
+            color: #fff;
+            font-weight: 800;
+            font-size: 10px;
+            text-align: center;
+            border-right: 1.2px solid #fff;
+            border-bottom: 1.2px solid var(--border-dark);
+            padding: 1px 0;
+        }
+
+        .th-crimson:last-child {
+            border-right: none;
+        }
+
+        .th-cream-group {
+            background-color: var(--cream);
+            color: #000;
+            font-weight: 800;
+            font-size: 10px;
+            text-align: center;
+            padding: 1px 0;
+            border-right: 1.2px solid var(--border-dark);
+            border-bottom: 1.2px solid var(--border-dark);
+        }
+
+        .th-cream-sub {
+            background-color: var(--cream);
+            color: #000;
+            font-weight: 700;
+            font-size: 9px;
+            text-align: center;
+            padding: 1px 0;
+            border-right: 1.2px solid var(--border-dark);
+            border-bottom: 1.2px solid var(--border-dark);
+        }
+
+        .section-row td {
+            background-color: var(--cream);
+            color: #000;
+            font-weight: 800;
+            font-size: 10px;
+            text-align: left;
+            padding: 1px 6px;
+            border-bottom: 1.2px solid var(--border-dark);
+        }
+
+        .subject-row td {
+            background-color: #fff;
+            color: #000;
+            font-weight: 700;
+            font-size: 10px;
+            padding: 1px 3px;
+            text-align: center;
+            border-right: 1.2px solid var(--border-cell);
+            border-bottom: 1.2px solid var(--border-cell);
+        }
+
+        .subject-row td:first-child {
+            text-align: left;
+            padding-left: 5px;
+        }
+
+        .subject-row td:last-child {
+            border-right: none;
+        }
+
+        .perf-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Cream/Gold Highlighted Summary Rows */
+        .summary-row td {
+            background-color: #FCF6E3;
+            color: #000;
+            font-weight: 800;
+            font-size: 9.5px;
+            padding: 1.5px 3px;
+            text-align: center;
+            border-right: 1.2px solid var(--border-dark);
+            border-bottom: 1.2px solid var(--border-dark);
+            line-height: 1.15;
+        }
+
+        .summary-row.total-row td {
+            background-color: var(--cream);
+            border-top: 1.5px solid var(--border-dark);
+        }
+
+        .summary-row td:first-child {
+            text-align: left;
+            padding-left: 5px;
+            font-size: 8.8px;
+        }
+
+        .summary-row td:last-child {
+            border-right: none;
+        }
+
+        .summary-row.remark-row td {
+            height: 16px;
+        }
+
+
+        /* Bottom Section Layout (Side by Side - Natural Content Heights) */
+        .bottom-section {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 4px;
+            align-items: flex-start;
+            /* Stops boxes from stretching to match each other's height */
+        }
+
+        .grading-box {
+            border: 1.5px solid var(--border-dark);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            flex: 1.45;
+        }
+
+        .grading-header {
+            background-color: var(--cream);
+            text-align: center;
+            font-weight: 800;
+            font-size: 11px;
+            padding: 2px 0;
+            border-bottom: 1.2px solid var(--border-dark);
+        }
+
+        .grading-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+
+        .grade-cell {
+            text-align: center;
+            padding: 3px 1px;
+            border-right: 1.2px solid var(--border-dark);
+            font-weight: 800;
+            font-size: 9px;
+            line-height: 1.25;
+        }
+
+        .grade-cell:last-child {
+            border-right: none;
+        }
+
+        /* Rounded Decision Cards */
+        .decision-card {
+            border: 1.5px solid var(--border-dark);
+            border-radius: 10px;
+            padding: 4px 7px;
+            display: flex;
+            flex-direction: column;
+            flex: 0.95;
+            background: #ffffff;
+        }
+
+        .decision-title {
+            text-align: center;
+            font-weight: 800;
+            font-size: 9.2px;
+            color: #000;
+            margin-bottom: 2px;
+        }
+
+        .decision-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5px;
+            font-size: 8.3px;
+            font-weight: 700;
+            line-height: 1.15;
+        }
+
+        .decision-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .decision-item input[type="checkbox"] {
+            width: 8.5px;
+            height: 8.5px;
+            accent-color: var(--crimson);
+            margin: 0;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        /* Headteacher Signature Box */
+        .sig-box {
+            border: 1.5px solid var(--border-dark);
+            border-radius: 10px;
+            padding: 6px 14px 4px 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+        }
+
+        .sig-title {
+            font-weight: 800;
+            font-size: 11px;
+            color: #000;
+        }
+
+        .sig-line-wrap {
+            margin-top: 45px;
+        }
+
+        .sig-line {
+            width: 100%;
+            height: 1.5px;
+            background-color: #111;
+        }
+
+        .sig-name {
+            font-weight: 700;
+            font-size: 10.5px;
+            margin-top: 2px;
+            color: #000;
+        }
+
+        .sig-title-large {
+            font-weight: 800;
+            font-size: 10px;
+            color: #000;
+            margin-bottom: 8px;
+        }
+
+        .sig-line-large {
+            width: 90%;
+            height: 1.2px;
+            background-color: #111;
+            margin-bottom: 4px;
+        }
+
+        .sig-name-large {
+            font-weight: 700;
+            font-size: 10px;
+            color: #000;
+        }
+
+        /* QR Card */
+        .qr-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #fff;
+            padding: 2px;
+            border: 1.5px solid var(--border-dark);
+            border-radius: 8px;
+        }
+
+        .qr-svg {
+            width: 55px;
+            height: 55px;
+            display: block;
+        }
+
+        .qr-badge {
+            width: 100%;
+            background-color: var(--crimson);
+            color: #fff;
+            border-radius: 4px;
+            padding: 2px;
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            font-size: 6px;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        /* Attestation / Done At */
+        .attestation-line {
+            width: 100%;
+            height: 1.5px;
+            background-color: var(--crimson);
+            margin-bottom: 3px;
+        }
+
+        .attestation-text {
+            text-align: center;
+            font-weight: 700;
+            font-size: 11px;
+            line-height: 1.2;
+            color: #000;
+        }
+
+        /* ── OUTSIDE FOOTER ── */
+        .outside-footer {
+            width: 100%;
+            padding-top: 2px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+        }
+
+        .footer-motto {
+            font-size: 11px;
+            font-weight: bold;
+            font-style: italic;
+            color: #333;
+            white-space: nowrap;
+        }
+
+        .footer-contacts {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            white-space: nowrap;
+            font-size: 8.5px;
+            color: #000;
+            font-weight: 600;
+            width: 100%;
+            flex-wrap: nowrap;
+            gap: 4px;
+        }
+
+        .footer-contacts span {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            flex-shrink: 1;
+        }
+
+        .footer-contacts i {
+            font-size: 9px;
+            color: #96131B;
+            flex-shrink: 0;
+        }
+
+        .separator {
+            color: #888;
+            font-weight: normal;
+            margin: 0 2px;
+            flex-shrink: 0;
+        }
+
+        /* ── PRINT MEDIA QUERY (LANDSCAPE) ── */
+        @page {
+            size: A4 landscape;
+            margin: 0.8cm;
+        }
+
+        @media print {
+
+            html,
+            body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+                background: #fff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .top-bar {
+                display: none !important;
+            }
+
+            .preview-scaler {
+                overflow: visible;
+                display: block;
+            }
+
+            .preview-box {
+                transform: none !important;
+                box-shadow: none;
+                border: none;
+                margin: 0;
+                width: 100%;
+                height: 100vh;
+                padding: 0;
+            }
+
+            .glowing-card {
+                box-shadow: none !important;
+                border: 1px solid #ccc !important;
+                border-radius: 8px;
+                margin-bottom: 0.2cm;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <span><strong>Annual Report Builder:</strong> Table compressed. Single-line grading scale. Merged
+            signatures.</span>
+        <button class="btn-print" onclick="window.print()">
+            <i class="fa-solid fa-print"></i> Print / Save PDF
+        </button>
+    </div>
+
+    <!-- Scaled Preview Area -->
+    <div class="preview-scaler" id="scaler-wrapper">
+
+        <div class="preview-box" id="report-preview">
+
+            <!-- BIG CARD CANVAS -->
+            <div class="glowing-card">
+
+                <div class="sheet-inner">
+
+                    <!-- HEADER SECTION -->
+                    <header>
+                        <div class="header-top">
+                            <div class="header-logo-box">LOGO</div>
+                            <div class="school-title-block">
+                                <h1 class="school-name">ECOLE LA FONTAINE</h1>
+                                <div class="school-motto">'WE EXCEL'</div>
+                                <div class="school-location">Rubavu, Rwanda</div>
+                            </div>
+                        </div>
+                        <div class="crimson-rule"></div>
+                        <div class="report-main-title">END OF YEAR REPORT CARD</div>
+                        <div class="crimson-rule"></div>
+                        <div class="report-term-subtitle">Academic Year: 2026-2027</div>
+                    </header>
+
+                    <!-- STUDENT INFO BOX -->
+                    <section class="student-box">
+                        <table class="student-table">
+                            <colgroup>
+                                <col style="width: 50%;" />
+                                <col style="width: 50%;" />
+                            </colgroup>
+                            <tbody>
+                                <tr>
+                                    <td><span class="field-label">GRADE:</span><span class="field-value">PRIMARY
+                                            5</span></td>
+                                    <td><span class="field-label">STUDENT NAME:</span><span class="field-value">NIYIGENA
+                                            ESTHER</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="field-label">STUDENT CODE:</span><span
+                                            class="field-value">STU-2026-0223</span></td>
+                                    <td><span class="field-label">CLASS:</span><span class="field-value">PRIMARY
+                                            5</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <!-- ANNUAL PERFORMANCE TABLE -->
+                    <section class="perf-wrapper">
+                        <div class="perf-banner">ANNUAL ACADEMIC PERFORMANCE</div>
+                        <table class="perf-table">
+                            <colgroup>
+                                <col style="width: 13%;" /> <!-- SUBJECTS -->
+                                <col style="width: 5.5%;" />
+                                <col style="width: 5.5%;" />
+                                <col style="width: 5.5%;" /> <!-- MAXIMA -->
+                                <col style="width: 5.5%;" />
+                                <col style="width: 5.5%;" />
+                                <col style="width: 5.5%;" />
+                                <col style="width: 5.5%;" /> <!-- TERM 1 -->
+                                <col style="width: 5.5%;" />
+                                <col style="width: 5.5%;" />
+                                <col style="width: 5.5%;" />
+                                <col style="width: 5.5%;" /> <!-- TERM 2 -->
+                                <col style="width: 5.5%;" />
+                                <col style="width: 5.5%;" />
+                                <col style="width: 5.5%;" />
+                                <col style="width: 5.5%;" /> <!-- TERM 3 -->
+                                <col style="width: 5.5%;" />
+                                <col style="width: 5.5%;" />
+                                <col style="width: 5.5%;" />
+                                <col style="width: 5.5%;" />
+                                <col style="width: 5.5%;" /> <!-- ANNUAL TOTAL -->
+                                <col style="width: 5.5%;" /> <!-- 2ND SITTING -->
+                            </colgroup>
+                            <thead>
+                                <tr>
+                                    <th class="th-crimson" rowspan="2">SUBJECTS</th>
+                                    <th class="th-cream-group" colspan="3">MAXIMA</th>
+                                    <th class="th-cream-group" colspan="4">TERM 1</th>
+                                    <th class="th-cream-group" colspan="4">TERM 2</th>
+                                    <th class="th-cream-group" colspan="4">TERM 3</th>
+                                    <th class="th-crimson" colspan="5">ANNUAL TOTAL</th>
+                                    <th class="th-crimson" rowspan="2">2ND<br>SIT<br>(%)</th>
+                                </tr>
+                                <tr>
+                                    <th class="th-cream-sub">Test</th>
+                                    <th class="th-cream-sub">Exam</th>
+                                    <th class="th-cream-sub">Total</th>
+                                    <th class="th-cream-sub">Test</th>
+                                    <th class="th-cream-sub">Exam</th>
+                                    <th class="th-cream-sub">Total</th>
+                                    <th class="th-cream-sub">Grade</th>
+                                    <th class="th-cream-sub">Test</th>
+                                    <th class="th-cream-sub">Exam</th>
+                                    <th class="th-cream-sub">Total</th>
+                                    <th class="th-cream-sub">Grade</th>
+                                    <th class="th-cream-sub">Test</th>
+                                    <th class="th-cream-sub">Exam</th>
+                                    <th class="th-cream-sub">Total</th>
+                                    <th class="th-cream-sub">Grade</th>
+                                    <th class="th-crimson">Test</th>
+                                    <th class="th-crimson">Exam</th>
+                                    <th class="th-crimson">Total</th>
+                                    <th class="th-crimson">Perc</th>
+                                    <th class="th-crimson">Grade</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Core Subjects -->
+                                <tr class="section-row">
+                                    <td colspan="21">CORE SUBJECTS</td>
+                                </tr>
+                                <tr class="subject-row">
+                                    <td>Mathematics</td>
+                                    <td>25</td>
+                                    <td>60</td>
+                                    <td>85</td>
+                                    <td>25</td>
+                                    <td>60</td>
+                                    <td>85</td>
+                                    <td>A</td>
+                                    <td>25</td>
+                                    <td>60</td>
+                                    <td>85</td>
+                                    <td>A</td>
+                                    <td>25</td>
+                                    <td>60</td>
+                                    <td>85</td>
+                                    <td>A</td>
+                                    <td>75</td>
+                                    <td>185</td>
+                                    <td>260</td>
+                                    <td>25.0%</td>
+                                    <td>F</td>
+                                    <td>&mdash;</td>
+                                </tr>
+                                <tr class="subject-row">
+                                    <td>English</td>
+                                    <td>21</td>
+                                    <td>60</td>
+                                    <td>81</td>
+                                    <td>22</td>
+                                    <td>65</td>
+                                    <td>87</td>
+                                    <td>B</td>
+                                    <td>21</td>
+                                    <td>60</td>
+                                    <td>82</td>
+                                    <td>A</td>
+                                    <td>22</td>
+                                    <td>60</td>
+                                    <td>82</td>
+                                    <td>A</td>
+                                    <td>64</td>
+                                    <td>185</td>
+                                    <td>249</td>
+                                    <td>24.5%</td>
+                                    <td>F</td>
+                                    <td>&mdash;</td>
+                                </tr>
+                                <tr class="subject-row">
+                                    <td>Kinyarwanda</td>
+                                    <td>30</td>
+                                    <td>60</td>
+                                    <td>90</td>
+                                    <td>28</td>
+                                    <td>62</td>
+                                    <td>90</td>
+                                    <td>A</td>
+                                    <td>30</td>
+                                    <td>60</td>
+                                    <td>90</td>
+                                    <td>A</td>
+                                    <td>28</td>
+                                    <td>62</td>
+                                    <td>90</td>
+                                    <td>A</td>
+                                    <td>88</td>
+                                    <td>182</td>
+                                    <td>270</td>
+                                    <td>27.3%</td>
+                                    <td>F</td>
+                                    <td>&mdash;</td>
+                                </tr>
+                                <tr class="subject-row">
+                                    <td>French</td>
+                                    <td>27</td>
+                                    <td>60</td>
+                                    <td>87</td>
+                                    <td>25</td>
+                                    <td>62</td>
+                                    <td>87</td>
+                                    <td>A</td>
+                                    <td>27</td>
+                                    <td>60</td>
+                                    <td>87</td>
+                                    <td>A</td>
+                                    <td>25</td>
+                                    <td>62</td>
+                                    <td>87</td>
+                                    <td>A</td>
+                                    <td>79</td>
+                                    <td>182</td>
+                                    <td>261</td>
+                                    <td>26.2%</td>
+                                    <td>F</td>
+                                    <td>&mdash;</td>
+                                </tr>
+                                <tr class="subject-row">
+                                    <td>SET</td>
+                                    <td>26</td>
+                                    <td>40</td>
+                                    <td>66</td>
+                                    <td>24</td>
+                                    <td>40</td>
+                                    <td>64</td>
+                                    <td>C</td>
+                                    <td>26</td>
+                                    <td>40</td>
+                                    <td>66</td>
+                                    <td>C</td>
+                                    <td>24</td>
+                                    <td>40</td>
+                                    <td>64</td>
+                                    <td>C</td>
+                                    <td>76</td>
+                                    <td>120</td>
+                                    <td>196</td>
+                                    <td>19.7%</td>
+                                    <td>F</td>
+                                    <td>&mdash;</td>
+                                </tr>
+                                <tr class="subject-row">
+                                    <td>SSRE</td>
+                                    <td>23</td>
+                                    <td>40</td>
+                                    <td>63</td>
+                                    <td>22</td>
+                                    <td>40</td>
+                                    <td>62</td>
+                                    <td>C</td>
+                                    <td>23</td>
+                                    <td>40</td>
+                                    <td>63</td>
+                                    <td>C</td>
+                                    <td>22</td>
+                                    <td>40</td>
+                                    <td>62</td>
+                                    <td>C</td>
+                                    <td>68</td>
+                                    <td>120</td>
+                                    <td>188</td>
+                                    <td>18.9%</td>
+                                    <td>F</td>
+                                    <td>&mdash;</td>
+                                </tr>
+
+                                <!-- Non-Core Subjects -->
+                                <tr class="section-row">
+                                    <td colspan="21">NON-CORE SUBJECTS</td>
+                                </tr>
+                                <tr class="subject-row">
+                                    <td>Reading</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>40</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>40</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>40</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>40</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>12.1%</td>
+                                    <td>F</td>
+                                    <td>&mdash;</td>
+                                </tr>
+                                <tr class="subject-row">
+                                    <td>Creative Arts</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>40</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>40</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>40</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>40</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>12.1%</td>
+                                    <td>F</td>
+                                    <td>&mdash;</td>
+                                </tr>
+                                <tr class="subject-row">
+                                    <td>Sports</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>20</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>20</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>20</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>20</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>&mdash;</td>
+                                    <td>6.1%</td>
+                                    <td>F</td>
+                                    <td>&mdash;</td>
+                                </tr>
+
+                                <!-- Summary Rows (TOTAL to PARENT'S SIGNATURE) -->
+                                <tr class="summary-row total-row">
+                                    <td>TOTAL</td>
+                                    <td>310</td>
+                                    <td>310</td>
+                                    <td>620</td>
+                                    <td>48</td>
+                                    <td>142.2</td>
+                                    <td>139.4</td>
+                                    <td>281</td>
+                                    <td>12</td>
+                                    <td>152</td>
+                                    <td>161.4</td>
+                                    <td>313</td>
+                                    <td>13</td>
+                                    <td>144</td>
+                                    <td>156</td>
+                                    <td>300</td>
+                                    <td>300</td>
+                                    <td>14</td>
+                                    <td>895</td>
+                                    <td>1860</td>
+                                    <td>48.12</td>
+                                    <td>13</td>
+                                </tr>
+                                <!-- PERCENTAGE -->
+                                <tr class="subject-row" style="background: #F5E7BD;">
+                                    <td colspan="4" style="font-weight: 800; text-align: center; background: #F5E7BD;">
+                                        PERCENTAGE</td>
+                                    <td colspan="4" style="text-align: center; font-weight: 800; background: #F5E7BD;">
+                                        45.42 %</td>
+                                    <td colspan="4" style="text-align: center; font-weight: 800; background: #F5E7BD;">
+                                        50.55 %</td>
+                                    <td colspan="4" style="text-align: center; font-weight: 800; background: #F5E7BD;">
+                                        48.39 %</td>
+                                    <td colspan="5" style="text-align: center; font-weight: 800; background: #F5E7BD;">
+                                        48.12 %</td>
+                                    <td style="background: #F5E7BD;"></td>
+                                </tr>
+
+                                <!-- POSITION -->
+                                <tr class="subject-row" style="background: #F5E7BD;">
+                                    <td colspan="4" style="font-weight: 800; text-align: center; background: #F5E7BD;">
+                                        POSITION</td>
+                                    <td colspan="4" style="text-align: center; font-weight: 800; background: #F5E7BD;">
+                                        34 out of 40</td>
+                                    <td colspan="4" style="text-align: center; font-weight: 800; background: #F5E7BD;">
+                                        33 out of 39</td>
+                                    <td colspan="4" style="text-align: center; font-weight: 800; background: #F5E7BD;">
+                                        35 out of 38</td>
+                                    <td colspan="5" style="text-align: center; font-weight: 800; background: #F5E7BD;">
+                                        34 out of 38</td>
+                                    <td style="background: #F5E7BD;"></td>
+                                </tr>
+
+                                <!-- CLASS TEACHER'S REMARKS AND SIGNATURE -->
+                                <tr class="subject-row" style="background: #F5E7BD; height: 22px;">
+                                    <td colspan="4"
+                                        style="font-weight: 800; text-align: center; white-space: nowrap; font-size: 8px; background: #F5E7BD;">
+                                        CLASS TEACHER'S REMARKS AND SIGNATURE</td>
+                                    <td colspan="4" style="background: #F5E7BD;"></td>
+                                    <td colspan="4" style="background: #F5E7BD;"></td>
+                                    <td colspan="4" style="background: #F5E7BD;"></td>
+                                    <td colspan="5" style="background: #F5E7BD;"></td>
+                                    <td style="background: #F5E7BD;"></td>
+                                </tr>
+
+                                <!-- PARENT'S SIGNATURE -->
+                                <tr class="subject-row" style="background: #F5E7BD; height: 22px;">
+                                    <td colspan="4"
+                                        style="font-weight: 800; text-align: center; white-space: nowrap; background: #F5E7BD;">
+                                        PARENT'S SIGNATURE</td>
+                                    <td colspan="4" style="background: #F5E7BD;"></td>
+                                    <td colspan="4" style="background: #F5E7BD;"></td>
+                                    <td colspan="4" style="background: #F5E7BD;"></td>
+                                    <td colspan="5" style="background: #F5E7BD;"></td>
+                                    <td style="background: #F5E7BD;"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <!-- BOTTOM SECTION (Side by Side) -->
+                    <div class="bottom-section" style="margin-top: 12px;">
+
+                        <!-- Grading Scale -->
+                        <div class="grading-box">
+                            <div class="grading-header">GRADING SCALE</div>
+                            <div class="grading-grid">
+                                <div class="grade-cell">90-100<br />A+</div>
+                                <div class="grade-cell">80-89<br />A</div>
+                                <div class="grade-cell">75-79<br />B</div>
+                                <div class="grade-cell">70-74<br />C</div>
+                                <div class="grade-cell">60-69<br />D</div>
+                                <div class="grade-cell">50-59<br />S</div>
+                                <div class="grade-cell">00-49<br />F</div>
+                            </div>
+                        </div>
+
+                        <!-- First Decision -->
+                        <div class="decision-card">
+                            <div class="decision-title">FIRST DECISION</div>
+                            <div class="decision-list">
+                                <label class="decision-item"><input type="checkbox" /> <span>Promoted</span></label>
+                                <label class="decision-item"><input type="checkbox" /> <span>2nd sitting</span></label>
+                                <label class="decision-item"><input type="checkbox" /> <span>Repeated</span></label>
+                                <label class="decision-item"><input type="checkbox" /> <span>Discontinued</span></label>
+                                <label class="decision-item"><input type="checkbox" /> <span>Promoted
+                                        elsewhere</span></label>
+                                <label class="decision-item"><input type="checkbox" /> <span>Repeated
+                                        elsewhere</span></label>
+                            </div>
+                        </div>
+
+                        <!-- Final Decision -->
+                        <div class="decision-card">
+                            <div class="decision-title">FINAL DECISION</div>
+                            <div class="decision-list">
+                                <label class="decision-item"><input type="checkbox" /> <span>Promoted</span></label>
+                                <label class="decision-item"><input type="checkbox" /> <span>2nd sitting</span></label>
+                                <label class="decision-item"><input type="checkbox" /> <span>Repeated</span></label>
+                                <label class="decision-item"><input type="checkbox" /> <span>Discontinued</span></label>
+                                <label class="decision-item"><input type="checkbox" /> <span>Promoted
+                                        elsewhere</span></label>
+                                <label class="decision-item"><input type="checkbox" /> <span>Repeated
+                                        elsewhere</span></label>
+                            </div>
+                        </div>
+
+                        <!-- Headteacher Signature -->
+                        <div class="sig-box">
+                            <div class="sig-title">THE SCHOOL HEADTEACHER</div>
+                            <div class="sig-line-wrap">
+                                <div class="sig-line"></div>
+                                <div class="sig-name">UWAYO GANZA Eugene</div>
+                            </div>
+                        </div>
+
+                        <!-- QR Code -->
+                        <div class="qr-card" style="flex: 0 0 80px;">
+                            <svg class="qr-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="100" height="100" fill="#ffffff" />
+                                <rect x="4" y="4" width="24" height="24" fill="none" stroke="#111111"
+                                    stroke-width="4" />
+                                <rect x="11" y="11" width="10" height="10" fill="#111111" />
+                                <rect x="72" y="4" width="24" height="24" fill="none" stroke="#111111"
+                                    stroke-width="4" />
+                                <rect x="79" y="11" width="10" height="10" fill="#111111" />
+                                <rect x="4" y="72" width="24" height="24" fill="none" stroke="#111111"
+                                    stroke-width="4" />
+                                <rect x="11" y="79" width="10" height="10" fill="#111111" />
+                                <g fill="#111111">
+                                    <rect x="34" y="4" width="4" height="4" />
+                                    <rect x="42" y="4" width="8" height="4" />
+                                    <rect x="56" y="4" width="4" height="8" />
+                                    <rect x="64" y="8" width="4" height="8" />
+                                    <rect x="34" y="12" width="8" height="4" />
+                                    <rect x="46" y="12" width="4" height="8" />
+                                    <rect x="52" y="16" width="8" height="4" />
+                                    <rect x="34" y="24" width="4" height="8" />
+                                    <rect x="42" y="24" width="12" height="4" />
+                                    <rect x="60" y="24" width="8" height="4" />
+                                    <rect x="4" y="34" width="8" height="4" />
+                                    <rect x="16" y="34" width="12" height="4" />
+                                    <rect x="34" y="34" width="4" height="4" />
+                                    <rect x="64" y="34" width="8" height="4" />
+                                    <rect x="78" y="34" width="4" height="8" />
+                                    <rect x="88" y="34" width="8" height="4" />
+                                    <rect x="8" y="42" width="4" height="8" />
+                                    <rect x="20" y="42" width="8" height="4" />
+                                    <rect x="72" y="42" width="8" height="4" />
+                                    <rect x="86" y="42" width="4" height="8" />
+                                    <rect x="4" y="54" width="12" height="4" />
+                                    <rect x="22" y="52" width="6" height="6" />
+                                    <rect x="70" y="52" width="4" height="8" />
+                                    <rect x="80" y="54" width="12" height="4" />
+                                    <rect x="8" y="62" width="8" height="4" />
+                                    <rect x="24" y="62" width="4" height="6" />
+                                    <rect x="34" y="64" width="8" height="4" />
+                                    <rect x="48" y="64" width="8" height="4" />
+                                    <rect x="62" y="64" width="4" height="8" />
+                                    <rect x="76" y="62" width="8" height="4" />
+                                    <rect x="90" y="62" width="6" height="6" />
+                                    <rect x="34" y="72" width="4" height="8" />
+                                    <rect x="44" y="72" width="4" height="12" />
+                                    <rect x="54" y="74" width="8" height="4" />
+                                    <rect x="68" y="72" width="12" height="4" />
+                                    <rect x="86" y="72" width="4" height="8" />
+                                    <rect x="34" y="84" width="8" height="4" />
+                                    <rect x="52" y="84" width="8" height="4" />
+                                    <rect x="66" y="82" width="6" height="6" />
+                                    <rect x="78" y="84" width="8" height="4" />
+                                    <rect x="92" y="84" width="4" height="12" />
+                                    <rect x="34" y="92" width="12" height="4" />
+                                    <rect x="50" y="92" width="4" height="4" />
+                                    <rect x="60" y="92" width="12" height="4" />
+                                    <rect x="76" y="92" width="10" height="4" />
+                                </g>
+                                <rect x="39" y="39" width="22" height="22" rx="4" fill="#ffffff" />
+                                <path d="M43 42 Q50 40 57 42 L57 51 C57 56 50 59 50 59 C50 59 43 56 43 51 Z" fill="none"
+                                    stroke="#111111" stroke-width="1.6" />
+                                <path d="M46 47 L50 48 L54 47 L54 52 L50 53 L46 52 Z" fill="none" stroke="#111111"
+                                    stroke-width="1.1" />
+                            </svg>
+                            <div class="qr-badge">
+                                <svg width="10" height="10" viewBox="0 0 24 24" fill="#ffffff">
+                                    <path
+                                        d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z" />
+                                </svg>
+                                <span>Verify this<br />Report Card</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- ATTESTATION / DONE AT -->
+                    <div style="margin-top: 16px;">
+                        <div class="attestation-line"></div>
+                        <div class="attestation-text">
+                            Done at ECOLE LA FONTAINE, on 22 Nov 2026<br />
+                            UWAYO GANZA Eugene<br />
+                            THE SCHOOL HEADTEACHER
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- OUTSIDE FOOTER -->
+            <div class="outside-footer">
+                <div class="footer-motto">At ECOLE LA FONTAINE, We Excel</div>
+                <div class="footer-contacts">
+                    <span><i class="fa-solid fa-location-dot"></i> Rubavu-Rugerero</span>
+                    <span class="separator">|</span>
+                    <span><i class="fa-solid fa-phone"></i> +250788534320</span>
+                    <span class="separator">|</span>
+                    <span>
+                        <i class="fa-brands fa-facebook"></i>
+                        <i class="fa-brands fa-youtube"></i>
+                        <i class="fa-brands fa-tiktok"></i>
+                        <i class="fa-brands fa-instagram"></i>
+                        <i class="fa-brands fa-x-twitter"></i>
+                        @ecoleslafontaine
+                    </span>
+                    <span class="separator">|</span>
+                    <span><i class="fa-solid fa-envelope"></i> ecoleslafontaine@gmail.com</span>
+                    <span class="separator">|</span>
+                    <span><i class="fa-solid fa-globe"></i> ecoleslafontaine.com</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function scalePreview() {
+            const wrapper = document.getElementById('scaler-wrapper');
+            const preview = document.getElementById('report-preview');
+            const availableWidth = wrapper.clientWidth;
+
+            // Landscape A4 width in px
+            const a4WidthPx = 1122.5;
+
+            let scale = availableWidth / a4WidthPx;
+            if (scale > 1) scale = 1;
+
+            preview.style.transform = `scale(${scale})`;
+
+            // Landscape A4 height in px
+            const a4HeightPx = 793.7;
+            wrapper.style.height = `${a4HeightPx * scale}px`;
+        }
+
+        window.addEventListener('load', scalePreview);
+        window.addEventListener('resize', scalePreview);
+    </script>
+
+</body>
+
+</html>

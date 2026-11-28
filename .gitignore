@@ -1,7 +1,16 @@
+# Environment & secrets
 .env
 .env.*
 REAL/.env
+
+# Generated QR codes & local exports
 qr_exports/
 REAL/qr_exports/
 ELF-Portal/qr_exports/
+
+# Archives & local caches
+*.zip
 __pycache__/
+*.py[cod]
+Thumbs.db
+.DS_Store
