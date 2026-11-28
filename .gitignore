@@ -1,0 +1,7 @@
+.env
+.env.*
+REAL/.env
+qr_exports/
+REAL/qr_exports/
+ELF-Portal/qr_exports/
+__pycache__/

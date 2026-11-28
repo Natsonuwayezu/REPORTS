@@ -245,14 +245,7 @@ def build_details_from(raw):
 
 
 def build_details():
-    raw = {t: main_get(t) for t in ("classes", "subjects", "students", "guardians")}
-    try:
-        raw["student_guardians"] = main_get("student_guardians")
-    except SystemExit as exc:
-        if "student_guardians" in str(exc) and "404" in str(exc):
-            raw["student_guardians"] = []
-        else:
-            raise
+    raw = {t: main_get(t) for t in ("classes", "subjects", "students", "guardians", "student_guardians")}
     return build_details_from(raw)
 
 
