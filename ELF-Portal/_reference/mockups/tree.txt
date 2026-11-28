@@ -1,0 +1,49 @@
+elf-mockups/
+├── shared/
+│   ├── tokens.css        ← colors, type, spacing, radii, shadows (light + dark)
+│   ├── base.css          ← reset, typography, focus rings, print base
+│   ├── components.css    ← buttons, inputs, chips, cards, tabs, table, toast
+│   ├── layout.css        ← app shell, topbar, page container
+│   └── mock.js           ← language switch, theme switch, tiny helpers
+│
+├── parent/
+│   ├── 01-landing.html
+│   ├── 02-pin.html
+│   ├── 03-select.html
+│   ├── 04-report-term.html
+│   ├── 05-report-annual.html
+│   ├── 06-details-term.html
+│   ├── 07-details-annual.html
+│   ├── 08-more-info.html
+│   ├── 09-request-change.html
+│   ├── 10-my-requests.html
+│   ├── 11-state-paused.html
+│   ├── 12-state-locked.html
+│   ├── 13-state-not-found.html
+│   ├── 14-state-inactive.html
+│   ├── 15-state-pin-locked.html
+│   ├── 16-state-unavailable.html
+│   ├── 17-state-network-error.html
+│   ├── 18-help.html
+│   └── index.html        ← gallery linking to every page
+│
+└── admin/
+    ├── 01-signin.html
+    ├── 02-mfa-enroll.html
+    ├── 03-mfa-verify.html
+    ├── 04-dashboard.html
+    ├── 05-publishing.html
+    ├── 06-publishing-annual.html
+    ├── 07-student-search.html
+    ├── 08-student-detail.html
+    ├── 09-bulk-actions.html
+    ├── 10-settings.html
+    ├── 11-change-requests.html
+    ├── 12-logs-admin.html
+    ├── 13-logs-scans.html
+    ├── 14-logs-syncs.html
+    ├── 15-admins.html
+    ├── 16-help.html
+    └── index.html        ← gallery
+│
+└── README.md             ← what each file is, design decisions, open questions

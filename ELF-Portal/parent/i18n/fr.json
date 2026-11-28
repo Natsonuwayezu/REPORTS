@@ -1,1 +1,373 @@
-{}
+{
+  "_meta": {
+    "language": "Français",
+    "status": "needs native review"
+  },
+  "portal": {
+    "subtitle": "Portail des parents"
+  },
+  "common": {
+    "loading": "Chargement…",
+    "retry": "Réessayer",
+    "back": "Retour",
+    "continue": "Continuer",
+    "cancel": "Annuler",
+    "open": "Ouvrir",
+    "opening": "Ouverture…",
+    "print": "Imprimer",
+    "optional": "facultatif",
+    "not_provided": "Non renseigné",
+    "error": "Une erreur est survenue. Veuillez réessayer.",
+    "contact_office": "Contactez le secrétariat.",
+    "call_office": "Appeler le secrétariat",
+    "visit_website": "Site de l'école"
+  },
+  "shell": {
+    "back": "Retour",
+    "help": "Aide",
+    "language": "Langue",
+    "theme_to_dark": "Passer au thème sombre",
+    "theme_to_light": "Passer au thème clair",
+    "test_banner": "MODE TEST : cette page affiche des données d'exemple, pas de vrais dossiers d'élèves.",
+    "toast_close": "Fermer le message",
+    "footer": "© {year} {name} · {place}",
+    "diagnostics": "Traductions manquantes : {count}",
+    "skip": "Aller au contenu principal",
+    "error": {
+      "title": "Cette page ne peut pas être affichée",
+      "body": "Le portail n'est pas configuré correctement. Veuillez contacter l'école.",
+      "code": "Code : {code}"
+    }
+  },
+  "term": {
+    "1": "Trimestre 1",
+    "2": "Trimestre 2",
+    "3": "Trimestre 3",
+    "annual": "Annuel",
+    "desc": {
+      "1": "Résultats du 1er trimestre",
+      "2": "Résultats du 2e trimestre",
+      "3": "Résultats du 3e trimestre",
+      "annual": "Toute l'année, trois trimestres"
+    }
+  },
+  "gender": {
+    "male": "Masculin",
+    "female": "Féminin"
+  },
+  "status": {
+    "active": "Actif",
+    "inactive": "Inactif",
+    "graduated": "Diplômé"
+  },
+  "landing": {
+    "page_title": "Dossier de l'élève",
+    "student": "Élève",
+    "class": "Classe",
+    "student_code": "Code élève",
+    "status": "Statut",
+    "date_of_birth": "Date de naissance",
+    "birthplace": "Lieu de naissance",
+    "nationality": "Nationalité",
+    "gender": "Sexe",
+    "view_records": "Voir les résultats",
+    "personal_link": "Ce lien est personnel. Ne le partagez pas."
+  },
+  "pin": {
+    "page_title": "Saisissez votre code PIN",
+    "title": "Saisissez votre code PIN",
+    "intro": "Les résultats de cet élève sont protégés. Entrez le code PIN à 6 chiffres pour continuer.",
+    "label": "Code PIN à 6 chiffres",
+    "hint": "Utilisez les 6 chiffres donnés par l'école.",
+    "checking": "Vérification…",
+    "wrong": {
+      "one": "Code PIN incorrect. {n} tentative restante.",
+      "other": "Code PIN incorrect. {n} tentatives restantes."
+    },
+    "wrong_generic": "Code PIN incorrect. Veuillez réessayer.",
+    "locked_title": "Trop de tentatives",
+    "locked_body": "Pour votre sécurité, ce code PIN est verrouillé pendant 15 minutes. Réessayez plus tard ou contactez le secrétariat.",
+    "forgot": "PIN oublié ou perdu ?",
+    "no_pin": "Cet élève n'a pas de code PIN. Vous pouvez consulter les résultats directement."
+  },
+  "select": {
+    "page_title": "Choisissez un trimestre",
+    "title": "Choisissez un trimestre",
+    "intro": "Sélectionnez l'année scolaire et le trimestre que vous souhaitez consulter.",
+    "year": "Année scolaire",
+    "term": "Trimestre",
+    "unavailable": "Non disponible, veuillez contacter le secrétariat.",
+    "none_title": "Aucun dossier disponible",
+    "none_body": "Il n'y a pas encore d'année scolaire disponible pour cet élève. Veuillez contacter le secrétariat."
+  },
+  "report": {
+    "page_title": "Bulletin",
+    "details": "Voir les détails",
+    "download_pdf": "Télécharger PDF",
+    "loading": "Chargement du bulletin…",
+    "back_to_selection": "Retour à la sélection",
+    "family_info": "Informations familiales",
+    "unavailable_term": {
+      "title": "Ce bulletin n'est pas disponible",
+      "body": "Les résultats de ce trimestre n'ont pas encore été publiés. Veuillez contacter le secrétariat."
+    },
+    "unavailable_annual": {
+      "title": "Ce bulletin n'est pas disponible",
+      "body": "Les résultats de cette année n'ont pas encore été publiés. Veuillez contacter le secrétariat."
+    },
+    "doc": {
+      "title_term": "BULLETIN DE FIN DE TRIMESTRE",
+      "title_annual": "BULLETIN DE FIN D'ANNÉE",
+      "term_name": {
+        "1": "Premier trimestre",
+        "2": "Deuxième trimestre",
+        "3": "Troisième trimestre"
+      },
+      "term_line": "{term} - {year}",
+      "year_line": "Année scolaire : {year}",
+      "grade": "NIVEAU :",
+      "student_name": "NOM DE L'ÉLÈVE :",
+      "student_code": "CODE ÉLÈVE :",
+      "class": "CLASSE :",
+      "performance_term": "PERFORMANCES ACADÉMIQUES",
+      "performance_annual": "PERFORMANCES ACADÉMIQUES ANNUELLES",
+      "subjects": "MATIÈRES",
+      "maxima": "MAXIMA",
+      "term_upper": "TRIMESTRE {n}",
+      "grade_col": "NOTE",
+      "test": "Test",
+      "exam": "Examen",
+      "total": "Total",
+      "total_test": "TOTAL TEST",
+      "total_exam": "TOTAL EXAMEN",
+      "total_score": "TOTAL GÉNÉRAL",
+      "annual_total": "TOTAL ANNUEL",
+      "second_sitting": "2ÈMESESSION(%)",
+      "average": "MOYENNE",
+      "rank": "RANG",
+      "grading_scale": "BARÈME",
+      "first_decision": "PREMIÈRE DÉCISION",
+      "final_decision": "DÉCISION FINALE",
+      "signature": "SIGNATURE DU PARENT/TUTEUR",
+      "headteacher": "LE DIRECTEUR DE L'ÉCOLE",
+      "verify": "Vérifier ce bulletin",
+      "done_at": "Fait à {school}, le {date}"
+    }
+  },
+  "promotion": {
+    "promoted": "Promu",
+    "repeat": "Redoublant",
+    "undecided": "Pas encore décidé",
+    "second_sitting": "2ème session",
+    "discontinued": "Abandon",
+    "promoted_elsewhere": "Promu ailleurs",
+    "repeated_elsewhere": "Redoublant ailleurs"
+  },
+  "details": {
+    "page_title": "Détails d'évaluation",
+    "back_to_report": "Retour au bulletin",
+    "export_pdf": "Exporter en PDF",
+    "loading": "Chargement des détails d'évaluation…",
+    "title": "DÉTAILS D'ÉVALUATION",
+    "heading_term": "{term} — {year}",
+    "heading_annual": "Annuel — {year}",
+    "class": "CLASSE :",
+    "class_size": "EFFECTIF :",
+    "note_raw": "Notes brutes, avant la mise à l'échelle du bulletin. Chaque évaluation est notée sur son propre maximum. Les totaux par matière ci-dessous peuvent différer des notes graduées figurant sur le bulletin.",
+    "subject": "Matière",
+    "year_term": "Année / Trim.",
+    "assessment": "Évaluation",
+    "marks_obtained": "Notes obtenues",
+    "rank": "Rang",
+    "subject_total": "Total matière",
+    "overall_total": "TOTAL GÉNÉRAL",
+    "annual_overall_total": "TOTAL GÉNÉRAL ANNUEL",
+    "unavailable_term": {
+      "title": "Détails non disponibles",
+      "body": "Les détails d'évaluation de ce trimestre n'ont pas encore été publiés. Veuillez contacter le secrétariat."
+    },
+    "unavailable_annual": {
+      "title": "Détails non disponibles",
+      "body": "Les détails d'évaluation annuels n'ont pas encore été publiés. Veuillez contacter le secrétariat."
+    }
+  },
+  "moreinfo": {
+    "page_title": "Informations familiales",
+    "back_to_report": "Retour au bulletin",
+    "my_requests": "Mes demandes",
+    "loading": "Chargement des informations familiales…",
+    "masked_notice": "Certains détails sont masqués pour protéger votre vie privée. Les valeurs complètes ne sont affichées qu'après vérification du PIN (si défini).",
+    "home_address": "Adresse du domicile",
+    "address": "Adresse",
+    "province": "Province",
+    "district": "District",
+    "sector": "Secteur",
+    "cell": "Cellule",
+    "village": "Village",
+    "no_address": "Aucune adresse enregistrée.",
+    "medical_insurance": "Assurance maladie",
+    "insurance_number": "Numéro d'assurance",
+    "guardians": "Tuteurs",
+    "no_guardians": "Aucun tuteur enregistré.",
+    "primary": "Contact principal",
+    "guardian_type": {
+      "father": "Père",
+      "mother": "Mère",
+      "guardian": "Tuteur"
+    },
+    "name": "Nom",
+    "phone": "Téléphone",
+    "email": "Email",
+    "national_id": "Pièce d'identité",
+    "request_change": "Demander modification",
+    "unavailable": {
+      "title": "Informations non disponibles",
+      "body": "Les informations familiales n'ont pas encore été publiées. Veuillez contacter le secrétariat."
+    }
+  },
+  "request": {
+    "page_title": "Demander une modification",
+    "title": "Demander une modification",
+    "intro": "Remplissez la nouvelle valeur et, si vous le souhaitez, ajoutez une note. Le secrétariat examinera votre demande.",
+    "field_to_change": "Champ à modifier",
+    "current_value": "Valeur actuelle",
+    "new_value": "Nouvelle valeur",
+    "office_verify": "Le secrétariat vérifiera avant de mettre à jour.",
+    "guardian": "Quel tuteur ?",
+    "note": "Note",
+    "note_placeholder": "Ajoutez des précisions utiles au secrétariat (facultatif)",
+    "send": "Envoyer la demande",
+    "sending": "Envoi…",
+    "cancel": "Annuler",
+    "value_required": "Veuillez saisir la nouvelle valeur.",
+    "sent_title": "Demande envoyée",
+    "sent_body": "Le secrétariat examinera votre demande. Vous pouvez vérifier l'état dans « Mes demandes ».",
+    "failed": "Votre demande n'a pas pu être envoyée. Veuillez réessayer.",
+    "too_many_title": "Trop de demandes",
+    "too_many_body": "Vous avez envoyé trop de demandes aujourd'hui. Veuillez réessayer demain ou contacter le secrétariat.",
+    "back_to_info": "Retour aux infos",
+    "fields": {
+      "student_name": "Nom de l'élève",
+      "date_of_birth": "Date de naissance",
+      "birthplace": "Lieu de naissance",
+      "nationality": "Nationalité",
+      "guardian_name": "Nom du tuteur",
+      "guardian_phone": "Téléphone du tuteur",
+      "guardian_email": "Email du tuteur",
+      "guardian_national_id": "Pièce d'identité du tuteur",
+      "address": "Adresse du domicile",
+      "medical_insurance": "Assurance maladie",
+      "other": "Autre"
+    }
+  },
+  "myrequests": {
+    "page_title": "Mes demandes",
+    "title": "Mes demandes",
+    "intro": "Voici les modifications que vous avez demandées au secrétariat.",
+    "loading": "Chargement de vos demandes…",
+    "empty_title": "Aucune demande pour le moment",
+    "empty_body": "Lorsque vous demanderez une modification des informations familiales, elle apparaîtra ici.",
+    "requested_value": "Valeur demandée",
+    "sent_on": "Envoyée le {date}",
+    "reviewed_on": "Examinée le {date}",
+    "office_note": "Message du secrétariat",
+    "back_to_info": "Retour aux informations familiales",
+    "status": {
+      "pending": "En attente d'examen",
+      "approved": "Approuvée",
+      "rejected": "Non approuvée",
+      "cancelled": "Annulée"
+    }
+  },
+  "state": {
+    "paused": {
+      "title": "Temporairement indisponible",
+      "body": "Le portail est temporairement suspendu. Veuillez réessayer plus tard."
+    },
+    "not_found": {
+      "title": "Lien non reconnu",
+      "body": "Ce code QR est introuvable. Vérifiez le livret ou contactez le secrétariat."
+    },
+    "locked": {
+      "title": "Dossiers indisponibles",
+      "body": "Les résultats de cet élève ne sont pas disponibles pour le moment. Veuillez contacter le secrétariat."
+    },
+    "inactive": {
+      "title": "Dossier de l'élève inactif",
+      "body": "Ce dossier n'est plus actif. Veuillez contacter le secrétariat pour plus d'informations."
+    },
+    "pin_required": {
+      "title": "Code PIN requis",
+      "body": "Votre session PIN a expiré. Veuillez saisir votre code à nouveau.",
+      "action": "Saisir le PIN"
+    },
+    "rate_limited": {
+      "title": "Veuillez patienter un instant",
+      "body": "Trop de demandes ont été faites depuis cet appareil. Veuillez patienter quelques minutes puis réessayer."
+    },
+    "network_error": {
+      "title": "Connexion impossible",
+      "body": "Vérifiez votre connexion internet et réessayez."
+    },
+    "server_error": {
+      "title": "Une erreur est survenue",
+      "body": "Le serveur rencontre un problème. Veuillez réessayer dans un instant."
+    },
+    "storage_blocked": "Votre navigateur bloque le stockage du site : le portail pourra vous demander de rouvrir votre lien personnel à chaque page."
+  },
+  "help": {
+    "page_title": "Aide",
+    "title": "Comment utiliser le portail des parents",
+    "intro": "Un guide court, étape par étape.",
+    "start": {
+      "title": "1. Ouvrez votre lien",
+      "body": "Scannez le code QR du livret de votre enfant avec l'appareil photo de votre téléphone, ou ouvrez le lien personnel donné par l'école. Ne partagez pas ce lien : il ouvre les résultats de votre enfant."
+    },
+    "language_theme": {
+      "title": "2. Changez la langue ou l'apparence",
+      "body": "Touchez EN, FR ou RW en haut de chaque page pour changer de langue. Le bouton lune ou soleil alterne entre l'apparence sombre et claire. Le portail se souvient de votre choix sur ce téléphone."
+    },
+    "view_records": {
+      "title": "3. Consultez les résultats de votre enfant",
+      "body": "Vérifiez que le nom et la classe sont ceux de votre enfant, puis touchez Voir les résultats."
+    },
+    "pin": {
+      "title": "4. Saisissez le code PIN si demandé",
+      "body": "Si les résultats de votre enfant sont protégés, saisissez le code PIN à 6 chiffres donné par l'école. Après plusieurs essais incorrects, le code est verrouillé pendant 15 minutes. Votre accès se ferme après 30 minutes ; vous pouvez alors saisir à nouveau le code."
+    },
+    "choose_term": {
+      "title": "5. Choisissez l'année et le trimestre",
+      "body": "Choisissez l'année scolaire, puis le trimestre. Les trimestres non publiés sont grisés. S'il n'y en a qu'un de disponible, il s'ouvre tout seul."
+    },
+    "report": {
+      "title": "6. Lisez le bulletin",
+      "body": "Le bulletin présente les notes, le total, la moyenne et le rang du trimestre. Touchez Imprimer ou Télécharger PDF pour en garder une copie."
+    },
+    "details": {
+      "title": "7. Consultez le détail des évaluations",
+      "body": "Touchez Voir les détails pour voir chaque test et examen avec son propre maximum. Ce sont des notes brutes, qui peuvent différer des notes graduées du bulletin."
+    },
+    "family": {
+      "title": "8. Vérifiez les informations familiales",
+      "body": "Ouvrez Informations familiales pour voir l'adresse et les tuteurs enregistrés. Certains détails sont partiellement masqués pour protéger votre vie privée ; saisissez votre PIN pour les voir en entier."
+    },
+    "change": {
+      "title": "9. Demandez une correction",
+      "body": "Si une information est erronée, touchez Demander modification à côté, saisissez la nouvelle valeur et envoyez. Le secrétariat vérifie chaque demande avant de modifier quoi que ce soit. Suivez vos demandes dans Mes demandes."
+    },
+    "messages": {
+      "title": "Que signifient les messages",
+      "paused": "Temporairement indisponible : l'école a suspendu le portail pour un court moment. Réessayez plus tard.",
+      "not_found": "Lien non reconnu : le lien est incorrect ou n'est plus valide. Vérifiez votre livret ou contactez le secrétariat.",
+      "locked": "Dossiers indisponibles : le secrétariat peut vous renseigner. Veuillez le contacter.",
+      "inactive": "Dossier de l'élève inactif : veuillez contacter le secrétariat pour plus d'informations.",
+      "pin_locked": "Trop de tentatives : attendez 15 minutes, puis réessayez.",
+      "network": "Connexion impossible : vérifiez votre connexion internet et réessayez.",
+      "server": "Une erreur est survenue : patientez un instant et réessayez."
+    },
+    "contact": {
+      "title": "Besoin d'aide ?",
+      "body": "Contactez le secrétariat. Nous sommes là pour vous aider."
+    }
+  }
+}

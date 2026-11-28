@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#96131B">
+    <title>Family information · Ecole La Fontaine</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../shared/tokens.css">
+    <link rel="stylesheet" href="../shared/base.css">
+    <link rel="stylesheet" href="../shared/components.css">
+    <link rel="stylesheet" href="../shared/layout.css">
+
+    <style>
+        /* ═══════════════════════════════════════════════════════════════════
+           PAGE-SPECIFIC — more info page
+           ═══════════════════════════════════════════════════════════════════ */
+
+        .info-page {
+            max-width: 680px;
+            margin: 0 auto;
+            padding-top: var(--sp-4);
+        }
+
+        /* Action bar */
+        .info-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--sp-2);
+            margin-bottom: var(--sp-4);
+            align-items: center;
+        }
+
+        .info-actions__spacer {
+            flex: 1;
+        }
+
+        @media (max-width: 520px) {
+            .info-actions .elf-btn {
+                flex: 1 1 auto;
+            }
+
+            .info-actions__spacer {
+                display: none;
+            }
+        }
+
+        /* Section headers */
+        .info-section {
+            margin-bottom: var(--sp-6);
+        }
+
+        .info-section__title {
+            font-family: var(--font-display);
+            font-size: var(--fs-md);
+            font-weight: var(--fw-bold);
+            color: var(--fg-strong);
+            margin-bottom: var(--sp-3);
+            padding-bottom: var(--sp-2);
+            border-bottom: 1px solid var(--bd-subtle);
+            display: flex;
+            align-items: center;
+            gap: var(--sp-2);
+        }
+
+        .info-section__title i {
+            color: var(--accent);
+            font-size: 0.9em;
+        }
+
+        /* Info cards */
+        .info-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--bd-subtle);
+            border-radius: var(--r-lg);
+            overflow: hidden;
+            margin-bottom: var(--sp-3);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Info rows */
+        .info-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: var(--sp-3);
+            padding: var(--sp-3) var(--sp-4);
+            border-bottom: 1px solid var(--bd-subtle);
+            align-items: center;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        @media (max-width: 520px) {
+            .info-row {
+                grid-template-columns: 1fr;
+                gap: var(--sp-1);
+            }
+        }
+
+        .info-row__label {
+            font-size: var(--fs-xs);
+            font-weight: var(--fw-semibold);
+            letter-spacing: var(--tracking-caps);
+            text-transform: uppercase;
+            color: var(--fg-muted);
+            margin-bottom: 2px;
+        }
+
+        .info-row__value {
+            font-size: var(--fs-base);
+            font-weight: var(--fw-medium);
+            color: var(--fg-strong);
+            overflow-wrap: anywhere;
+        }
+
+        .info-row__value--mono {
+            font-family: var(--font-mono);
+            font-size: var(--fs-sm);
+            letter-spacing: 0.02em;
+        }
+
+        .info-row__masked {
+            color: var(--fg-muted);
+            font-style: italic;
+            font-size: var(--fs-xs);
+            margin-left: var(--sp-2);
+        }
+
+        .info-row__action {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        @media (max-width: 520px) {
+            .info-row__action {
+                justify-content: flex-start;
+                margin-top: var(--sp-1);
+            }
+        }
+
+        /* Request link button */
+        .info-request-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--sp-1);
+            padding: var(--sp-1) var(--sp-3);
+            min-height: 32px;
+            border-radius: var(--r-sm);
+            font-size: var(--fs-xs);
+            font-weight: var(--fw-semibold);
+            color: var(--accent);
+            background: var(--accent-soft);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: background var(--dur-1), border-color var(--dur-1);
+            white-space: nowrap;
+        }
+
+        .info-request-btn:hover {
+            background: transparent;
+            border-color: var(--accent);
+        }
+
+        /* Guardians */
+        .guardian-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--bd-subtle);
+            border-radius: var(--r-lg);
+            overflow: hidden;
+            margin-bottom: var(--sp-3);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .guardian-card__header {
+            padding: var(--sp-3) var(--sp-4);
+            background: var(--bg-surface-alt);
+            border-bottom: 1px solid var(--bd-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--sp-2);
+        }
+
+        .guardian-card__type {
+            font-size: var(--fs-xs);
+            font-weight: var(--fw-bold);
+            letter-spacing: var(--tracking-caps);
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .guardian-card__primary {
+            font-size: 10px;
+            padding: 1px 6px;
+            background: var(--ok-soft);
+            color: var(--ok-fg);
+            border-radius: var(--r-full);
+            font-weight: var(--fw-bold);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        /* Request list */
+        .requests-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-2);
+        }
+
+        .request-item {
+            background: var(--bg-surface);
+            border: 1px solid var(--bd-subtle);
+            border-radius: var(--r-md);
+            padding: var(--sp-3) var(--sp-4);
+        }
+
+        .request-item__head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--sp-2);
+            margin-bottom: var(--sp-2);
+        }
+
+        .request-item__field {
+            font-size: var(--fs-sm);
+            font-weight: var(--fw-semibold);
+            color: var(--fg-strong);
+        }
+
+        .request-item__body {
+            font-size: var(--fs-sm);
+            color: var(--fg-base);
+            line-height: var(--lh-base);
+            margin-bottom: var(--sp-2);
+        }
+
+        .request-item__meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: var(--fg-muted);
+        }
+
+        .request-item__note {
+            font-size: var(--fs-xs);
+            color: var(--fg-muted);
+            font-style: italic;
+            padding: var(--sp-2);
+            background: var(--bg-surface-alt);
+            border-radius: var(--r-sm);
+            margin-top: var(--sp-2);
+        }
+
+        /* Empty requests */
+        .empty-requests {
+            text-align: center;
+            padding: var(--sp-6) var(--sp-4);
+            color: var(--fg-muted);
+            font-size: var(--fs-sm);
+        }
+
+        .empty-requests i {
+            font-size: 2rem;
+            color: var(--fg-soft);
+            margin-bottom: var(--sp-2);
+            opacity: 0.6;
+            display: block;
+        }
+
+        /* Loading + states */
+        .info-loading {
+            padding: var(--sp-8) var(--sp-4);
+            text-align: center;
+        }
+
+        .info-loading__spinner {
+            width: 36px;
+            height: 36px;
+            margin: 0 auto var(--sp-3);
+            border-radius: 50%;
+            border: 3px solid var(--accent-soft);
+            border-top-color: var(--accent);
+            animation: info-spin 0.8s linear infinite;
+        }
+
+        @keyframes info-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .info-loading__spinner {
+                animation-duration: 2s;
+            }
+        }
+
+        .info-loading__label {
+            font-size: var(--fs-sm);
+            color: var(--fg-muted);
+        }
+
+        .state-screen {
+            display: none;
+            text-align: center;
+            padding: var(--sp-9) var(--sp-4) var(--sp-7);
+        }
+
+        .state-screen[data-active="true"] {
+            display: block;
+        }
+
+        .state-screen__icon {
+            width: 72px;
+            height: 72px;
+            border-radius: var(--r-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--sp-5);
+            font-size: 28px;
+            background: var(--bg-surface-alt);
+            color: var(--fg-muted);
+            border: 1px solid var(--bd-subtle);
+        }
+
+        .state-screen__icon--warn {
+            background: var(--warn-soft);
+            color: var(--warn-fg);
+            border-color: transparent;
+        }
+
+        .state-screen__icon--err {
+            background: var(--err-soft);
+            color: var(--err-fg);
+            border-color: transparent;
+        }
+
+        .state-screen__icon--info {
+            background: var(--info-soft);
+            color: var(--info-fg);
+            border-color: transparent;
+        }
+
+        .state-screen__title {
+            font-family: var(--font-display);
+            font-size: var(--fs-fluid-xl);
+            font-weight: var(--fw-bold);
+            color: var(--fg-strong);
+            margin-bottom: var(--sp-2);
+            line-height: var(--lh-tight);
+            letter-spacing: var(--tracking-tight);
+        }
+
+        .state-screen__body {
+            font-size: var(--fs-base);
+            color: var(--fg-muted);
+            line-height: var(--lh-loose);
+            max-width: 440px;
+            margin: 0 auto var(--sp-5);
+        }
+
+        .state-screen__actions {
+            display: flex;
+            gap: var(--sp-2);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Dev panel */
+        .dev-panel {
+            position: fixed;
+            bottom: var(--sp-4);
+            right: var(--sp-4);
+            z-index: var(--z-toast);
+            display: none;
+            flex-direction: column;
+            gap: var(--sp-2);
+            align-items: flex-end;
+        }
+
+        body[data-dev="1"] .dev-panel {
+            display: flex;
+        }
+
+        .dev-panel__toggle {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--r-full);
+            background: var(--fg-strong);
+            color: var(--fg-inverse);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+            cursor: pointer;
+        }
+
+        .dev-panel__body {
+            background: var(--bg-elevated);
+            border: 1px solid var(--bd-base);
+            border-radius: var(--r-md);
+            padding: var(--sp-3);
+            box-shadow: var(--shadow-xl);
+            display: none;
+            max-width: 280px;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .dev-panel[data-open="true"] .dev-panel__body {
+            display: flex;
+        }
+
+        .dev-panel__heading {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--fg-soft);
+            margin-bottom: 2px;
+        }
+
+        .dev-panel button {
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: var(--bg-surface-alt);
+            color: var(--fg-base);
+            border: 1px solid var(--bd-subtle);
+            text-align: left;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .dev-panel button:hover {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .dev-panel button[data-active="true"] {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        /* Print */
+        @page {
+            size: A4 portrait;
+            margin: 12mm;
+        }
+
+        @media print {
+
+            .elf-topbar,
+            .elf-footer,
+            .elf-skip,
+            .dev-panel,
+            .info-actions,
+            .info-loading,
+            .state-screen,
+            .elf-toasts,
+            .info-request-btn {
+                display: none !important;
+            }
+
+            .elf-app__main {
+                padding: 0 !important;
+                max-width: none !important;
+            }
+
+            body.elf-page {
+                background: #fff !important;
+            }
+
+            .info-page {
+                max-width: none;
+                padding: 0;
+            }
+
+            .info-card,
+            .guardian-card,
+            .request-item {
+                box-shadow: none !important;
+                border: 1px solid #ccc !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="elf-page">
+
+    <a href="#main" class="elf-skip">Skip to content</a>
+
+    <div class="elf-app elf-app--parent">
+
+        <div data-elf-topbar data-title="Ecole La Fontaine" data-sub-en="More info" data-sub-fr="Plus d'infos"
+            data-sub-rw="Amakuru y'inyongera" data-back="04-report-term.html" data-help="18-help.html"></div>
+
+        <main id="main" class="elf-app__main">
+            <div class="info-page">
+
+                <!-- ACTION BAR -->
+                <div class="info-actions">
+                    <a href="04-report-term.html" class="elf-btn elf-btn--ghost elf-btn--sm">
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                        <span data-lang="en">Back to report</span>
+                        <span data-lang="fr" hidden>Retour au bulletin</span>
+                        <span data-lang="rw" hidden>Subira ku ndangamanota</span>
+                    </a>
+                    <div class="info-actions__spacer"></div>
+                    <a href="10-my-requests.html" class="elf-btn elf-btn--ghost elf-btn--sm">
+                        <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+                        <span data-lang="en">My requests</span>
+                        <span data-lang="fr" hidden>Mes demandes</span>
+                        <span data-lang="rw" hidden>Ibyo nasabye</span>
+                    </a>
+                </div>
+
+                <!-- LOADING -->
+                <div class="info-loading" id="info-loading" aria-live="polite">
+                    <div class="info-loading__spinner" aria-hidden="true"></div>
+                    <div class="info-loading__label">
+                        <span data-lang="en">Loading family information…</span>
+                        <span data-lang="fr" hidden>Chargement des informations familiales…</span>
+                        <span data-lang="rw" hidden>Bitegurwa amakuru y'umuryango…</span>
+                    </div>
+                </div>
+
+                <!-- STATES -->
+                <div class="state-screen" id="state-paused" role="alert">
+                    <div class="state-screen__icon state-screen__icon--warn"><i class="fa-solid fa-clock"
+                            aria-hidden="true"></i></div>
+                    <h2 class="state-screen__title"><span data-lang="en">Temporarily unavailable</span><span
+                            data-lang="fr" hidden>Temporairement indisponible</span><span data-lang="rw"
+                            hidden>Ntibishoboka muri aka kanya</span></h2>
+                    <p class="state-screen__body"><span data-lang="en">The portal is paused for a short time. Please try
+                            again later.</span><span data-lang="fr" hidden>Le portail est temporairement suspendu.
+                            Veuillez réessayer plus tard.</span><span data-lang="rw" hidden>Urubuga ntiruboneka muri aka
+                            kanya. Ongera ugerageze nyuma.</span></p>
+                </div>
+
+                <div class="state-screen" id="state-locked" role="alert">
+                    <div class="state-screen__icon state-screen__icon--info"><i class="fa-solid fa-lock"
+                            aria-hidden="true"></i></div>
+                    <h2 class="state-screen__title"><span data-lang="en">Records not available</span><span
+                            data-lang="fr" hidden>Dossiers indisponibles</span><span data-lang="rw" hidden>Dosiye
+                            ntiziboneka</span></h2>
+                    <p class="state-screen__body"><span data-lang="en">Family information is not available. Please
+                            contact the school office.</span><span data-lang="fr" hidden>Les informations familiales ne
+                            sont pas disponibles. Veuillez contacter le secrétariat.</span><span data-lang="rw"
+                            hidden>Amakuru y'umuryango ntiboneka. Vugana n'ibiro by'ishuri.</span></p>
+                </div>
+
+                <div class="state-screen" id="state-pin-required" role="alert">
+                    <div class="state-screen__icon state-screen__icon--info"><i class="fa-solid fa-key"
+                            aria-hidden="true"></i></div>
+                    <h2 class="state-screen__title"><span data-lang="en">PIN required</span><span data-lang="fr"
+                            hidden>Code PIN requis</span><span data-lang="rw" hidden>PIN irakenewe</span></h2>
+                    <p class="state-screen__body"><span data-lang="en">Your PIN session has expired. Please enter your
+                            PIN again to see full family details.</span><span data-lang="fr" hidden>Votre session PIN a
+                            expiré. Veuillez saisir votre code à nouveau pour voir les détails complets de la
+                            famille.</span><span data-lang="rw" hidden>Igihe cya PIN yawe cyarangiye. Ongera wandike PIN
+                            yawe kugira ngo ubone amakuru yuzuye y'umuryango.</span></p>
+                    <div class="state-screen__actions">
+                        <a href="02-pin.html" class="elf-btn elf-btn--primary">
+                            <i class="fa-solid fa-key" aria-hidden="true"></i>
+                            <span data-lang="en">Enter PIN</span>
+                            <span data-lang="fr" hidden>Saisir le PIN</span>
+                            <span data-lang="rw" hidden>Andika PIN</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="state-screen" id="state-not-found" role="alert">
+                    <div class="state-screen__icon state-screen__icon--err"><i class="fa-solid fa-link-slash"
+                            aria-hidden="true"></i></div>
+                    <h2 class="state-screen__title"><span data-lang="en">Link not recognised</span><span data-lang="fr"
+                            hidden>Lien non reconnu</span><span data-lang="rw" hidden>Ihuza ntiramenyekanye</span></h2>
+                    <p class="state-screen__body"><span data-lang="en">This QR code could not be found. Please check the
+                            booklet or contact the school office.</span><span data-lang="fr" hidden>Ce code QR est
+                            introuvable. Vérifiez le livret ou contactez le secrétariat.</span><span data-lang="rw"
+                            hidden>Iyi kode QR ntiyabonetse. Reba mu gatabo cyangwa uvugane n'ibiro by'ishuri.</span>
+                    </p>
+                </div>
+
+                <div class="state-screen" id="state-inactive" role="alert">
+                    <div class="state-screen__icon state-screen__icon--info"><i class="fa-solid fa-user-clock"
+                            aria-hidden="true"></i></div>
+                    <h2 class="state-screen__title"><span data-lang="en">Student record is inactive</span><span
+                            data-lang="fr" hidden>Dossier de l'élève inactif</span><span data-lang="rw" hidden>Dosiye
+                            y'umunyeshuri ntigikora</span></h2>
+                    <p class="state-screen__body"><span data-lang="en">This record is no longer active. Please contact
+                            the school office for more information.</span><span data-lang="fr" hidden>Ce dossier n'est
+                            plus actif. Veuillez contacter le secrétariat pour plus d'informations.</span><span
+                            data-lang="rw" hidden>Iyi dosiye ntigikora. Saba ibisobanuro birambuye ku biro
+                            by'ishuri.</span></p>
+                </div>
+
+                <div class="state-screen" id="state-unavailable" role="alert">
+                    <div class="state-screen__icon state-screen__icon--info"><i class="fa-solid fa-file-circle-question"
+                            aria-hidden="true"></i></div>
+                    <h2 class="state-screen__title"><span data-lang="en">Information not available</span><span
+                            data-lang="fr" hidden>Informations non disponibles</span><span data-lang="rw" hidden>Amakuru
+                            ntaboneka</span></h2>
+                    <p class="state-screen__body"><span data-lang="en">Family information has not been published yet.
+                            Please contact the school office.</span><span data-lang="fr" hidden>Les informations
+                            familiales n'ont pas encore été publiées. Veuillez contacter le secrétariat.</span><span
+                            data-lang="rw" hidden>Amakuru y'umuryango ntarashyirwa ahagaragara. Vugana n'ibiro
+                            by'ishuri.</span></p>
+                    <div class="state-screen__actions">
+                        <a href="03-select.html" class="elf-btn elf-btn--ghost">
+                            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                            <span data-lang="en">Back to selection</span>
+                            <span data-lang="fr" hidden>Retour à la sélection</span>
+                            <span data-lang="rw" hidden>Subira ku guhitamo</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="state-screen" id="state-network" role="alert">
+                    <div class="state-screen__icon state-screen__icon--err"><i class="fa-solid fa-wifi"
+                            aria-hidden="true"></i></div>
+                    <h2 class="state-screen__title"><span data-lang="en">Cannot connect</span><span data-lang="fr"
+                            hidden>Connexion impossible</span><span data-lang="rw" hidden>Ntibishobotse guhuza</span>
+                    </h2>
+                    <p class="state-screen__body"><span data-lang="en">Please check your internet connection and try
+                            again.</span><span data-lang="fr" hidden>Vérifiez votre connexion internet et
+                            réessayez.</span><span data-lang="rw" hidden>Reba niba internet ihari, hanyuma wongere
+                            ugerageze.</span></p>
+                    <div class="state-screen__actions">
+                        <button class="elf-btn elf-btn--secondary" onclick="location.reload()">
+                            <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+                            <span data-lang="en">Retry</span>
+                            <span data-lang="fr" hidden>Réessayer</span>
+                            <span data-lang="rw" hidden>Ongera ugerageze</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="state-screen" id="state-server" role="alert">
+                    <div class="state-screen__icon state-screen__icon--err"><i class="fa-solid fa-triangle-exclamation"
+                            aria-hidden="true"></i></div>
+                    <h2 class="state-screen__title"><span data-lang="en">Something went wrong</span><span data-lang="fr"
+                            hidden>Une erreur est survenue</span><span data-lang="rw" hidden>Habaye ikibazo</span></h2>
+                    <p class="state-screen__body"><span data-lang="en">The server is having trouble right now. Please
+                            try again in a moment.</span><span data-lang="fr" hidden>Le serveur rencontre un problème.
+                            Veuillez réessayer dans un instant.</span><span data-lang="rw" hidden>Seriveri ifite ikibazo
+                            muri aka kanya. Ongera ugerageze nyuma y'akanya.</span></p>
+                    <div class="state-screen__actions">
+                        <button class="elf-btn elf-btn--secondary" onclick="location.reload()">
+                            <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+                            <span data-lang="en">Retry</span>
+                            <span data-lang="fr" hidden>Réessayer</span>
+                            <span data-lang="rw" hidden>Ongera ugerageze</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- MAIN CONTENT -->
+                <div id="info-content" hidden>
+
+                    <!-- MASKING NOTE -->
+                    <div class="elf-alert elf-alert--info" style="margin-bottom: var(--sp-4);">
+                        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                        <div class="elf-alert__body">
+                            <span data-lang="en">Some details are masked to protect your privacy. Full values are shown
+                                only after PIN verification (if set).</span>
+                            <span data-lang="fr" hidden>Certains détails sont masqués pour protéger votre vie privée.
+                                Les valeurs complètes ne sont affichées qu'après vérification du PIN (si défini).</span>
+                            <span data-lang="rw" hidden>Amwe mu makuru yarinzwe kugira ngo umutekano wawe urindwe.
+                                Amanota yuzuye agaragara gusa nyuma yo kwemeza PIN (niba yashyizweho).</span>
+                        </div>
+                    </div>
+
+                    <!-- ADDRESS -->
+                    <section class="info-section">
+                        <h3 class="info-section__title">
+                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                            <span data-lang="en">Home address</span>
+                            <span data-lang="fr" hidden>Adresse du domicile</span>
+                            <span data-lang="rw" hidden>Aho batuye</span>
+                        </h3>
+
+                        <div class="info-card">
+                            <div class="info-row">
+                                <div>
+                                    <div class="info-row__label"><span data-lang="en">Address</span><span data-lang="fr"
+                                            hidden>Adresse</span><span data-lang="rw" hidden>Aderesi</span></div>
+                                    <div class="info-row__value" data-fill="address">—</div>
+                                </div>
+                                <div class="info-row__action">
+                                    <button class="info-request-btn" data-field="address">
+                                        <i class="fa-solid fa-pen" aria-hidden="true"></i>
+                                        <span data-lang="en">Request change</span>
+                                        <span data-lang="fr" hidden>Demander modification</span>
+                                        <span data-lang="rw" hidden>Saba impinduka</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="info-row">
+                                <div>
+                                    <div class="info-row__label"><span data-lang="en">Province</span><span
+                                            data-lang="fr" hidden>Province</span><span data-lang="rw"
+                                            hidden>Intara</span></div>
+                                    <div class="info-row__value" data-fill="province">—</div>
+                                </div>
+                                <div class="info-row__action"></div>
+                            </div>
+                            <div class="info-row">
+                                <div>
+                                    <div class="info-row__label"><span data-lang="en">District</span><span
+                                            data-lang="fr" hidden>District</span><span data-lang="rw"
+                                            hidden>Akarere</span></div>
+                                    <div class="info-row__value" data-fill="district">—</div>
+                                </div>
+                                <div class="info-row__action"></div>
+                            </div>
+                            <div class="info-row">
+                                <div>
+                                    <div class="info-row__label"><span data-lang="en">Sector</span><span data-lang="fr"
+                                            hidden>Secteur</span><span data-lang="rw" hidden>Umurenge</span></div>
+                                    <div class="info-row__value" data-fill="sector">—</div>
+                                </div>
+                                <div class="info-row__action"></div>
+                            </div>
+                            <div class="info-row">
+                                <div>
+                                    <div class="info-row__label"><span data-lang="en">Cell</span><span data-lang="fr"
+                                            hidden>Cellule</span><span data-lang="rw" hidden>Akagari</span></div>
+                                    <div class="info-row__value" data-fill="cell">—</div>
+                                </div>
+                                <div class="info-row__action"></div>
+                            </div>
+                            <div class="info-row">
+                                <div>
+                                    <div class="info-row__label"><span data-lang="en">Village</span><span data-lang="fr"
+                                            hidden>Village</span><span data-lang="rw" hidden>Umudugudu</span></div>
+                                    <div class="info-row__value" data-fill="village">—</div>
+                                </div>
+                                <div class="info-row__action"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MEDICAL INSURANCE -->
+                    <section class="info-section">
+                        <h3 class="info-section__title">
+                            <i class="fa-solid fa-notes-medical" aria-hidden="true"></i>
+                            <span data-lang="en">Medical insurance</span>
+                            <span data-lang="fr" hidden>Assurance maladie</span>
+                            <span data-lang="rw" hidden>Ubwishingizi bw'ubuzima</span>
+                        </h3>
+
+                        <div class="info-card">
+                            <div class="info-row">
+                                <div>
+                                    <div class="info-row__label"><span data-lang="en">Insurance number</span><span
+                                            data-lang="fr" hidden>Numéro d'assurance</span><span data-lang="rw"
+                                            hidden>Nimero y'ubwishingizi</span></div>
+                                    <div class="info-row__value info-row__value--mono" data-fill="insurance">
+                                        <span>—</span>
+                                    </div>
+                                </div>
+                                <div class="info-row__action">
+                                    <button class="info-request-btn" data-field="medical_insurance">
+                                        <i class="fa-solid fa-pen" aria-hidden="true"></i>
+                                        <span data-lang="en">Request change</span>
+                                        <span data-lang="fr" hidden>Demander modification</span>
+                                        <span data-lang="rw" hidden>Saba impinduka</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- GUARDIANS -->
+                    <section class="info-section">
+                        <h3 class="info-section__title">
+                            <i class="fa-solid fa-users" aria-hidden="true"></i>
+                            <span data-lang="en">Guardians</span>
+                            <span data-lang="fr" hidden>Tuteurs</span>
+                            <span data-lang="rw" hidden>Abarezi</span>
+                        </h3>
+                        <div id="guardians-container"></div>
+                    </section>
+
+                </div>
+
+            </div>
+        </main>
+
+        <footer class="elf-footer">
+            <span data-lang="en">© 2026 Ecole La Fontaine · Rubavu, Rwanda</span>
+            <span data-lang="fr" hidden>© 2026 Ecole La Fontaine · Rubavu, Rwanda</span>
+            <span data-lang="rw" hidden>© 2026 Ecole La Fontaine · Rubavu, Rwanda</span>
+        </footer>
+    </div>
+
+    <!-- DEV PANEL -->
+    <div class="dev-panel" id="dev-panel" data-open="false">
+        <div class="dev-panel__body">
+            <div class="dev-panel__heading">Scenario</div>
+            <button data-state="default">default</button>
+            <button data-state="multi-guardian">multiple guardians</button>
+            <button data-state="unavailable">unavailable</button>
+            <button data-state="paused">paused</button>
+            <button data-state="locked">locked</button>
+            <button data-state="pin-required">pin_required</button>
+            <button data-state="not-found">not_found</button>
+            <button data-state="inactive">inactive</button>
+            <button data-state="network-error">network_error</button>
+            <button data-state="server-error">server_error</button>
+        </div>
+        <div class="dev-panel__toggle" role="button" tabindex="0"
+            onclick="this.parentElement.dataset.open = this.parentElement.dataset.open === 'true' ? 'false' : 'true'"
+            aria-label="Toggle dev panel">
+            <i class="fa-solid fa-bug" aria-hidden="true"></i>
+        </div>
+    </div>
+
+    <script src="../shared/mock.js"></script>
+    <script>
+        /* ═══════════════════════════════════════════════════════════════════
+           MOCK DATA — mirrors the API's `more_info` action.
+           Masked values come from server. Browser shows what it receives.
+           ═══════════════════════════════════════════════════════════════════ */
+        const SCENARIOS = {
+            'default': {
+                state: 'ok',
+                masked: true,
+                address: {
+                    address: 'Nyamyumba, near the health centre',
+                    province: 'Western Province',
+                    district: 'Rubavu',
+                    sector: 'Nyamyumba',
+                    cell: 'Kabilizi',
+                    village: 'Kigufi'
+                },
+                medical_insurance: 'RSSB ••• 4821',
+                guardians: [
+                    {
+                        id: 'g1',
+                        type: 'Father',
+                        name: 'HABIMANA Jean',
+                        is_primary: true,
+                        national_id: '•••••• 123',
+                        phone: '+250 788 ••• 412',
+                        email: 'j.habimana@example.rw'
+                    },
+                    {
+                        id: 'g2',
+                        type: 'Mother',
+                        name: 'UWASE Marie',
+                        is_primary: false,
+                        national_id: '•••••• 456',
+                        phone: '+250 722 ••• 891',
+                        email: null
+                    }
+                ]
+            },
+            'multi-guardian': {
+                state: 'ok',
+                masked: true,
+                address: {
+                    address: 'Rubavu town, near the market',
+                    province: 'Western Province',
+                    district: 'Rubavu',
+                    sector: 'Gisenyi',
+                    cell: 'Umuganda',
+                    village: 'Amahoro'
+                },
+                medical_insurance: 'RSSB ••• 7734',
+                guardians: [
+                    { id: 'g1', type: 'Father', name: 'NKURUNZIZA Pierre', is_primary: true, national_id: '•••••• 789', phone: '+250 788 ••• 001', email: 'p.nkurunziza@example.rw' },
+                    { id: 'g2', type: 'Mother', name: 'MUKAMANA Claudine', is_primary: false, national_id: '•••••• 234', phone: '+250 722 ••• 555', email: 'c.mukamana@example.rw' },
+                    { id: 'g3', type: 'Guardian', name: 'NIZEYIMANA Jean-Paul', is_primary: false, national_id: '•••••• 567', phone: '+250 733 ••• 888', email: null }
+                ]
+            },
+            'unavailable': { state: 'unavailable' },
+            'paused': { state: 'paused' },
+            'locked': { state: 'locked' },
+            'pin-required': { state: 'pin_required' },
+            'not-found': { state: 'not_found' },
+            'inactive': { state: 'inactive' },
+            'network-error': { state: 'network_error' },
+            'server-error': { state: 'server_error' }
+        };
+
+        let MOCK = SCENARIOS.default;
+
+        function lang() {
+            return document.documentElement.getAttribute('lang') || 'en';
+        }
+
+        function esc(s) {
+            return String(s == null ? '' : s)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        /* Guardian type labels */
+        function guardianTypeLabel(type) {
+            const L = lang();
+            const map = {
+                father: { en: 'Father', fr: 'Père', rw: 'Data' },
+                mother: { en: 'Mother', fr: 'Mère', rw: 'Mama' },
+                guardian: { en: 'Guardian', fr: 'Tuteur', rw: 'Umurezi' }
+            };
+            const key = String(type || '').toLowerCase();
+            return (map[key] && map[key][L]) || type;
+        }
+
+        /* ── Render ──────────────────────────────────────────────── */
+        function renderInfo() {
+            const loading = document.getElementById('info-loading');
+            const content = document.getElementById('info-content');
+            const actions = document.querySelector('.info-actions');
+
+            document.querySelectorAll('.state-screen').forEach(el => el.dataset.active = 'false');
+
+            if (MOCK.state !== 'ok') {
+                loading.hidden = true;
+                content.hidden = true;
+                actions.hidden = true;
+                const map = {
+                    paused: 'state-paused',
+                    locked: 'state-locked',
+                    pin_required: 'state-pin-required',
+                    not_found: 'state-not-found',
+                    inactive: 'state-inactive',
+                    unavailable: 'state-unavailable',
+                    network_error: 'state-network',
+                    server_error: 'state-server'
+                };
+                const target = document.getElementById(map[MOCK.state] || 'state-server');
+                if (target) target.dataset.active = 'true';
+                return;
+            }
+
+            loading.hidden = true;
+            content.hidden = false;
+            actions.hidden = false;
+
+            // Address
+            const setText = (key, val) => {
+                const el = document.querySelector('[data-fill="' + key + '"]');
+                if (el) el.textContent = val || '—';
+            };
+            setText('address', MOCK.address.address);
+            setText('province', MOCK.address.province);
+            setText('district', MOCK.address.district);
+            setText('sector', MOCK.address.sector);
+            setText('cell', MOCK.address.cell);
+            setText('village', MOCK.address.village);
+            setText('insurance', MOCK.medical_insurance);
+
+            // Guardians
+            const container = document.getElementById('guardians-container');
+            container.innerHTML = '';
+
+            (MOCK.guardians || []).forEach(g => {
+                const card = document.createElement('div');
+                card.className = 'guardian-card';
+
+                const header = document.createElement('div');
+                header.className = 'guardian-card__header';
+                header.innerHTML =
+                    '<span class="guardian-card__type">' + esc(guardianTypeLabel(g.type)) + '</span>' +
+                    (g.is_primary ? '<span class="guardian-card__primary">' +
+                        (lang() === 'fr' ? 'Principal' : lang() === 'rw' ? 'Umukuru' : 'Primary') + '</span>' : '');
+
+                card.appendChild(header);
+
+                const rows = [
+                    { label: { en: 'Name', fr: 'Nom', rw: 'Amazina' }, value: g.name, field: 'guardian_name' },
+                    { label: { en: 'Phone', fr: 'Téléphone', rw: 'Telefone' }, value: g.phone, field: 'guardian_phone', mono: true },
+                    { label: { en: 'Email', fr: 'Email', rw: 'Imeyili' }, value: g.email || '—', field: 'guardian_email' },
+                    { label: { en: 'National ID', fr: 'Pièce d\'identité', rw: 'Indangamuntu' }, value: g.national_id, field: 'guardian_national_id', mono: true }
+                ];
+
+                rows.forEach(r => {
+                    const row = document.createElement('div');
+                    row.className = 'info-row';
+                    const labelText = r.label[lang()] || r.label.en;
+
+                    row.innerHTML =
+                        '<div>' +
+                        '<div class="info-row__label">' + labelText + '</div>' +
+                        '<div class="info-row__value' + (r.mono ? ' info-row__value--mono' : '') + '">' + esc(r.value) + '</div>' +
+                        '</div>' +
+                        '<div class="info-row__action">' +
+                        '<button class="info-request-btn" data-field="' + r.field + '" data-guardian-id="' + g.id + '">' +
+                        '<i class="fa-solid fa-pen" aria-hidden="true"></i>' +
+                        '<span data-lang="en">Request change</span>' +
+                        '<span data-lang="fr" hidden>Demander modification</span>' +
+                        '<span data-lang="rw" hidden>Saba impinduka</span>' +
+                        '</button>' +
+                        '</div>';
+                    card.appendChild(row);
+                });
+
+                container.appendChild(card);
+            });
+
+            // Attach request handlers
+            container.querySelectorAll('.info-request-btn, .info-section .info-request-btn').forEach(btn => {
+                btn.addEventListener('click', () => openRequestChange(btn.dataset.field, btn.dataset.guardianId));
+            });
+        }
+
+        /* Request change — opens the request page with prefilled info */
+        function openRequestChange(field, guardianId) {
+            const params = new URLSearchParams({ field: field });
+            if (guardianId) params.set('guardian_id', guardianId);
+            window.location.href = '09-request-change.html?' + params.toString();
+        }
+
+        /* ── Boot ─────────────────────────────────────────────────── */
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(location.search);
+            if (params.get('dev') === '1') document.body.dataset.dev = '1';
+            if (params.get('scenario') && SCENARIOS[params.get('scenario')]) {
+                MOCK = SCENARIOS[params.get('scenario')];
+            }
+
+            setTimeout(renderInfo, 550);
+
+            window.addEventListener('elf:lang', () => {
+                if (!document.getElementById('info-content').hidden) renderInfo();
+            });
+
+            document.querySelectorAll('.dev-panel button[data-state]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.dev-panel button[data-state]').forEach(b => b.dataset.active = 'false');
+                    btn.dataset.active = 'true';
+                    MOCK = SCENARIOS[btn.dataset.state] || SCENARIOS.default;
+                    renderInfo();
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

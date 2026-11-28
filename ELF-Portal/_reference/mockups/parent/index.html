@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>Parent Portal · Mockup Gallery</title>
+    <!-- TODO: self-host Font Awesome before production -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../shared/tokens.css">
+    <link rel="stylesheet" href="../shared/base.css">
+    <link rel="stylesheet" href="../shared/components.css">
+    <link rel="stylesheet" href="../shared/layout.css">
+    <style>
+        .gallery {
+            padding: var(--sp-6) 0;
+        }
+
+        .gallery-group {
+            margin-bottom: var(--sp-8);
+        }
+
+        .gallery-group h2 {
+            font-family: var(--font-display);
+            font-size: var(--fs-fluid-xl);
+            font-weight: var(--fw-bold);
+            color: var(--fg-strong);
+            margin-bottom: var(--sp-4);
+            letter-spacing: var(--tracking-tight);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: var(--sp-3);
+        }
+
+        .gallery-card {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--sp-3);
+            padding: var(--sp-4);
+            background: var(--bg-surface);
+            border: 1px solid var(--bd-subtle);
+            border-radius: var(--r-md);
+            text-decoration: none;
+            color: var(--fg-base);
+            transition: all var(--dur-2) var(--ease-out);
+        }
+
+        .gallery-card:hover {
+            border-color: var(--accent);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+            text-decoration: none;
+            color: var(--fg-base);
+        }
+
+        .gallery-card--todo {
+            opacity: 0.55;
+            pointer-events: none;
+        }
+
+        .gallery-card__icon {
+            width: 40px;
+            height: 40px;
+            flex: 0 0 40px;
+            border-radius: var(--r-md);
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+        }
+
+        .gallery-card__title {
+            font-weight: var(--fw-semibold);
+            font-size: var(--fs-sm);
+            color: var(--fg-strong);
+            margin-bottom: 2px;
+        }
+
+        .gallery-card__sub {
+            font-size: var(--fs-xs);
+            color: var(--fg-muted);
+            line-height: var(--lh-snug);
+        }
+    </style>
+</head>
+
+<body class="elf-page">
+
+    <a href="#main" class="elf-skip">Skip to content</a>
+
+    <div class="elf-app elf-app--parent">
+        <div data-elf-topbar data-title="Ecole La Fontaine" data-sub-en="Mockup Gallery"
+            data-sub-fr="Galerie de maquettes" data-sub-rw="Urubuga rw'Igerageza" data-help="18-help.html"></div>
+
+        <main id="main" class="elf-app__main">
+            <div class="gallery">
+                <div class="page-hero" style="text-align:left;margin-bottom:var(--sp-7)">
+                    <div class="elf-eyebrow">Parent Portal · Mockups</div>
+                    <h1 class="elf-h1" style="margin-top:var(--sp-2)">All screens</h1>
+                    <p class="elf-lead elf-muted" style="margin-top:var(--sp-3)">
+                        Each screen is a standalone HTML page using the shared CSS files.
+                        Open any of them to review the design. Items greyed out are not built yet.
+                    </p>
+                </div>
+
+                <div class="gallery-group">
+                    <h2>Flow · happy path</h2>
+                    <div class="gallery-grid">
+                        <a class="gallery-card" href="01-landing.html">
+                            <div class="gallery-card__icon"><i class="fa-solid fa-id-card"></i></div>
+                            <div>
+                                <div class="gallery-card__title">01 · Landing</div>
+                                <div class="gallery-card__sub">Student identity &amp; view-records entry</div>
+                            </div>
+                        </a>
+                        <div class="gallery-card gallery-card--todo">
+                            <div class="gallery-card__icon"><i class="fa-solid fa-key"></i></div>
+                            <div>
+                                <div class="gallery-card__title">02 · PIN</div>
+                                <div class="gallery-card__sub">Six-digit PIN entry</div>
+                            </div>
+                        </div>
+                        <div class="gallery-card gallery-card--todo">
+                            <div class="gallery-card__icon"><i class="fa-solid fa-calendar-days"></i></div>
+                            <div>
+                                <div class="gallery-card__title">03 · Select year &amp; term</div>
+                                <div class="gallery-card__sub">Year dropdown + four term buttons</div>
+                            </div>
+                        </div>
+                        <div class="gallery-card gallery-card--todo">
+                            <div class="gallery-card__icon"><i class="fa-solid fa-file-lines"></i></div>
+                            <div>
+                                <div class="gallery-card__title">04 · Report card · term</div>
+                                <div class="gallery-card__sub">Portrait A4 report</div>
+                            </div>
+                        </div>
+                        <div class="gallery-card gallery-card--todo">
+                            <div class="gallery-card__icon"><i class="fa-solid fa-scroll"></i></div>
+                            <div>
+                                <div class="gallery-card__title">05 · Report card · annual</div>
+                                <div class="gallery-card__sub">Landscape A4, 3 terms</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-group">
+                    <h2>Flow · details &amp; info</h2>
+                    <div class="gallery-grid">
+                        <div class="gallery-card gallery-card--todo">
+                            <div class="gallery-card__icon"><i class="fa-solid fa-table-list"></i></div>
+                            <div>
+                                <div class="gallery-card__title">06 · Details · term</div>
+                                <div class="gallery-card__sub">Raw marks per assessment</div>
+                            </div>
+                        </div>
+                        <div class="gallery-card gallery-card--todo">
+                            <div class="gallery-card__icon"><i class="fa-solid fa-table-list"></i></div>
+                            <div>
+                                <div class="gallery-card__title">07 · Details · annual</div>
+                                <div class="gallery-card__sub">All terms listed</div>
+                            </div>
+                        </div>
+                        <div class="gallery-card gallery-card--todo">
+                            <div class="gallery-card__icon"><i class="fa-solid fa-users"></i></div>
+                            <div>
+                                <div class="gallery-card__title">08 · More info</div>
+                                <div class="gallery-card__sub">Guardians, contacts, address</div>
+                            </div>
+                        </div>
+                        <div class="gallery-card gallery-card--todo">
+                            <div class="gallery-card__icon"><i class="fa-solid fa-pen-to-square"></i></div>
+                            <div>
+                                <div class="gallery-card__title">09 · Request a change</div>
+                                <div class="gallery-card__sub">Modal form</div>
+                            </div>
+                        </div>
+                        <div class="gallery-card gallery-card--todo">
+                            <div class="gallery-card__icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                            <div>
+                                <div class="gallery-card__title">10 · My requests</div>
+                                <div class="gallery-card__sub">History of change requests</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-group">
+                    <h2>Blocked &amp; error states</h2>
+                    <div class="gallery-grid">
+                        <div class="gallery-card gallery-card--todo">
+                            <div class="gallery-card__icon"><i class="fa-solid fa-clock"></i></div>
+                            <div>
+                                <div class="gallery-card__title">11 · Paused</div>
+                                <div class="gallery-card__sub">Global pause message</div>
+                            </div>
+                        </div>
+                        <div class="gallery-card gallery-card--todo">
+                            <div class="gallery-card__icon"><i class="fa-solid fa-lock"></i></div>
+                            <div>
+                                <div class="gallery-card__title">12 · Locked</div>
+                                <div class="gallery-card__sub">Neutral message</div>
+                            </div>
+                        </div>
+                        <div class="gallery-card gallery-card--todo">
+                            <div class="gallery-card__icon"><i class="fa-solid fa-link-slash"></i></div>
+                            <div>
+                                <div class="gallery-card__title">13 · Not found</div>
+                                <div class="gallery-card__sub">Unknown token</div>
+                            </div>
+                        </div>
+                        <div class="gallery-card gallery-card--todo">
+                            <div class="gallery-card__icon"><i class="fa-solid fa-user-clock"></i></div>
+                            <div>
+                                <div class="gallery-card__title">14 · Inactive</div>
+                                <div class="gallery-card__sub">Student record inactive</div>
+                            </div>
+                        </div>
+                        <div class="gallery-card gallery-card--todo">
+                            <div class="gallery-card__icon"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div>
+                                <div class="gallery-card__title">15 · PIN locked</div>
+                                <div class="gallery-card__sub">Too many attempts</div>
+                            </div>
+                        </div>
+                        <div class="gallery-card gallery-card--todo">
+                            <div class="gallery-card__icon"><i class="fa-solid fa-circle-info"></i></div>
+                            <div>
+                                <div class="gallery-card__title">16 · Unavailable</div>
+                                <div class="gallery-card__sub">Records not ready</div>
+                            </div>
+                        </div>
+                        <div class="gallery-card gallery-card--todo">
+                            <div class="gallery-card__icon"><i class="fa-solid fa-wifi"></i></div>
+                            <div>
+                                <div class="gallery-card__title">17 · Network error</div>
+                                <div class="gallery-card__sub">Connection issue</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-group">
+                    <h2>Help</h2>
+                    <div class="gallery-grid">
+                        <div class="gallery-card gallery-card--todo">
+                            <div class="gallery-card__icon"><i class="fa-regular fa-circle-question"></i></div>
+                            <div>
+                                <div class="gallery-card__title">18 · Help</div>
+                                <div class="gallery-card__sub">Full guide in EN · FR · RW</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="elf-footer">
+            <span data-lang="en">© 2026 Ecole La Fontaine · Rubavu, Rwanda</span>
+            <span data-lang="fr" hidden>© 2026 Ecole La Fontaine · Rubavu, Rwanda</span>
+            <span data-lang="rw" hidden>© 2026 Ecole La Fontaine · Rubavu, Rwanda</span>
+        </footer>
+    </div>
+
+    <script src="../shared/mock.js"></script>
+</body>
+
+</html>
