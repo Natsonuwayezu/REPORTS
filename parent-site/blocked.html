@@ -1,0 +1,93 @@
+<!-- ELF Parent Portal: parent\blocked.html - placeholder, built in its own step. -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>Notice · ECOLE LA FONTAINE</title>
+
+    <link rel="stylesheet" href="shared/css/tokens.css">
+    <link rel="stylesheet" href="shared/css/base.css">
+    <link rel="stylesheet" href="shared/css/components.css">
+    <link rel="stylesheet" href="shared/css/layout.css">
+    <link rel="stylesheet" href="shared/css/pages.css">
+
+    <style>
+        /* Center the state card in the middle of the page */
+        .elf-app__main {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: calc(100vh - 120px);
+            /* Adjust for topbar and footer */
+        }
+    </style>
+</head>
+
+<body class="elf-page lp-page" data-page="blocked">
+
+    <div class="elf-app elf-app--parent">
+        <!-- Topbar with just a home link if possible -->
+        <div data-elf-topbar data-subtitle="shell.error.title" data-back="index.html"></div>
+
+        <main id="main" class="elf-app__main">
+            <!-- JS injects the state screen here -->
+        </main>
+    </div>
+
+    <footer class="elf-footer">
+        <span data-i18n="shell.footer"></span>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="js/data/contract.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/data/client.js"></script>
+    <script src="js/data/provider-live.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/page.js"></script>
+
+    <script>
+        ElfPage.start(function (app, Page) {
+
+            var main = document.getElementById('main');
+            var params = new URLSearchParams(location.search);
+            var stateCode = params.get('state') || 'not_found';
+            var customMessage = params.get('msg');
+
+            // Validate the state code against known states
+            var validStates = ['paused', 'not_found', 'locked', 'inactive', 'rate_limited', 'network_error', 'server_error', 'protected'];
+            if (validStates.indexOf(stateCode) === -1) {
+                stateCode = 'not_found';
+            }
+
+            function render() {
+                // Page.stateScreen handles all the heavy lifting (icons, translations, contact links)
+                var screen = Page.stateScreen(stateCode, {
+                    message: customMessage || undefined,
+                    onRetry: (stateCode === 'network_error' || stateCode === 'server_error') ? function () {
+                        location.reload();
+                    } : undefined,
+                    onEnterPin: (stateCode === 'protected') ? function () {
+                        location.href = Page.url('pin');
+                    } : undefined
+                });
+
+                Page.mount(main, screen);
+            }
+
+            render();
+
+            // Re-render if the user changes the language
+            ElfI18n.onChange(function () {
+                render();
+            });
+        });
+    </script>
+</body>
+
+</html>

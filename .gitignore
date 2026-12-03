@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+private-data/
+qr-codes/*
+!qr-codes/README.txt
+*.zip
+__pycache__/
+*.py[cod]
+node_modules/
+Thumbs.db
+.DS_Store
+print-tools/out/

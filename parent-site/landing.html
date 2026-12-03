@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>Student Record · ECOLE LA FONTAINE</title>
+
+    <link rel="stylesheet" href="shared/css/tokens.css">
+    <link rel="stylesheet" href="shared/css/base.css">
+    <link rel="stylesheet" href="shared/css/components.css">
+    <link rel="stylesheet" href="shared/css/layout.css">
+    <link rel="stylesheet" href="shared/css/pages.css">
+
+    <style>
+        .pp-actions-split {
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-3);
+            margin-top: var(--sp-4);
+        }
+
+        /* Dev panel styling */
+        .dev-panel {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: flex-end;
+        }
+
+        .dev-panel__toggle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #333;
+            color: #fff;
+            border: 2px solid #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .dev-panel__menu {
+            display: none;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            flex-direction: column;
+            gap: 6px;
+            color: #333;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        .dev-panel[data-open="true"] .dev-panel__menu {
+            display: flex;
+        }
+
+        .dev-panel button {
+            padding: 8px 12px;
+            text-align: left;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: monospace;
+        }
+
+        .dev-panel button:hover {
+            background: #ddd;
+        }
+    </style>
+</head>
+
+<body class="elf-page lp-page" data-page="landing">
+
+    <div class="elf-app elf-app--parent">
+        <div data-elf-topbar data-subtitle="landing.page_title"></div>
+
+        <main id="main" class="elf-app__main">
+            <!-- JS injects the passport card here -->
+        </main>
+    </div>
+
+    <!-- Dev Panel (Injected via JS if ?dev=1) -->
+    <div id="dev-container"></div>
+
+    <script src="config.js"></script>
+    <script src="js/data/contract.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/data/client.js"></script>
+    <script src="js/data/provider-live.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/page.js"></script>
+
+    <script>
+        ElfPage.start(function (app, Page) {
+
+            var main = document.getElementById('main');
+            var currentData = null;
+            var isLoading = true;
+
+            // 1. Initial Load
+            Page.mount(main, Page.skeleton());
+
+            // 2. Fetch from API
+            app.data.landing().then(function (result) {
+                isLoading = false;
+
+                var c = Page.classify(result);
+                if (c.kind === 'pin') { location.replace(Page.url('pin', { next: 'select' })); return; }
+                if (c.kind === 'state') { Page.mount(main, Page.stateScreen(c.state)); return; }
+                if (c.kind === 'error') { Page.mount(main, Page.stateScreen('server_error')); return; }
+
+                currentData = result;
+                renderCard();
+            });
+
+            // 3. Render Function
+            function renderCard() {
+                if (!currentData || isLoading) return;
+
+                var s = currentData.student;
+                var isAvailable = currentData.records_available;
+
+                var frame = Page.frame();
+                var crest = Page.crest();
+
+                var identity = Page.h('div', { cls: 'pp-body' }, [
+                    Page.h('p', { cls: 'pp-kicker', text: ElfI18n.t('landing.page_title', 'Student Record') }),
+                    Page.h('h1', { cls: 'pp-name', id: 'student-name', text: s.name }),
+
+                    Page.h('div', null, [
+                        Page.h('span', {
+                            cls: 'pp-badge ' + (s.status === 'Active' ? 'pp-badge--active' : (s.status === 'Inactive' ? 'pp-badge--inactive' : 'pp-badge--graduated')),
+                            text: ElfI18n.t('status.' + s.status.toLowerCase(), s.status)
+                        })
+                    ]),
+
+                    Page.h('dl', { cls: 'pp-list' }, [
+                        row(ElfI18n.t('landing.class', 'Class'), s.class_name, 1),
+                        row(ElfI18n.t('landing.student_code', 'Student code'), s.student_code, 2, true),
+                        row(ElfI18n.t('landing.date_of_birth', 'Date of birth'), s.date_of_birth ? ElfI18n.formatDate(s.date_of_birth) : '—', 3),
+                        row(ElfI18n.t('landing.birthplace', 'Place of birth'), s.birthplace || '—', 4),
+                        row(ElfI18n.t('landing.nationality', 'Nationality'), s.nationality || '—', 5),
+                        row(ElfI18n.t('landing.gender', 'Gender'), s.gender === 'M' ? ElfI18n.t('gender.male', 'Male') : (s.gender === 'F' ? ElfI18n.t('gender.female', 'Female') : '—'), 6)
+                    ])
+                ]);
+
+                var actions = Page.h('div', { cls: 'pp-actions' });
+
+                if (isAvailable) {
+                    var btnView = Page.h('a', { href: Page.url('select'), cls: 'elf-btn elf-btn--primary elf-btn--lg elf-btn--full pp-cta' }, [
+                        Page.h('span', { text: ElfI18n.t('landing.view_records', 'View records') }),
+                        Page.icon('arrow', 18)
+                    ]);
+
+                    var btnMore = Page.h('a', { href: Page.url('more-info'), cls: 'elf-btn elf-btn--secondary elf-btn--lg elf-btn--full' }, [
+                        Page.h('span', { text: ElfI18n.t('moreinfo.page_title', 'Family information') })
+                    ]);
+
+                    actions.appendChild(Page.h('div', { cls: 'pp-actions-split' }, [btnView, btnMore]));
+                } else {
+                    actions.appendChild(Page.h('div', { cls: 'elf-alert elf-alert--warn', style: 'margin-bottom:0' }, [
+                        Page.h('div', { cls: 'elf-alert__body', text: ElfI18n.t('select.none_body', 'There are no academic records available for this student yet. Please contact the school office.') })
+                    ]));
+                }
+
+                actions.appendChild(Page.h('p', { cls: 'pp-note' }, [
+                    Page.icon('shield', 14),
+                    Page.h('span', { text: ElfI18n.t('landing.personal_link', 'This link is personal. Do not share it.') })
+                ]));
+
+                var cleanName = s.name.toUpperCase().replace(/\s+/g, '<');
+                var mrz = Page.h('p', { cls: 'pp-mrz', text: 'I<' + s.student_code + '<<' + cleanName });
+
+                var card = Page.h('section', { cls: 'pp', 'aria-labelledby': 'student-name' },
+                    frame.concat([crest, Page.h('div', { cls: 'pp-rule' }), identity, actions, mrz])
+                );
+
+                Page.mount(main, card);
+            }
+
+            // 4. Language Change Listener
+            ElfI18n.onChange(function () {
+                renderCard();
+            });
+
+            function row(label, value, index, mono) {
+                return Page.h('div', { cls: 'pp-row', style: '--i: ' + index }, [
+                    Page.h('dt', { cls: 'pp-label', text: label }),
+                    Page.h('dd', { cls: 'pp-value' + (mono ? ' pp-value--mono' : ''), text: value })
+                ]);
+            }
+
+            // 5. Build Dev Panel if ?dev=1
+            if (new URLSearchParams(location.search).get('dev') === '1') {
+                var dev = document.createElement('div');
+                dev.className = 'dev-panel';
+                dev.innerHTML = `
+                <div class="dev-panel__menu">
+                    <strong>Preview States</strong>
+                    <button data-state="loading">Skeleton Loading</button>
+                    <button data-state="live">Live Data (Card)</button>
+                    <button data-state="paused">Paused</button>
+                    <button data-state="locked">Locked</button>
+                    <button data-state="not_found">Not Found</button>
+                    <button data-state="inactive">Inactive</button>
+                    <button data-state="rate_limited">Rate Limited</button>
+                    <button data-state="server_error">Server Error</button>
+                    <button data-state="network_error">Network Error</button>
+                </div>
+                <div class="dev-panel__toggle">🛠</div>
+            `;
+                document.getElementById('dev-container').appendChild(dev);
+
+                dev.querySelector('.dev-panel__toggle').onclick = function () {
+                    dev.dataset.open = dev.dataset.open === 'true' ? 'false' : 'true';
+                };
+
+                dev.querySelectorAll('button[data-state]').forEach(function (btn) {
+                    btn.onclick = function () {
+                        var state = btn.dataset.state;
+                        if (state === 'loading') {
+                            isLoading = true;
+                            Page.mount(main, Page.skeleton());
+                        } else if (state === 'live') {
+                            isLoading = false;
+                            renderCard();
+                        } else {
+                            isLoading = false;
+                            Page.mount(main, Page.stateScreen(state));
+                        }
+                    };
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

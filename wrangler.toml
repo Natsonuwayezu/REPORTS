@@ -2,4 +2,4 @@ name = "elf-parent-portal"
 compatibility_date = "2026-11-28"
 
 [assets]
-directory = "./ELF-Portal/parent"
+directory = "./parent-site"

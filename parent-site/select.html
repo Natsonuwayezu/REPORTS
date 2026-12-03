@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>Select Report Type · ECOLE LA FONTAINE</title>
+
+    <link rel="stylesheet" href="shared/css/tokens.css">
+    <link rel="stylesheet" href="shared/css/base.css">
+    <link rel="stylesheet" href="shared/css/components.css">
+    <link rel="stylesheet" href="shared/css/layout.css">
+    <link rel="stylesheet" href="shared/css/pages.css">
+
+    <style>
+        /* ── SELECT SPECIFIC STYLES ── */
+        .select-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin: 0 0 8px;
+            gap: 0;
+        }
+
+        .select-header .pp-kicker {
+            margin-bottom: 8px;
+        }
+
+        .select-header .pp-name {
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+
+        .select-header .select-subtitle {
+            margin-top: 8px;
+            margin-bottom: 0;
+        }
+
+        .select-header .select-year-description {
+            margin-bottom: 0;
+        }
+
+        .select-header .custom-dropdown-wrap {
+            margin: 12px auto 4px;
+            flex: 0 0 auto;
+        }
+
+        .select-subtitle {
+            font-size: var(--fs-sm);
+            color: var(--fg-muted);
+            margin-top: 8px;
+            margin-bottom: 8px;
+            font-weight: var(--fw-semibold);
+        }
+
+        .select-grid-heading {
+            margin-top: 0;
+            margin-bottom: var(--sp-3);
+        }
+
+        /* Custom Dropdown — Pill dimensions matching reference */
+        .custom-dropdown-wrap {
+            position: relative;
+            width: min(100%, 340px);
+            margin: 0 auto 16px;
+        }
+
+        .custom-dropdown-trigger {
+            width: 100%;
+            font-family: inherit;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            min-height: 58px;
+            padding: 12px 22px;
+            background: var(--bg-surface);
+            border: 1.5px solid var(--accent);
+            border-radius: 999px;
+            color: var(--fg-strong);
+            font-size: 20px;
+            line-height: 1.2;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            cursor: pointer;
+            box-shadow: 0 0 0 5px var(--accent-soft, rgba(166, 27, 107, 0.14)), var(--shadow-sm);
+            transition: box-shadow 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.15s var(--ease-out);
+        }
+
+        .custom-dropdown-trigger:hover {
+            box-shadow: 0 0 0 6px var(--accent-soft, rgba(166, 27, 107, 0.2)), var(--shadow-sm);
+        }
+
+        .custom-dropdown-trigger:focus,
+        .custom-dropdown-trigger:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 6px var(--accent-soft, rgba(166, 27, 107, 0.24)), var(--focus-ring);
+        }
+
+        .custom-dropdown-trigger__label {
+            flex: 1 1 auto;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .custom-dropdown-chevron {
+            flex: 0 0 22px;
+            width: 22px;
+            height: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--fg-strong);
+            transition: transform 0.2s var(--ease-out);
+        }
+
+        .custom-dropdown-chevron svg {
+            display: block;
+            width: 20px;
+            height: 20px;
+            min-width: 20px;
+            min-height: 20px;
+            stroke: currentColor;
+            fill: none;
+        }
+
+        .custom-dropdown-wrap[data-open="true"] .custom-dropdown-chevron {
+            transform: rotate(180deg);
+        }
+
+        .custom-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            background: var(--bg-elevated);
+            border: 1px solid var(--bd-gold);
+            border-radius: var(--r-lg, 14px);
+            box-shadow: var(--elev-3);
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-4px);
+            transition: all 0.2s var(--ease-out);
+            overflow: hidden;
+        }
+
+        .custom-dropdown-wrap[data-open="true"] .custom-dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .custom-dropdown-item {
+            padding: 12px 18px;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--fg-base);
+            cursor: pointer;
+            text-align: center;
+            transition: background 0.15s var(--ease-out), color 0.15s var(--ease-out);
+        }
+
+        .custom-dropdown-item:hover,
+        .custom-dropdown-item:focus-visible {
+            background: var(--bg-hover);
+            color: var(--fg-strong);
+            outline: none;
+        }
+
+        .custom-dropdown-item[data-selected="true"] {
+            background: var(--accent-soft);
+            color: var(--accent-solid-hover);
+        }
+
+        /* Divider */
+        .select-divider {
+            height: 1px;
+            background: var(--bd-gold);
+            margin: 14px 0 14px;
+            border: none;
+        }
+
+        /* The Grid */
+        .term-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--sp-3);
+        }
+
+        @media (max-width: 359px) {
+            .term-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .term-card {
+            position: relative;
+            background: var(--bg-surface);
+            border: 1px solid var(--bd-subtle);
+            border-radius: var(--r-lg);
+            padding: var(--sp-4) var(--sp-3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            overflow: hidden;
+            min-height: 120px;
+            text-align: center;
+            transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out);
+        }
+
+        .term-card.is-annual {
+            grid-column: 1 / -1;
+            min-height: 90px;
+            flex-direction: row;
+            gap: var(--sp-3);
+        }
+
+        .term-card.is-published {
+            background: #2064B4;
+            border-color: #1A5298;
+            color: white;
+            box-shadow: var(--elev-2);
+        }
+
+        .term-card.is-published:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--elev-3);
+        }
+
+        .term-card.is-published .term-icon path {
+            fill: white;
+        }
+
+        .term-card.is-available {
+            background: var(--bg-surface);
+            border-color: var(--bd-base);
+            color: var(--fg-strong);
+        }
+
+        .term-card.is-available:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--elev-2);
+        }
+
+        .term-card.is-available .term-icon path {
+            fill: #A61B6B;
+        }
+
+        .term-card.is-locked {
+            background: var(--bg-surface-alt);
+            border-color: var(--bd-subtle);
+            color: var(--fg-muted);
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .term-card.is-locked .term-icon path {
+            fill: var(--fg-soft);
+        }
+
+        .term-card.is-locked .ribbon {
+            display: none;
+        }
+
+        .ribbon {
+            position: absolute;
+            top: 15px;
+            left: -35px;
+            background: white;
+            color: #2064B4;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 4px 40px;
+            transform: rotate(-45deg);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 4px 8px;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .status-badge.is-available {
+            background: #FCE8F3;
+            color: #A61B6B;
+        }
+
+        .status-badge.is-locked {
+            background: var(--bg-sunken);
+            color: var(--fg-muted);
+        }
+
+        .term-icon {
+            width: 36px;
+            height: 36px;
+            margin-bottom: var(--sp-2);
+        }
+
+        .is-annual .term-icon {
+            margin-bottom: 0;
+            width: 28px;
+            height: 28px;
+        }
+
+        .term-text-wrap {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .term-title {
+            font-family: var(--font-display);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .term-subtitle {
+            font-size: 10px;
+            font-weight: 500;
+            opacity: 0.8;
+            margin-top: 4px;
+            text-transform: uppercase;
+        }
+
+        .help-link {
+            text-align: center;
+            margin: var(--sp-5) auto 0;
+            padding-top: var(--sp-3);
+            border-top: 1px solid var(--bd-subtle);
+            font-size: var(--fs-sm);
+        }
+
+        .help-link__title {
+            margin: 0 0 4px;
+            color: var(--fg-strong);
+            font-weight: var(--fw-semibold);
+        }
+
+        .help-link__body {
+            margin: 0 0 8px;
+            color: var(--fg-muted);
+            line-height: 1.45;
+        }
+
+        .help-link a {
+            color: var(--accent);
+            font-weight: var(--fw-semibold);
+            text-decoration: none;
+        }
+
+        .help-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 420px) {
+            .custom-dropdown-wrap {
+                width: min(100%, 300px);
+            }
+
+            .custom-dropdown-trigger {
+                min-height: 54px;
+                padding: 10px 18px;
+                font-size: 18px;
+            }
+
+            .status-badge {
+                font-size: 9px;
+                padding: 4px 6px;
+                letter-spacing: 0.2px;
+            }
+
+            .term-card {
+                min-height: 124px;
+                padding-left: 8px;
+                padding-right: 8px;
+            }
+        }
+
+        /* Dev Panel */
+        .dev-panel {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            align-items: flex-end;
+        }
+
+        body[data-dev="1"] .dev-panel {
+            display: flex;
+        }
+
+        .dev-panel__toggle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #333;
+            color: #fff;
+            border: 2px solid #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .dev-panel__menu {
+            display: none;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            flex-direction: column;
+            gap: 6px;
+            color: #333;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        .dev-panel[data-open="true"] .dev-panel__menu {
+            display: flex;
+        }
+
+        .dev-panel button {
+            padding: 8px 12px;
+            text-align: left;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: monospace;
+        }
+
+        .dev-panel button:hover {
+            background: #ddd;
+        }
+    </style>
+</head>
+
+<body class="elf-page lp-page" data-page="select">
+
+    <div class="elf-app elf-app--parent">
+        <div data-elf-topbar data-subtitle="select.page_title" data-back="index.html" data-help="help.html"></div>
+        <main id="main" class="elf-app__main"></main>
+    </div>
+
+    <div id="dev-container"></div>
+
+    <script src="config.js"></script>
+    <script src="js/data/contract.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/data/client.js"></script>
+    <script src="js/data/provider-live.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/page.js"></script>
+
+    <script>
+        // The real texts come from i18n/en.json, fr.json, rw.json (help.select.*). This object was never defined in the source page and crashed it.
+        var SELECT_TRANSLATIONS = { en: {}, fr: {}, rw: {} };
+
+        function getCurrentLang() {
+            var lang = 'en';
+            if (typeof ElfI18n !== 'undefined') {
+                if (typeof ElfI18n.getLang === 'function') lang = ElfI18n.getLang();
+                else if (typeof ElfI18n.lang === 'string') lang = ElfI18n.lang;
+                else if (typeof ElfI18n.currentLang === 'string') lang = ElfI18n.currentLang;
+            }
+            var normalized = String(lang || 'en').toLowerCase().slice(0, 2);
+            return SELECT_TRANSLATIONS[normalized] ? normalized : 'en';
+        }
+
+        function tr(key, fallback) {
+            var lang = getCurrentLang();
+            var dict = SELECT_TRANSLATIONS[lang] || SELECT_TRANSLATIONS.en;
+            var localFallback = Object.prototype.hasOwnProperty.call(dict, key)
+                ? dict[key]
+                : (Object.prototype.hasOwnProperty.call(SELECT_TRANSLATIONS.en, key)
+                    ? SELECT_TRANSLATIONS.en[key]
+                    : fallback);
+
+            if (typeof ElfI18n !== 'undefined' && typeof ElfI18n.t === 'function') {
+                var external = ElfI18n.t(key, localFallback);
+                // If ElfI18n returns the raw key because the key isn't registered yet, use our translation.
+                if (external && external !== key) {
+                    return external;
+                }
+            }
+            return localFallback;
+        }
+
+        // Developer preview labels are rebuilt whenever the selected language changes.
+        var devPanelEnabled = new URLSearchParams(location.search).get('dev') === '1';
+        var dev = null;
+        var forcedState = null;
+
+        function renderDevPanel() {
+            if (!devPanelEnabled) return;
+
+            document.body.dataset.dev = '1';
+            var host = document.getElementById('dev-container');
+            if (!dev) {
+                dev = document.createElement('div');
+                dev.className = 'dev-panel';
+                host.appendChild(dev);
+            }
+
+            dev.innerHTML = `
+            <div class="dev-panel__menu">
+                <strong>${tr('help.select.dev_preview', 'Preview States')}</strong>
+                <button type="button" data-state="live">${tr('help.select.dev_live', 'Live Data')}</button>
+                <button type="button" data-state="all-published">${tr('help.select.dev_all_published', 'All Published')}</button>
+                <button type="button" data-state="none-published">${tr('help.select.dev_none_published', 'None Published')}</button>
+                <button type="button" data-state="locked">${tr('help.select.dev_locked', 'All Locked')}</button>
+                <button type="button" data-state="empty">${tr('help.select.dev_empty', 'No Years (Empty)')}</button>
+            </div>
+            <button type="button" class="dev-panel__toggle" aria-label="${tr('help.select.dev_tools', 'Developer tools')}">🛠</button>
+        `;
+
+            dev.querySelector('.dev-panel__toggle').onclick = function () {
+                dev.dataset.open = dev.dataset.open === 'true' ? 'false' : 'true';
+            };
+
+            dev.querySelectorAll('button[data-state]').forEach(function (btn) {
+                btn.onclick = function () {
+                    forcedState = btn.dataset.state === 'live' ? null : btn.dataset.state;
+                    if (typeof window.__selectRender === 'function') {
+                        window.__selectRender();
+                    }
+                };
+            });
+        }
+
+        renderDevPanel();
+
+        var ICON_SVG = `<svg class="term-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z" fill="currentColor"/>
+    </svg>`;
+
+        var CHEVRON_SVG = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
+
+        ElfPage.start(function (app, Page) {
+
+            var main = document.getElementById('main');
+            var currentData = null;
+            var selectedYear = null;
+            var activeDropdown = null;
+
+            document.addEventListener('click', function (e) {
+                if (activeDropdown && !activeDropdown.contains(e.target)) {
+                    activeDropdown.dataset.open = 'false';
+                    var activeTrigger = activeDropdown.querySelector('.custom-dropdown-trigger');
+                    if (activeTrigger) activeTrigger.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            function render() {
+                document.documentElement.lang = getCurrentLang();
+                document.title = tr('help.select.document_title', 'Select Report Type · ECOLE LA FONTAINE');
+                if (!currentData && !forcedState) return;
+
+                var yearsData = currentData ? currentData.years : [];
+
+                if (forcedState === 'all-published') {
+                    yearsData = [{ academic_year: '2026-2027', terms: [{ term: '1', available: true }, { term: '2', available: true }, { term: '3', available: true }, { term: 'annual', available: true }] }];
+                } else if (forcedState === 'none-published' || forcedState === 'locked') {
+                    yearsData = [{ academic_year: '2026-2027', terms: [{ term: '1', available: false }, { term: '2', available: false }, { term: '3', available: false }, { term: 'annual', available: false }] }];
+                } else if (forcedState === 'empty') {
+                    yearsData = [];
+                }
+
+                if (yearsData.length === 0) {
+                    Page.mount(main, Page.stateScreen('unavailable', {
+                        message: tr('help.select.none_body', 'There are no academic years available for this student yet. Please contact the school office.')
+                    }));
+                    return;
+                }
+
+                if (!selectedYear || !yearsData.some(function (y) { return y.academic_year === selectedYear; })) {
+                    selectedYear = yearsData[0].academic_year;
+                }
+
+                var frame = Page.frame();
+                var crest = Page.crest();
+
+                var header = Page.h('div', { cls: 'select-header' }, [
+                    Page.h('p', { cls: 'pp-kicker', text: tr('help.select.kicker', 'Choose a term') }),
+                    Page.h('h1', { cls: 'pp-name', text: tr('help.select.heading', 'Report Types') }),
+                    Page.h('p', { cls: 'select-subtitle select-year-description', text: tr('help.select.year', 'Select the academic year') })
+                ]);
+
+                var dropdownWrap = Page.h('div', { cls: 'custom-dropdown-wrap', 'data-open': 'false' });
+                activeDropdown = dropdownWrap;
+
+                var trigger = Page.h('button', {
+                    cls: 'custom-dropdown-trigger',
+                    type: 'button',
+                    'aria-haspopup': 'listbox',
+                    'aria-expanded': 'false',
+                    'aria-label': tr('help.select.year', 'Select the academic year') + ': ' + selectedYear
+                }, [
+                    Page.h('span', { cls: 'custom-dropdown-trigger__label', id: 'selected-year-text', text: selectedYear }),
+                    Page.h('span', { cls: 'custom-dropdown-chevron', html: CHEVRON_SVG })
+                ]);
+
+                var menu = Page.h('div', { cls: 'custom-dropdown-menu', role: 'listbox', 'aria-label': tr('help.select.year', 'Select the academic year') });
+                yearsData.forEach(function (y) {
+                    var item = Page.h('div', {
+                        cls: 'custom-dropdown-item',
+                        role: 'option',
+                        tabindex: '0',
+                        text: y.academic_year,
+                        'data-selected': y.academic_year === selectedYear ? 'true' : 'false'
+                    });
+                    item.onclick = function () {
+                        selectedYear = y.academic_year;
+                        document.getElementById('selected-year-text').textContent = selectedYear;
+                        trigger.setAttribute('aria-label', tr('help.select.year', 'Select the academic year') + ': ' + selectedYear);
+                        dropdownWrap.dataset.open = 'false';
+                        trigger.setAttribute('aria-expanded', 'false');
+
+                        menu.querySelectorAll('.custom-dropdown-item').forEach(function (el) {
+                            el.dataset.selected = el.textContent === selectedYear ? 'true' : 'false';
+                        });
+
+                        renderGrid(selectedYear);
+                    };
+                    menu.appendChild(item);
+                });
+
+                trigger.onclick = function (e) {
+                    e.stopPropagation();
+                    var isOpen = dropdownWrap.dataset.open === 'true';
+                    dropdownWrap.dataset.open = isOpen ? 'false' : 'true';
+                    trigger.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+                };
+
+                menu.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        var option = e.target.closest('.custom-dropdown-item');
+                        if (option) { e.preventDefault(); option.click(); }
+                    }
+                });
+
+                dropdownWrap.appendChild(trigger);
+                dropdownWrap.appendChild(menu);
+                header.appendChild(dropdownWrap);
+
+                var divider = Page.h('hr', { cls: 'select-divider' });
+                var gridHeader = Page.h('p', { cls: 'select-subtitle select-grid-heading', text: tr('help.select.term_prompt', 'Please select a report type') });
+                var gridContainer = Page.h('div', { id: 'term-grid-container' });
+
+                var helpLink = Page.h('div', { cls: 'help-link' }, [
+                    Page.h('p', { cls: 'help-link__title', text: tr('help.select.help_title', 'Need help with your reports?') }),
+                    Page.h('p', { cls: 'help-link__body', text: tr('help.select.help_body', 'Read explanations or request assistance from the school.') }),
+                    Page.h('a', { href: Page.url('help'), text: tr('help.select.help_link', 'View Help & Request Assistance') })
+                ]);
+
+                var actions = Page.h('div', { cls: 'pp-actions' }, [
+                    divider,
+                    gridHeader,
+                    gridContainer,
+                    helpLink
+                ]);
+
+                var card = Page.h('section', { cls: 'pp', style: 'max-width:500px;' },
+                    frame.concat([
+                        crest,
+                        Page.h('div', { cls: 'pp-rule' }),
+                        header,
+                        actions
+                    ])
+                );
+
+                Page.mount(main, card);
+
+                function renderGrid(yearStr) {
+                    var yearObj = yearsData.find(function (y) { return y.academic_year === yearStr; });
+                    var grid = Page.h('div', { cls: 'term-grid' });
+                    gridContainer.innerHTML = '';
+                    gridContainer.appendChild(grid);
+
+                    var cards = [];
+
+                    [1, 2, 3].forEach(function (tNum) {
+                        var apiTerm = yearObj.terms.find(function (t) { return t.term === String(tNum); });
+                        var isPublished = apiTerm ? apiTerm.available : false;
+
+                        cards.push({ id: tNum + '-mid', title: tr('help.select.term_number', 'Term') + ' ' + tNum, subtitle: tr('help.select.midterm', 'Midterm'), isPublished: isPublished, term: String(tNum) });
+                        cards.push({ id: tNum + '-end', title: tr('help.select.term_number', 'Term') + ' ' + tNum, subtitle: tr('help.select.end_of_term', 'End of Term'), isPublished: isPublished, term: String(tNum) });
+                    });
+
+                    var annualTerm = yearObj.terms.find(function (t) { return t.term === 'annual'; });
+                    cards.push({ id: 'annual', title: tr('help.select.annual_report', 'Annual Report'), subtitle: tr('help.select.full_year', 'Full Year'), isPublished: annualTerm ? annualTerm.available : false, term: 'annual', isAnnual: true });
+
+                    cards.forEach(function (c) {
+                        var visualState = 'is-locked';
+                        if (forcedState === 'all-published') visualState = 'is-published';
+                        else if (forcedState === 'none-published') visualState = 'is-available';
+                        else if (c.isPublished) visualState = 'is-published';
+                        else if (!forcedState) visualState = 'is-available';
+                        if (forcedState === 'locked') visualState = 'is-locked';
+
+                        var route = (c.term === 'annual') ? 'report-annual' : 'report-term';
+                        var url = Page.url(route, { year: yearStr, term: c.term });
+
+                        var cardEl = Page.h('a', {
+                            href: (visualState === 'is-published') ? url : '#',
+                            cls: 'term-card ' + visualState + (c.isAnnual ? ' is-annual' : ''),
+                            onclick: function (e) { if (visualState !== 'is-published') e.preventDefault(); }
+                        }, [
+                            visualState === 'is-published' ? Page.h('div', { cls: 'ribbon', text: tr('help.select.published', 'Published') }) : null,
+                            visualState === 'is-available' ? Page.h('div', { cls: 'status-badge is-available', text: tr('help.select.not_published', 'Not Published') }) : null,
+                            visualState === 'is-locked' ? Page.h('div', { cls: 'status-badge is-locked', text: tr('help.select.locked', 'Locked') }) : null,
+
+                            Page.h('div', { html: ICON_SVG }),
+                            Page.h('div', { cls: 'term-text-wrap' }, [
+                                Page.h('div', { cls: 'term-title', text: c.title }),
+                                Page.h('div', { cls: 'term-subtitle', text: c.subtitle })
+                            ])
+                        ]);
+
+                        grid.appendChild(cardEl);
+                    });
+                }
+
+                renderGrid(selectedYear);
+            }
+
+            window.__selectRender = render;
+
+            app.data.years().then(function (result) {
+                var c = Page.classify(result);
+                if (c.kind === 'pin') {
+                    location.replace(Page.url('pin', { next: 'select' }));
+                    return;
+                }
+                if (c.kind === 'state') {
+                    Page.mount(main, Page.stateScreen(c.state));
+                    return;
+                }
+                if (c.kind === 'error') {
+                    Page.mount(main, Page.stateScreen('server_error'));
+                    return;
+                }
+
+                currentData = result;
+                render();
+            });
+
+            ElfI18n.onChange(function () {
+                renderDevPanel();
+                render();
+            });
+
+        });
+    </script>
+</body>
+
+</html>

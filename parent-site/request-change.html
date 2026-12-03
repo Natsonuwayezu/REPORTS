@@ -1,0 +1,458 @@
+<!-- ELF Parent Portal: parent\request-change.html - placeholder, built in its own step. -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>Request Change · ECOLE LA FONTAINE</title>
+
+    <!-- Icons & Scripts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="shared/css/tokens.css">
+    <link rel="stylesheet" href="shared/css/base.css">
+    <link rel="stylesheet" href="shared/css/components.css">
+    <link rel="stylesheet" href="shared/css/layout.css">
+    <link rel="stylesheet" href="shared/css/pages.css">
+
+    <style>
+        /* ── REQUEST SPECIFIC STYLES ── */
+
+        .pp.report-card {
+            max-width: 600px;
+            padding: 0;
+            overflow: hidden;
+            background: var(--bg-surface);
+            border-radius: var(--r-lg);
+        }
+
+        .report-top {
+            padding: var(--sp-5) var(--sp-5) var(--sp-2);
+            background: var(--bg-surface);
+        }
+
+        .report-title {
+            text-align: center;
+            font-family: var(--font-serif);
+            font-size: var(--fs-fluid-xl);
+            font-weight: 700;
+            color: var(--fg-strong);
+            margin-bottom: var(--sp-4);
+        }
+
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .report-preview-area {
+            padding: 0 var(--sp-4) var(--sp-4);
+            background: var(--bg-surface);
+        }
+
+        .preview-container {
+            background: var(--bg-surface-alt);
+            border: 1px solid var(--bd-subtle);
+            border-radius: var(--r-md);
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        [data-theme="dark"] .preview-container {
+            background: #1e293b;
+            border-color: #334155;
+        }
+
+        .form-group {
+            margin-bottom: var(--sp-4);
+        }
+
+        .form-group label {
+            display: block;
+            font-size: var(--fs-sm);
+            font-weight: 600;
+            color: var(--fg-strong);
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1.5px solid var(--bd-control);
+            border-radius: var(--radius-control);
+            background: var(--bg-surface);
+            color: var(--fg-strong);
+            font-family: inherit;
+            font-size: var(--fs-base);
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: var(--focus-ring);
+        }
+
+        .form-group .current-value {
+            font-size: var(--fs-sm);
+            color: var(--fg-muted);
+            margin-top: 4px;
+        }
+
+        .report-footer {
+            padding: var(--sp-4) var(--sp-5) var(--sp-5);
+            background: var(--bg-surface);
+            text-align: center;
+        }
+
+        .help-link {
+            margin: 0 auto;
+            font-size: var(--fs-sm);
+        }
+
+        .help-link__title {
+            margin: 0 0 4px;
+            color: var(--fg-strong);
+            font-weight: var(--fw-semibold);
+        }
+
+        .help-link__body {
+            margin: 0 0 8px;
+            color: var(--fg-muted);
+            line-height: 1.45;
+        }
+
+        .help-link a {
+            color: var(--accent);
+            font-weight: var(--fw-semibold);
+            text-decoration: none;
+        }
+
+        .help-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Dev Panel */
+        .dev-panel {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            align-items: flex-end;
+        }
+
+        body[data-dev="1"] .dev-panel {
+            display: flex;
+        }
+
+        .dev-panel__toggle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #333;
+            color: #fff;
+            border: 2px solid #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .dev-panel__menu {
+            display: none;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            flex-direction: column;
+            gap: 6px;
+            color: #333;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        .dev-panel[data-open="true"] .dev-panel__menu {
+            display: flex;
+        }
+
+        .dev-panel button {
+            padding: 8px 12px;
+            text-align: left;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: monospace;
+        }
+
+        .dev-panel button:hover {
+            background: #ddd;
+        }
+    </style>
+</head>
+
+<body class="elf-page lp-page" data-page="request-change">
+
+    <div class="elf-app elf-app--parent">
+        <div data-elf-topbar data-subtitle="request.page_title" data-back="more-info.html" data-help="help.html"></div>
+
+        <main id="main" class="elf-app__main">
+            <!-- JS injects the card here -->
+        </main>
+    </div>
+
+    <footer class="elf-footer">
+        <span data-i18n="shell.footer"></span>
+    </footer>
+
+    <div id="dev-container"></div>
+
+    <script src="config.js"></script>
+    <script src="js/data/contract.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/data/client.js"></script>
+    <script src="js/data/provider-live.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/page.js"></script>
+
+    <script>
+        // 1. Setup Dev Panel
+        if (new URLSearchParams(location.search).get('dev') === '1') {
+            document.body.dataset.dev = '1';
+            var dev = document.createElement('div');
+            dev.className = 'dev-panel';
+            dev.innerHTML = `
+            <div class="dev-panel__menu">
+                <strong>Preview States</strong>
+                <button data-state="live">Live Form</button>
+                <button data-state="success">Success Screen</button>
+                <button data-state="too_many">Rate Limited</button>
+            </div>
+            <div class="dev-panel__toggle">🛠</div>
+        `;
+            document.getElementById('dev-container').appendChild(dev);
+
+            dev.querySelector('.dev-panel__toggle').onclick = function () {
+                dev.dataset.open = dev.dataset.open === 'true' ? 'false' : 'true';
+            };
+        }
+
+        ElfPage.start(function (app, Page) {
+
+            var main = document.getElementById('main');
+            var params = new URLSearchParams(location.search);
+            var field = params.get('field') || 'student_name';
+            var guardianId = params.get('guardian_id');
+            var forcedState = null;
+
+            // Map field keys to readable labels
+            var fieldNames = {
+                student_name: 'Student Name',
+                date_of_birth: 'Date of Birth',
+                birthplace: 'Place of Birth',
+                nationality: 'Nationality',
+                guardian_name: 'Guardian Name',
+                guardian_phone: 'Guardian Phone',
+                guardian_email: 'Guardian Email',
+                guardian_national_id: 'Guardian National ID',
+                address: 'Home Address',
+                medical_insurance: 'Medical Insurance',
+                other: 'Other'
+            };
+
+            var fieldLabel = fieldNames[field] || field;
+
+            function render() {
+                if (forcedState === 'success') {
+                    drawSuccess();
+                    return;
+                }
+                if (forcedState === 'too_many') {
+                    drawTooMany();
+                    return;
+                }
+                drawForm();
+            }
+
+            function drawForm() {
+                var frame = Page.frame();
+
+                var headerSection = Page.h('div', { cls: 'report-top' }, [
+                    Page.h('h1', { cls: 'report-title', text: ElfI18n.t('request.page_title', 'Request a Change') }),
+                    Page.h('div', { cls: 'action-bar' }, [
+                        Page.h('a', { href: Page.url('more-info'), cls: 'elf-btn elf-btn--ghost elf-btn--sm' }, [
+                            Page.h('i', { cls: 'fa-solid fa-arrow-left' }), Page.h('span', { text: ElfI18n.t('request.back_to_info', 'Back to Info') })
+                        ])
+                    ])
+                ]);
+
+                var formContent = Page.h('div', { cls: 'preview-container' }, [
+                    Page.h('p', { cls: 'elf-muted', style: 'margin-bottom:20px; font-size:14px;', text: ElfI18n.t('request.intro', 'Fill in the new value and, optionally, add a note. The school office will review your request.') }),
+
+                    Page.h('div', { cls: 'form-group' }, [
+                        Page.h('label', { text: ElfI18n.t('request.field_to_change', 'Field to change') }),
+                        Page.h('input', { type: 'text', value: fieldLabel, readonly: true, style: 'background:var(--bg-sunken);' })
+                    ]),
+
+                    Page.h('div', { cls: 'form-group' }, [
+                        Page.h('label', { text: ElfI18n.t('request.new_value', 'New Value') }),
+                        Page.h('input', { type: 'text', id: 'new-value', placeholder: 'Enter the new value...' })
+                    ]),
+
+                    Page.h('div', { cls: 'form-group' }, [
+                        Page.h('label', { text: ElfI18n.t('request.note', 'Note (Optional)') }),
+                        Page.h('textarea', { id: 'note', rows: '3', placeholder: 'Add details that help the school office...' })
+                    ]),
+
+                    Page.h('button', {
+                        cls: 'elf-btn elf-btn--primary elf-btn--lg elf-btn--full',
+                        id: 'submit-btn',
+                        onclick: function () { submitRequest(); }
+                    }, [
+                        Page.h('span', { text: ElfI18n.t('request.send', 'Send Request') }),
+                        Page.h('i', { cls: 'fa-solid fa-paper-plane' })
+                    ])
+                ]);
+
+                var previewArea = Page.h('div', { cls: 'report-preview-area' }, [formContent]);
+
+                var footerSection = Page.h('div', { cls: 'report-footer' }, [
+                    Page.h('div', { cls: 'help-link' }, [
+                        Page.h('p', { cls: 'help-link__title', text: ElfI18n.t('report.need_help', 'Need help?') }),
+                        Page.h('p', { cls: 'help-link__body', text: ElfI18n.t('report.help_body', 'Read explanations or request assistance from the school.') }),
+                        Page.h('a', { href: Page.url('help'), text: ElfI18n.t('report.help_link', 'View Help') })
+                    ])
+                ]);
+
+                var card = Page.h('section', { cls: 'pp report-card' },
+                    frame.concat([headerSection, previewArea, footerSection])
+                );
+
+                Page.mount(main, card);
+            }
+
+            function submitRequest() {
+                var newValue = document.getElementById('new-value').value.trim();
+                var note = document.getElementById('note').value.trim();
+
+                if (!newValue) {
+                    alert(ElfI18n.t('request.value_required', 'Please enter the new value.'));
+                    return;
+                }
+
+                var btn = document.getElementById('submit-btn');
+                var oldHtml = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ' + ElfI18n.t('request.sending', 'Sending...');
+                btn.disabled = true;
+
+                var payload = {
+                    field: field,
+                    requested_value: newValue,
+                    note: note
+                };
+                if (guardianId) payload.guardian_id = guardianId;
+
+                app.data.requestChange(payload).then(function (result) {
+                    var c = Page.classify(result);
+
+                    if (c.kind === 'state' && c.state === 'too_many_requests') {
+                        drawTooMany();
+                        return;
+                    }
+                    if (c.kind === 'state') {
+                        Page.mount(main, Page.stateScreen(c.state));
+                        return;
+                    }
+                    if (c.kind === 'error') {
+                        alert(ElfI18n.t('request.failed', 'Your request could not be sent. Please try again.'));
+                        btn.innerHTML = oldHtml;
+                        btn.disabled = false;
+                        return;
+                    }
+
+                    // Success
+                    drawSuccess();
+                });
+            }
+
+            function drawSuccess() {
+                var frame = Page.frame();
+                var card = Page.h('section', { cls: 'pp report-card' },
+                    frame.concat([
+                        Page.h('div', { cls: 'report-preview-area', style: 'padding-top: var(--sp-5);' }, [
+                            Page.h('div', { cls: 'elf-state', style: 'padding: var(--sp-6) 0;' }, [
+                                Page.h('div', { cls: 'elf-state__icon', style: 'background: var(--ok-soft); color: var(--ok-fg);' }, [
+                                    Page.h('i', { cls: 'fa-solid fa-check' })
+                                ]),
+                                Page.h('h2', { cls: 'elf-state__title', text: ElfI18n.t('request.sent_title', 'Request Sent') }),
+                                Page.h('p', { cls: 'elf-state__body', text: ElfI18n.t('request.sent_body', 'The school office will review your request. You can check the status in "My requests".') }),
+                                Page.h('div', { cls: 'elf-state__actions', style: 'margin-top: 20px;' }, [
+                                    Page.h('a', { href: Page.url('my-requests'), cls: 'elf-btn elf-btn--primary' }, [
+                                        Page.h('span', { text: ElfI18n.t('moreinfo.my_requests', 'View My Requests') })
+                                    ])
+                                ])
+                            ])
+                        ])
+                    ])
+                );
+                Page.mount(main, card);
+            }
+
+            function drawTooMany() {
+                var frame = Page.frame();
+                var card = Page.h('section', { cls: 'pp report-card' },
+                    frame.concat([
+                        Page.h('div', { cls: 'report-preview-area', style: 'padding-top: var(--sp-5);' }, [
+                            Page.h('div', { cls: 'elf-state', style: 'padding: var(--sp-6) 0;' }, [
+                                Page.h('div', { cls: 'elf-state__icon', style: 'background: var(--warn-soft); color: var(--warn-fg);' }, [
+                                    Page.h('i', { cls: 'fa-solid fa-clock' })
+                                ]),
+                                Page.h('h2', { cls: 'elf-state__title', text: ElfI18n.t('request.too_many_title', 'Too Many Requests') }),
+                                Page.h('p', { cls: 'elf-state__body', text: ElfI18n.t('request.too_many_body', 'You have sent too many requests today. Please try again tomorrow or contact the school office.') }),
+                                Page.h('div', { cls: 'elf-state__actions', style: 'margin-top: 20px;' }, [
+                                    Page.h('a', { href: Page.url('more-info'), cls: 'elf-btn elf-btn--ghost' }, [
+                                        Page.h('span', { text: ElfI18n.t('request.back_to_info', 'Back to Info') })
+                                    ])
+                                ])
+                            ])
+                        ])
+                    ])
+                );
+                Page.mount(main, card);
+            }
+
+            render();
+
+            ElfI18n.onChange(function () {
+                render();
+            });
+
+            // Dev Panel Clicks
+            if (new URLSearchParams(location.search).get('dev') === '1') {
+                document.querySelectorAll('.dev-panel button[data-state]').forEach(function (btn) {
+                    btn.onclick = function () {
+                        forcedState = btn.dataset.state === 'live' ? null : btn.dataset.state;
+                        render();
+                    };
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

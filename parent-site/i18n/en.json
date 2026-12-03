@@ -1,0 +1,464 @@
+{
+  "_meta": {
+    "language": "English",
+    "status": "source text"
+  },
+  "portal": {
+    "subtitle": "Parent Portal"
+  },
+  "common": {
+    "loading": "Loading…",
+    "retry": "Try again",
+    "back": "Back",
+    "continue": "Continue",
+    "cancel": "Cancel",
+    "open": "Open",
+    "opening": "Opening…",
+    "print": "Print",
+    "optional": "optional",
+    "not_provided": "Not provided",
+    "error": "Something went wrong. Please try again.",
+    "contact_office": "Contact the school office.",
+    "call_office": "Call the school office",
+    "visit_website": "School website"
+  },
+  "shell": {
+    "back": "Back",
+    "help": "Help",
+    "language": "Language",
+    "theme_to_dark": "Switch to dark theme",
+    "theme_to_light": "Switch to light theme",
+    "test_banner": "TEST MODE: this page shows sample data, not real student records.",
+    "toast_close": "Dismiss message",
+    "footer": "© {year} {name} · {place}",
+    "diagnostics": "Missing translations: {count}",
+    "skip": "Skip to main content",
+    "error": {
+      "title": "This page cannot be shown",
+      "body": "The portal is not set up correctly. Please contact the school.",
+      "code": "Code: {code}"
+    }
+  },
+  "entry": {
+    "document_title": "Parent Portal · ECOLE LA FONTAINE",
+    "brand_line": "ECOLE LA FONTAINE · PARENT PORTAL",
+    "welcome": "Welcome to the",
+    "title_parent": "Parent",
+    "title_portal": "Portal",
+    "intro": "Your child's academic journey, accessible securely. Open the report using the QR code printed on the report card, or enter the secure link below.",
+    "open_report": "Access your child's report",
+    "open_report_hint": "Scan a QR code or enter your secure link",
+    "privacy_short": "Private student records · Secure access verification",
+    "preview_report_title": "ACADEMIC REPORT",
+    "preview_student": "STUDENT",
+    "preview_class": "CLASS",
+    "preview_subjects": "SUBJECTS",
+    "preview_term1": "TERM 1",
+    "preview_term2": "TERM 2",
+    "preview_annual": "ANNUAL",
+    "preview_teacher": "CLASS TEACHER",
+    "preview_parent_signature": "PARENT'S SIGNATURE",
+    "preview_secure_record": "SECURE RECORD",
+    "secure_family_access": "Secure family access",
+    "every_achievement": "Every achievement matters.",
+    "stay_connected": "Stay connected to progress.",
+    "access_label": "REPORT ACCESS",
+    "access_heading": "How would you like to continue?",
+    "access_subtitle": "Choose one of the secure access methods.",
+    "scan_title": "Scan QR code",
+    "scan_description": "Use your phone or computer camera",
+    "upload_title": "Upload QR image",
+    "upload_description": "Select a photo or screenshot of the QR code",
+    "paste_title": "Paste report link or token",
+    "paste_description": "Enter the link shared by the school",
+    "link_placeholder": "Paste your secure link or token",
+    "link_aria": "Report link or access token",
+    "continue": "Continue",
+    "upload_aria": "Choose an image containing the report QR code",
+    "status": {
+      "ready": "Your report access details are only used to open the corresponding secure report.",
+      "invalid_input": "Please paste a valid report link or access token.",
+      "camera_idle": "Camera is not active.",
+      "camera_starting": "Starting camera…",
+      "scanner_unsupported": "QR scanning is not supported by this browser. Upload a QR image or paste the link instead.",
+      "camera_https": "Camera access requires HTTPS or localhost. Upload a QR image or paste the link instead.",
+      "camera_scanning": "Point your camera at the QR code on the report card.",
+      "camera_denied": "Camera permission was denied. Allow camera access or use another method.",
+      "camera_failed": "Could not start the camera. Please upload the QR image or paste the link.",
+      "qr_found": "QR code detected. Opening the report…",
+      "image_unsupported": "This browser cannot read QR images. Try a supported browser or paste the report link.",
+      "image_reading": "Reading the QR image…",
+      "image_no_qr": "No QR code was found in that image. Try a clearer image or paste the link.",
+      "image_failed": "Could not read that image. Try another image or paste the report link."
+    },
+    "support_label": "NEED ASSISTANCE?",
+    "support_title": "We're here to help.",
+    "support_description": "If you cannot find your QR code or access link, contact the school for assistance.",
+    "contact_school": "Contact the school",
+    "dialog_brand": "ECOLE LA FONTAINE",
+    "scanner_title": "Scan your report QR code",
+    "close_scanner": "Close scanner",
+    "scanner_intro": "Allow camera access, then hold the QR code inside the frame. You can also upload an image or paste the link on the main page.",
+    "camera_ready": "Camera is ready",
+    "camera_start_hint": "Press Start camera to begin scanning.",
+    "start_camera": "Start camera"
+  },
+  "term": {
+    "1": "Term 1",
+    "2": "Term 2",
+    "3": "Term 3",
+    "annual": "Annual",
+    "desc": {
+      "1": "First term results",
+      "2": "Second term results",
+      "3": "Third term results",
+      "annual": "Full year, all three terms"
+    }
+  },
+  "gender": {
+    "male": "Male",
+    "female": "Female"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "graduated": "Graduated"
+  },
+  "landing": {
+    "page_title": "Student record",
+    "student": "Student",
+    "class": "Class",
+    "student_code": "Student code",
+    "status": "Status",
+    "date_of_birth": "Date of birth",
+    "birthplace": "Place of birth",
+    "nationality": "Nationality",
+    "gender": "Gender",
+    "view_records": "View records",
+    "personal_link": "This link is personal. Do not share it."
+  },
+  "pin": {
+    "page_title": "Enter your PIN",
+    "title": "Enter your PIN",
+    "intro": "This student's records are protected. Enter the 6-digit PIN to continue.",
+    "label": "6-digit PIN",
+    "hint": "Use the 6 digits given to you by the school.",
+    "checking": "Checking…",
+    "wrong": {
+      "one": "Wrong PIN. {n} attempt left.",
+      "other": "Wrong PIN. {n} attempts left."
+    },
+    "wrong_generic": "Wrong PIN. Please try again.",
+    "locked_title": "Too many attempts",
+    "locked_body": "For your security, this PIN is locked for 15 minutes. Please try again later or contact the school office.",
+    "forgot": "Forgot or lost your PIN?",
+    "no_pin": "This student has no PIN. You can view the records directly."
+  },
+  "select": {
+    "page_title": "Choose a term",
+    "title": "Choose a term",
+    "intro": "Select the academic year and the term you want to view.",
+    "year": "Academic year",
+    "term": "Term",
+    "unavailable": "Not available, please contact the school office.",
+    "none_title": "No records available",
+    "none_body": "There are no academic years available for this student yet. Please contact the school office."
+  },
+  "report": {
+    "page_title": "Report card",
+    "details": "View details",
+    "download_pdf": "Download PDF",
+    "loading": "Loading report…",
+    "back_to_selection": "Back to selection",
+    "family_info": "Family information",
+    "unavailable_term": {
+      "title": "This report is not available",
+      "body": "Results for this term have not been published yet. Please contact the school office."
+    },
+    "unavailable_annual": {
+      "title": "This report is not available",
+      "body": "Results for this year have not been published yet. Please contact the school office."
+    },
+    "doc": {
+      "title_term": "END OF TERM REPORT CARD",
+      "title_annual": "END OF YEAR REPORT CARD",
+      "term_name": {
+        "1": "First Term",
+        "2": "Second Term",
+        "3": "Third Term"
+      },
+      "term_line": "{term} - {year}",
+      "year_line": "Academic Year: {year}",
+      "grade": "GRADE:",
+      "student_name": "STUDENT NAME:",
+      "student_code": "STUDENT CODE:",
+      "class": "CLASS:",
+      "performance_term": "ACADEMIC PERFORMANCE",
+      "performance_annual": "ANNUAL ACADEMIC PERFORMANCE",
+      "subjects": "SUBJECTS",
+      "maxima": "MAXIMA",
+      "term_upper": "TERM {n}",
+      "grade_col": "GRADE",
+      "test": "Test",
+      "exam": "Exam",
+      "total": "Total",
+      "total_test": "TOTAL TEST",
+      "total_exam": "TOTAL EXAM",
+      "total_score": "TOTAL SCORE",
+      "annual_total": "ANNUAL TOTAL",
+      "second_sitting": "2NDSIT(%)",
+      "average": "AVERAGE",
+      "rank": "RANK",
+      "grading_scale": "GRADING SCALE",
+      "first_decision": "FIRST DECISION",
+      "final_decision": "FINAL DECISION",
+      "signature": "PARENT/GUARDIAN SIGNATURE",
+      "headteacher": "THE SCHOOL HEADTEACHER",
+      "verify": "Verify this report card",
+      "done_at": "Done at {school}, on {date}"
+    }
+  },
+  "promotion": {
+    "promoted": "Promoted",
+    "repeat": "Repeated",
+    "undecided": "Not decided yet",
+    "second_sitting": "2nd sitting",
+    "discontinued": "Discontinued",
+    "promoted_elsewhere": "Promoted elsewhere",
+    "repeated_elsewhere": "Repeated elsewhere"
+  },
+  "details": {
+    "page_title": "Assessment details",
+    "back_to_report": "Back to report",
+    "export_pdf": "Export PDF",
+    "loading": "Loading assessment details…",
+    "title": "ASSESSMENT DETAILS",
+    "heading_term": "{term} — {year}",
+    "heading_annual": "Annual — {year}",
+    "class": "CLASS:",
+    "class_size": "CLASS SIZE:",
+    "note_raw": "Raw marks, before report scaling. Each assessment is scored against its own maximum. Subject totals below may differ from the graded marks shown on the report card.",
+    "subject": "Subject",
+    "year_term": "Year / Term",
+    "assessment": "Assessment",
+    "marks_obtained": "Marks obtained",
+    "rank": "Rank",
+    "subject_total": "Subject total",
+    "overall_total": "OVERALL TOTAL",
+    "annual_overall_total": "ANNUAL OVERALL TOTAL",
+    "unavailable_term": {
+      "title": "Details not available",
+      "body": "Assessment details for this term have not been published yet. Please contact the school office."
+    },
+    "unavailable_annual": {
+      "title": "Details not available",
+      "body": "Annual assessment details have not been published yet. Please contact the school office."
+    }
+  },
+  "moreinfo": {
+    "page_title": "Family information",
+    "back_to_report": "Back to report",
+    "my_requests": "My requests",
+    "loading": "Loading family information…",
+    "masked_notice": "Some details are masked to protect your privacy. Full values are shown only after PIN verification (if set).",
+    "home_address": "Home address",
+    "address": "Address",
+    "province": "Province",
+    "district": "District",
+    "sector": "Sector",
+    "cell": "Cell",
+    "village": "Village",
+    "no_address": "No address is on file.",
+    "medical_insurance": "Medical insurance",
+    "insurance_number": "Insurance number",
+    "guardians": "Guardians",
+    "no_guardians": "No guardians are on file.",
+    "primary": "Primary contact",
+    "guardian_type": {
+      "father": "Father",
+      "mother": "Mother",
+      "guardian": "Guardian"
+    },
+    "name": "Name",
+    "phone": "Phone",
+    "email": "Email",
+    "national_id": "National ID",
+    "request_change": "Request change",
+    "unavailable": {
+      "title": "Information not available",
+      "body": "Family information has not been published yet. Please contact the school office."
+    }
+  },
+  "request": {
+    "page_title": "Request a change",
+    "title": "Request a change",
+    "intro": "Fill in the new value and, optionally, add a note. The school office will review your request.",
+    "field_to_change": "Field to change",
+    "current_value": "Current value",
+    "new_value": "New value",
+    "office_verify": "The office will verify this before updating.",
+    "guardian": "Which guardian?",
+    "note": "Note",
+    "note_placeholder": "Add details that help the school office (optional)",
+    "send": "Send request",
+    "sending": "Sending…",
+    "cancel": "Cancel",
+    "value_required": "Please enter the new value.",
+    "sent_title": "Request sent",
+    "sent_body": "The school office will review your request. You can check the status in \"My requests\".",
+    "failed": "Your request could not be sent. Please try again.",
+    "too_many_title": "Too many requests",
+    "too_many_body": "You have sent too many requests today. Please try again tomorrow or contact the school office.",
+    "back_to_info": "Back to info",
+    "fields": {
+      "student_name": "Student name",
+      "date_of_birth": "Date of birth",
+      "birthplace": "Place of birth",
+      "nationality": "Nationality",
+      "guardian_name": "Guardian name",
+      "guardian_phone": "Guardian phone",
+      "guardian_email": "Guardian email",
+      "guardian_national_id": "Guardian national ID",
+      "address": "Home address",
+      "medical_insurance": "Medical insurance",
+      "other": "Other"
+    }
+  },
+  "myrequests": {
+    "page_title": "My requests",
+    "title": "My requests",
+    "intro": "These are the changes you asked the school office to make.",
+    "loading": "Loading your requests…",
+    "empty_title": "No requests yet",
+    "empty_body": "When you ask for a change to your family details, it will appear here.",
+    "requested_value": "Requested value",
+    "sent_on": "Sent on {date}",
+    "reviewed_on": "Reviewed on {date}",
+    "office_note": "Message from the school office",
+    "back_to_info": "Back to family information",
+    "status": {
+      "pending": "Waiting for review",
+      "approved": "Approved",
+      "rejected": "Not approved",
+      "cancelled": "Cancelled"
+    }
+  },
+  "state": {
+    "paused": {
+      "title": "Temporarily unavailable",
+      "body": "The portal is paused for a short time. Please try again later."
+    },
+    "not_found": {
+      "title": "Link not recognised",
+      "body": "This QR code could not be found. Please check the booklet or contact the school office."
+    },
+    "locked": {
+      "title": "Records not available",
+      "body": "Results for this student are not available at the moment. Please contact the school office."
+    },
+    "inactive": {
+      "title": "Student record is inactive",
+      "body": "This record is no longer active. Please contact the school office for more information."
+    },
+    "pin_required": {
+      "title": "PIN required",
+      "body": "Your PIN session has expired. Please enter your PIN again.",
+      "action": "Enter PIN"
+    },
+    "rate_limited": {
+      "title": "Please wait a moment",
+      "body": "Too many requests were made from this device. Please wait a few minutes and try again."
+    },
+    "network_error": {
+      "title": "Cannot connect",
+      "body": "Please check your internet connection and try again."
+    },
+    "server_error": {
+      "title": "Something went wrong",
+      "body": "The server is having trouble right now. Please try again in a moment."
+    },
+    "storage_blocked": "Your browser is blocking site storage, so the portal may ask you to open your personal link again on each page."
+  },
+  "help": {
+    "page_title": "Help",
+    "title": "How to use the Parent Portal",
+    "intro": "A short, step-by-step guide.",
+    "start": {
+      "title": "1. Open your link",
+      "body": "Scan the QR code in your child's report booklet with your phone camera, or open the personal link the school gave you. Do not share this link: it opens your child's records."
+    },
+    "language_theme": {
+      "title": "2. Change the language or the look",
+      "body": "Tap EN, FR or RW at the top of any page to change the language. The moon or sun button switches between a dark and a light look. The portal remembers your choice on this phone."
+    },
+    "view_records": {
+      "title": "3. View your child's records",
+      "body": "Check that the name and class are your child's, then tap View records."
+    },
+    "pin": {
+      "title": "4. Enter the PIN if asked",
+      "body": "If your child's records are protected, enter the 6-digit PIN the school gave you. After several wrong tries the PIN is locked for 15 minutes. Your access closes after 30 minutes, and you can enter the PIN again."
+    },
+    "choose_term": {
+      "title": "5. Choose the year and the term",
+      "body": "Pick the academic year, then the term. Terms that are not published yet are greyed out. If only one term is available, it opens by itself."
+    },
+    "report": {
+      "title": "6. Read the report card",
+      "body": "The report card shows the marks, grades, total, average and rank for the term. Tap Print or Download PDF to keep a copy."
+    },
+    "details": {
+      "title": "7. See the assessment details",
+      "body": "Tap View details to see each test and exam mark with its own maximum. These are raw marks and can differ from the graded marks on the report card."
+    },
+    "family": {
+      "title": "8. Check the family information",
+      "body": "Open Family information to see the address and guardians on file. Some details are partly hidden to protect your privacy; enter your PIN to see them in full."
+    },
+    "change": {
+      "title": "9. Ask for a correction",
+      "body": "If something is wrong, tap Request change next to it, enter the new value and send. The school office checks every request before changing anything. Follow your requests in My requests."
+    },
+    "messages": {
+      "title": "What the messages mean",
+      "paused": "Temporarily unavailable: the school has paused the portal for a short time. Try again later.",
+      "not_found": "Link not recognised: the link is wrong or no longer valid. Check your booklet or contact the school office.",
+      "locked": "Records not available: the school office can tell you more. Please contact them.",
+      "inactive": "Student record is inactive: please contact the school office for more information.",
+      "pin_locked": "Too many attempts: wait 15 minutes, then try again.",
+      "network": "Cannot connect: check your internet connection and try again.",
+      "server": "Something went wrong: wait a moment and try again."
+    },
+    "contact": {
+      "title": "Need more help?",
+      "body": "Contact the school office. We are happy to help."
+    },
+    "select": {
+      "page_title": "Choose a term",
+      "document_title": "Select Report Type · ECOLE LA FONTAINE",
+      "kicker": "Choose a term",
+      "heading": "Report Types",
+      "year": "Select the academic year",
+      "term_prompt": "Please select a report type",
+      "term_number": "Term",
+      "midterm": "Midterm",
+      "end_of_term": "End of Term",
+      "annual_report": "Annual Report",
+      "full_year": "Full Year",
+      "published": "Published",
+      "not_published": "Not Published",
+      "locked": "Locked",
+      "help_title": "Need help with your reports?",
+      "help_body": "Read explanations or request assistance from the school.",
+      "help_link": "View Help & Request Assistance",
+      "none_body": "There are no academic years available for this student yet. Please contact the school office.",
+      "dev_preview": "Preview States",
+      "dev_live": "Live Data",
+      "dev_all_published": "All Published",
+      "dev_none_published": "None Published",
+      "dev_locked": "All Locked",
+      "dev_empty": "No Years (Empty)",
+      "dev_tools": "Developer tools"
+    }
+  }
+}

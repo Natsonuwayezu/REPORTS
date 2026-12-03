@@ -1,0 +1,2 @@
+Put the campus photo here with the exact name  villah_52.jpg.jpeg  (entry.css uses it as the hero background of the entry page).
+Delete this note afterwards (or leave it: it is harmless).

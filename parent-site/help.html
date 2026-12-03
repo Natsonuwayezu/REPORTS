@@ -1,0 +1,325 @@
+<!-- ELF Parent Portal: parent\help.html - placeholder, built in its own step. -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>Help · ECOLE LA FONTAINE</title>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="shared/css/tokens.css">
+    <link rel="stylesheet" href="shared/css/base.css">
+    <link rel="stylesheet" href="shared/css/components.css">
+    <link rel="stylesheet" href="shared/css/layout.css">
+    <link rel="stylesheet" href="shared/css/pages.css">
+
+    <style>
+        /* ── HELP SPECIFIC STYLES ── */
+
+        .pp.report-card {
+            max-width: 900px;
+            padding: 0;
+            overflow: hidden;
+            background: var(--bg-surface);
+            border-radius: var(--r-lg);
+        }
+
+        .report-top {
+            padding: var(--sp-5) var(--sp-5) var(--sp-2);
+            background: var(--bg-surface);
+        }
+
+        .report-title {
+            text-align: center;
+            font-family: var(--font-serif);
+            font-size: var(--fs-fluid-xl);
+            font-weight: 700;
+            color: var(--fg-strong);
+            margin-bottom: var(--sp-4);
+        }
+
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .action-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .action-bar {
+                justify-content: center;
+                flex-direction: column-reverse;
+            }
+
+            .action-group {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .action-bar .elf-btn {
+                flex: 1 1 auto;
+            }
+        }
+
+        .report-preview-area {
+            padding: 0 var(--sp-4) var(--sp-4);
+            background: var(--bg-surface);
+        }
+
+        .preview-container {
+            background: var(--bg-surface-alt);
+            border: 1px solid var(--bd-subtle);
+            border-radius: var(--r-md);
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        [data-theme="dark"] .preview-container {
+            background: #1e293b;
+            border-color: #334155;
+        }
+
+        /* Guide Steps */
+        .help-step {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .help-step__number {
+            flex: 0 0 auto;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--accent-soft);
+            color: var(--accent-solid-hover);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .help-step__content h3 {
+            margin: 0 0 4px;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--fg-strong);
+        }
+
+        .help-step__content p {
+            margin: 0;
+            font-size: 13px;
+            color: var(--fg-base);
+            line-height: 1.5;
+        }
+
+        /* Message Glossary */
+        .glossary {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 2px solid var(--bd-subtle);
+        }
+
+        .glossary h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--fg-strong);
+            margin-bottom: 16px;
+        }
+
+        .glossary-item {
+            margin-bottom: 12px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--fg-base);
+        }
+
+        .glossary-item strong {
+            display: block;
+            color: var(--fg-strong);
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .report-footer {
+            padding: var(--sp-4) var(--sp-5) var(--sp-5);
+            background: var(--bg-surface);
+            text-align: center;
+        }
+
+        .help-link {
+            margin: 0 auto;
+            font-size: var(--fs-sm);
+        }
+
+        .help-link__title {
+            margin: 0 0 4px;
+            color: var(--fg-strong);
+            font-weight: var(--fw-semibold);
+        }
+
+        .help-link__body {
+            margin: 0 0 8px;
+            color: var(--fg-muted);
+            line-height: 1.45;
+        }
+
+        .help-link a {
+            color: var(--accent);
+            font-weight: var(--fw-semibold);
+            text-decoration: none;
+        }
+
+        .help-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body class="elf-page lp-page" data-page="help">
+
+    <div class="elf-app elf-app--parent">
+        <div data-elf-topbar data-subtitle="help.page_title" data-back="index.html"></div>
+
+        <main id="main" class="elf-app__main">
+            <!-- JS injects the card -->
+        </main>
+    </div>
+
+    <footer class="elf-footer">
+        <span data-i18n="shell.footer"></span>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="js/data/contract.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/data/client.js"></script>
+    <script src="js/data/provider-live.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/page.js"></script>
+
+    <script>
+        ElfPage.start(function (app, Page) {
+
+            var main = document.getElementById('main');
+
+            function render() {
+                var frame = Page.frame();
+
+                var headerSection = Page.h('div', { cls: 'report-top' }, [
+                    Page.h('h1', { cls: 'report-title', text: ElfI18n.t('help.title', 'How to use the Parent Portal') }),
+                    Page.h('div', { cls: 'action-bar' }, [
+                        Page.h('div', { cls: 'action-group' }, [
+                            Page.h('a', { href: 'javascript:history.back()', cls: 'elf-btn elf-btn--ghost elf-btn--sm' }, [
+                                Page.h('i', { cls: 'fa-solid fa-arrow-left' }), Page.h('span', { text: ElfI18n.t('common.back', 'Back') })
+                            ])
+                        ])
+                    ])
+                ]);
+
+                var steps = [
+                    { title: 'help.start.title', body: 'help.start.body' },
+                    { title: 'help.language_theme.title', body: 'help.language_theme.body' },
+                    { title: 'help.view_records.title', body: 'help.view_records.body' },
+                    { title: 'help.pin.title', body: 'help.pin.body' },
+                    { title: 'help.choose_term.title', body: 'help.choose_term.body' },
+                    { title: 'help.report.title', body: 'help.report.body' },
+                    { title: 'help.details.title', body: 'help.details.body' },
+                    { title: 'help.family.title', body: 'help.family.body' },
+                    { title: 'help.change.title', body: 'help.change.body' }
+                ];
+
+                var stepsHtml = '';
+                steps.forEach(function (step, index) {
+                    stepsHtml += `
+                    <div class="help-step">
+                        <div class="help-step__number">${index + 1}</div>
+                        <div class="help-step__content">
+                            <h3>${ElfI18n.t(step.title, 'Step ' + (index + 1))}</h3>
+                            <p>${ElfI18n.t(step.body, '')}</p>
+                        </div>
+                    </div>
+                `;
+                });
+
+                var glossaryHtml = `
+                <div class="glossary">
+                    <h2>${ElfI18n.t('help.messages.title', 'What the messages mean')}</h2>
+                    <div class="glossary-item">
+                        <strong>${ElfI18n.t('state.paused.title', 'Temporarily unavailable')}</strong>
+                        ${ElfI18n.t('help.messages.paused', 'The school has paused the portal for a short time. Try again later.')}
+                    </div>
+                    <div class="glossary-item">
+                        <strong>${ElfI18n.t('state.not_found.title', 'Link not recognised')}</strong>
+                        ${ElfI18n.t('help.messages.not_found', 'The link is wrong or no longer valid. Check your booklet or contact the school office.')}
+                    </div>
+                    <div class="glossary-item">
+                        <strong>${ElfI18n.t('state.locked.title', 'Records not available')}</strong>
+                        ${ElfI18n.t('help.messages.locked', 'The school office can tell you more. Please contact them.')}
+                    </div>
+                    <div class="glossary-item">
+                        <strong>${ElfI18n.t('state.inactive.title', 'Student record is inactive')}</strong>
+                        ${ElfI18n.t('help.messages.inactive', 'Please contact the school office for more information.')}
+                    </div>
+                    <div class="glossary-item">
+                        <strong>${ElfI18n.t('pin.locked_title', 'Too many attempts')}</strong>
+                        ${ElfI18n.t('help.messages.pin_locked', 'Wait 15 minutes, then try again.')}
+                    </div>
+                    <div class="glossary-item">
+                        <strong>${ElfI18n.t('state.network_error.title', 'Cannot connect')}</strong>
+                        ${ElfI18n.t('help.messages.network', 'Check your internet connection and try again.')}
+                    </div>
+                    <div class="glossary-item">
+                        <strong>${ElfI18n.t('state.server_error.title', 'Something went wrong')}</strong>
+                        ${ElfI18n.t('help.messages.server', 'Wait a moment and try again.')}
+                    </div>
+                </div>
+            `;
+
+                var contentContainer = Page.h('div', { cls: 'preview-container' }, [
+                    Page.h('p', { cls: 'elf-muted', style: 'margin-bottom:24px; font-size:14px;', text: ElfI18n.t('help.intro', 'A short, step-by-step guide.') }),
+                    Page.h('div', { html: stepsHtml + glossaryHtml })
+                ]);
+
+                var previewArea = Page.h('div', { cls: 'report-preview-area' }, [contentContainer]);
+
+                var footerSection = Page.h('div', { cls: 'report-footer' }, [
+                    Page.h('div', { cls: 'help-link' }, [
+                        Page.h('p', { cls: 'help-link__title', text: ElfI18n.t('help.contact.title', 'Need more help?') }),
+                        Page.h('p', { cls: 'help-link__body', text: ElfI18n.t('help.contact.body', 'Contact the school office. We are happy to help.') })
+                    ])
+                ]);
+
+                var card = Page.h('section', { cls: 'pp report-card' },
+                    frame.concat([headerSection, previewArea, footerSection])
+                );
+
+                Page.mount(main, card);
+            }
+
+            render();
+
+            ElfI18n.onChange(function () {
+                render();
+            });
+        });
+    </script>
+</body>
+
+</html>
