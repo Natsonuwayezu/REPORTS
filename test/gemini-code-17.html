@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#061b38">
+  <title>Student Record | ECOLE LA FONTAINE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #061b38;
+      --navy2: #08264a;
+      --gold: #e9bd57;
+      --gold2: #ffdf8a;
+      --red: #b10d12;
+      --ivory: #fffdf7;
+      --ink: #071b3a;
+      --muted: #556377;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'DM Sans', Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { background: #e9e9e9; }
+
+    body {
+      margin: 0;
+      background: #e9e9e9;
+      color: #ffffff;
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .portal-shell {
+      width: min(100%, 760px);
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--navy);
+      overflow: hidden;
+      box-shadow: 0 0 48px #00000022;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .masthead {
+      height: 144px;
+      background: linear-gradient(180deg, #ffffff 0%, var(--ivory) 100%);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 28px 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .masthead::after {
+      content: "";
+      position: absolute;
+      left: -2%;
+      right: -2%;
+      height: 32px;
+      bottom: -18px;
+      background: linear-gradient(175deg, var(--ivory) 0 48%, var(--gold) 50% 61%, #8b641e 63%, var(--red) 69% 84%, var(--navy) 87%);
+      clip-path: polygon(0 0, 100% 0, 100% 42%, 65% 80%, 38% 100%, 0 52%);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      color: inherit;
+      min-width: 0;
+    }
+
+    .crest { width: 84px; height: 96px; flex: none; }
+    .crest svg { width: 100%; height: 100%; overflow: visible; }
+    .crest-leaves { fill: none; stroke: #c78c25; stroke-width: 3; stroke-linecap: round; }
+    .crest-shield { fill: #08264a; stroke: #d7a43b; stroke-width: 3; }
+    .crest-inner { fill: none; stroke: #e8c66c; stroke-width: 1.5; }
+    .book { fill: #fff8e7; stroke: #d8ad4e; stroke-width: 1.5; }
+    .book-line { fill: none; stroke: #09244a; stroke-width: 1.5; }
+    .crest-star { fill: #f4ce68; }
+    .ribbon { fill: #a60d14; stroke: #e6b84e; stroke-width: 1; }
+    .crest text { font: italic bold 10px Georgia, serif; fill: #ffffff; }
+    .brand-divider { height: 76px; width: 2px; background: #d5a13e; }
+    .brand-copy { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .brand-copy strong { font: 700 clamp(17px, 3.2vw, 31px) var(--serif); white-space: nowrap; letter-spacing: -0.5px; }
+    .brand-copy em { font: italic 700 clamp(20px, 3vw, 29px) var(--serif); color: #b20e17; }
+
+    .header-controls { display: flex; align-items: center; gap: 10px; }
+
+    .language-picker {
+      height: 48px;
+      border: 1px solid #c7c7c7;
+      border-radius: 30px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: #ffffff;
+      box-shadow: 0 2px 5px #00000010;
+      flex: none;
+    }
+
+    .language-picker svg { width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 1.8; }
+    .language-picker select { border: 0; background: transparent; color: var(--ink); font: 700 16px var(--sans); appearance: none; outline: none; cursor: pointer; }
+    .chevron { font-size: 17px; color: var(--ink); margin-left: -4px; }
+
+    .help-pill {
+      height: 48px;
+      padding: 0 14px;
+      border-radius: 30px;
+      border: 1px solid #d5a13e;
+      background: var(--ivory);
+      color: var(--ink);
+      font: 700 14px var(--sans);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .content {
+      flex: 1;
+      padding: 36px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      margin: 0 0 4px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .page-head h1 {
+      margin: 0;
+      font: 800 clamp(28px, 5vw, 40px)/1.15 var(--serif);
+      color: #ffffff;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #0f3b2e;
+      border: 1px solid #48b58b;
+      color: #c7f7e4;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #48e5a7;
+    }
+
+    .student-card {
+      background: linear-gradient(180deg, #fffdf7 0%, #fbf6e8 100%);
+      color: var(--ink);
+      border: 3px solid #d5a43d;
+      border-radius: 22px;
+      box-shadow: 0 0 0 4px #f6e4b8 inset, 0 12px 28px #00000055;
+      overflow: hidden;
+    }
+
+    .student-banner {
+      background: linear-gradient(100deg, #09284c, #061b38);
+      color: #fff9eb;
+      padding: 16px 22px;
+      border-bottom: 2px solid #d4a343;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .student-name {
+      margin: 0;
+      font: 700 clamp(21px, 3.8vw, 28px)/1.2 var(--serif);
+    }
+
+    .student-sub {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: #e6d5a8;
+    }
+
+    .code-pill {
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(233, 189, 87, 0.14);
+      border: 1px solid var(--gold);
+      color: var(--gold2);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+    }
+
+    .details-grid {
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 20px;
+    }
+
+    .detail-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid #e6dcc3;
+    }
+
+    .detail-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .action-panel {
+      padding: 0 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .primary-cta {
+      width: 100%;
+      min-height: 64px;
+      border: 3px solid #d7a83e;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #d31619, #a3070c 60%, #83050a);
+      box-shadow: 0 4px 0 #6e0508, 0 8px 18px #00000040;
+      color: #ffffff;
+      font: 700 clamp(18px, 3vw, 22px) var(--sans);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .primary-cta:hover { filter: brightness(1.06); }
+
+    .privacy-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(233, 189, 87, 0.35);
+      color: #f6ebd1;
+      font-size: 13px;
+    }
+
+    .footer {
+      background: linear-gradient(180deg, #08264a, #04152e);
+      padding: 18px 24px 22px;
+      text-align: center;
+      border-top: 1px solid #b98b39;
+    }
+
+    .footer-line {
+      font-size: 14px;
+      color: #fff8e9;
+    }
+
+    .footer-sub {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #d6c59c;
+    }
+
+    .footer-sub a { color: var(--gold2); text-decoration: none; }
+
+    @media (max-width: 560px) {
+      .masthead { height: 112px; padding: 12px 14px 20px; }
+      .crest { width: 60px; height: 74px; }
+      .brand-divider { height: 58px; }
+      .brand-copy strong { font-size: clamp(14px, 4vw, 19px); }
+      .brand-copy em { font-size: 18px; }
+      .language-picker { height: 40px; padding: 0 9px; }
+      .language-picker select { font-size: 14px; }
+      .help-pill { height: 40px; padding: 0 11px; font-size: 12px; }
+      .content { padding: 28px 14px 24px; }
+      .details-grid { grid-template-columns: 1fr; padding: 14px; gap: 10px; }
+      .action-panel { padding: 0 14px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="portal-shell">
+    <header class="masthead">
+      <a class="brand" href="index.html" aria-label="ECOLE LA FONTAINE home">
+        <span class="crest" aria-hidden="true">
+          <svg viewBox="0 0 90 104">
+            <path class="crest-leaves" d="M12 76C1 58 6 35 20 20M78 76C89 58 84 35 70 20"/>
+            <path class="crest-shield" d="M45 5 77 15v34c0 22-14 37-32 47C27 86 13 71 13 49V15Z"/>
+            <path class="crest-inner" d="M45 14 69 22v27c0 17-10 29-24 37-14-8-24-20-24-37V22Z"/>
+            <path class="book" d="M27 35q9-5 18 1 9-6 18-1v25q-9-5-18 1-9-6-18-1Z"/>
+            <path class="book-line" d="M45 36v25M31 41q7-3 12 0M49 41q5-3 12 0"/>
+            <path class="crest-star" d="m45 9 2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1Z"/>
+            <path class="ribbon" d="M5 78h80l-7 15-33-4-33 4Z"/>
+            <text x="45" y="88" text-anchor="middle">We excel</text>
+          </svg>
+        </span>
+        <span class="brand-divider"></span>
+        <span class="brand-copy">
+          <strong>ECOLE LA FONTAINE</strong>
+          <em>We excel</em>
+        </span>
+      </a>
+
+      <div class="header-controls">
+        <label class="language-picker" aria-label="Choose language">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <select id="language" aria-label="Language">
+            <option value="en">EN</option>
+            <option value="fr">FR</option>
+            <option value="rw">RW</option>
+          </select>
+          <span class="chevron">⌄</span>
+        </label>
+        <a class="help-pill" href="help.html">Help</a>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Verified QR Link</p>
+          <h1>Student Record</h1>
+        </div>
+        <span class="status-badge"><span class="status-dot"></span>Active</span>
+      </div>
+
+      <section class="student-card" aria-label="Student summary">
+        <div class="student-banner">
+          <div>
+            <h2 class="student-name">UWASE Aline Marie</h2>
+            <p class="student-sub">Class: <strong>P4A</strong> · ECOLE LA FONTAINE</p>
+          </div>
+          <div class="code-pill">ELF-2026-0412</div>
+        </div>
+
+        <div class="details-grid">
+          <div class="detail-item">
+            <span class="detail-label">Student Name</span>
+            <span class="detail-value">UWASE Aline Marie</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Class</span>
+            <span class="detail-value">P4A</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Student Code</span>
+            <span class="detail-value">ELF-2026-0412</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Status</span>
+            <span class="detail-value">Active</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Date of Birth</span>
+            <span class="detail-value">14 March 2015</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Place of Birth</span>
+            <span class="detail-value">Rubavu</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Nationality</span>
+            <span class="detail-value">Rwandan</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Gender</span>
+            <span class="detail-value">Female</span>
+          </div>
+        </div>
+
+        <div class="action-panel">
+          <a class="primary-cta" href="pin.html">
+            <span>View Records</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+
+      <div class="privacy-strip">
+        <span aria-hidden="true">🔒</span>
+        <span>This link is personal. Do not share it.</span>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-line">ECOLE LA FONTAINE · We excel · Rubavu, Rwanda</div>
+      <div class="footer-sub">+250 788 534 320 · <a href="https://ecoleslafontaine.com">ecoleslafontaine.com</a></div>
+    </footer>
+  </div>
+</body>
+</html>

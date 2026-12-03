@@ -1,1 +1,196 @@
-<!-- ELF Parent Portal: parent\index.html - placeholder, built in its own step. -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#941923">
+    <title>Parent Portal · ECOLE LA FONTAINE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Existing shared portal design system and shell. -->
+    <link rel="stylesheet" href="../shared/css/tokens.css">
+    <link rel="stylesheet" href="../shared/css/base.css">
+    <link rel="stylesheet" href="../shared/css/components.css">
+    <link rel="stylesheet" href="../shared/css/layout.css">
+    <link rel="stylesheet" href="../shared/css/pages.css">
+    <link rel="stylesheet" href="entry.css">
+</head>
+
+<body class="elf-page lp-page" data-page="index">
+    <div class="elf-app elf-app--parent">
+        <!-- Shared topbar provides school branding, language selection and theme switching. -->
+        <div data-elf-topbar data-subtitle="portal.subtitle" data-help="help.html"></div>
+
+        <main id="main" class="elf-app__main entry-main">
+            <section class="entry-hero" aria-labelledby="entryHeroTitle">
+                <div class="entry-hero__shade" aria-hidden="true"></div>
+                <div class="entry-hero__content">
+                    <p class="entry-welcome" data-i18n="entry.welcome">Welcome to the</p>
+                    <h1 id="entryHeroTitle"><span data-i18n="entry.title_parent">Parent</span> <em
+                            data-i18n="entry.title_portal">Portal</em></h1>
+                    <div class="entry-rule" aria-hidden="true"></div>
+                    <p class="entry-intro" data-i18n="entry.intro">Your child's academic journey, accessible securely.
+                        Open the report using the QR code printed on the report card, or enter the secure link below.
+                    </p>
+                    <button class="entry-primary" id="openAccess" type="button">
+                        <i class="fa-solid fa-qrcode" aria-hidden="true"></i>
+                        <span><span data-i18n="entry.open_report">Access your child's report</span><small
+                                data-i18n="entry.open_report_hint">Scan a QR code or enter your secure
+                                link</small></span>
+                        <i class="fa-solid fa-arrow-right entry-primary__arrow" aria-hidden="true"></i>
+                    </button>
+                    <p class="entry-hint"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span
+                            data-i18n="entry.privacy_short">Private student records · Secure access verification</span>
+                    </p>
+                </div>
+
+                <div class="entry-hero__visual" aria-hidden="true">
+                    <div class="entry-orbit entry-orbit--one"></div>
+                    <div class="entry-orbit entry-orbit--two"></div>
+                    <div class="entry-report-card">
+                        <div class="entry-report-card__top">
+                            <span class="entry-report-card__crest"><i class="fa-solid fa-book-open"></i></span>
+                            <span><b>ECOLE LA FONTAINE</b><small>WE EXCEL</small></span>
+                            <i class="fa-solid fa-star entry-report-card__star"></i>
+                        </div>
+                        <div class="entry-report-card__band" data-i18n="entry.preview_report_title">ACADEMIC REPORT
+                        </div>
+                        <div class="entry-report-card__meta"><span
+                                data-i18n="entry.preview_student">STUDENT</span><i></i><span
+                                data-i18n="entry.preview_class">CLASS</span><i></i></div>
+                        <div class="entry-report-card__table">
+                            <div><b data-i18n="entry.preview_subjects">SUBJECTS</b><b
+                                    data-i18n="entry.preview_term1">TERM 1</b><b data-i18n="entry.preview_term2">TERM
+                                    2</b><b data-i18n="entry.preview_annual">ANNUAL</b></div>
+                            <div><span></span><i></i><i></i><i></i></div>
+                            <div><span></span><i></i><i></i><i></i></div>
+                            <div><span></span><i></i><i></i><i></i></div>
+                            <div><span></span><i></i><i></i><i></i></div>
+                        </div>
+                        <div class="entry-report-card__sign"><span data-i18n="entry.preview_teacher">CLASS
+                                TEACHER</span><span data-i18n="entry.preview_parent_signature">PARENT'S SIGNATURE</span>
+                        </div>
+                        <div class="entry-report-card__seal"><i class="fa-solid fa-lock"></i><span
+                                data-i18n="entry.preview_secure_record">SECURE RECORD</span></div>
+                    </div>
+                    <div class="entry-float entry-float--top"><i class="fa-solid fa-shield-halved"></i><span
+                            data-i18n="entry.secure_family_access">Secure family access</span></div>
+                    <div class="entry-float entry-float--bottom"><i class="fa-solid fa-circle-check"></i><span><b
+                                data-i18n="entry.every_achievement">Every achievement matters.</b><small
+                                data-i18n="entry.stay_connected">Stay connected to progress.</small></span></div>
+                </div>
+            </section>
+
+            <section class="entry-access" aria-labelledby="accessHeading">
+                <div class="entry-access__heading">
+                    <span class="entry-access__icon" aria-hidden="true"><i class="fa-solid fa-key"></i></span>
+                    <div>
+                        <p class="entry-section-label" data-i18n="entry.access_label">REPORT ACCESS</p>
+                        <h2 id="accessHeading" data-i18n="entry.access_heading">How would you like to continue?</h2>
+                        <p data-i18n="entry.access_subtitle">Choose one of the secure access methods.</p>
+                    </div>
+                </div>
+
+                <div class="entry-methods">
+                    <button class="entry-method" id="scanMethod" type="button">
+                        <span class="entry-method__icon"><i class="fa-solid fa-camera" aria-hidden="true"></i></span>
+                        <span><b data-i18n="entry.scan_title">Scan QR code</b><small
+                                data-i18n="entry.scan_description">Use your phone or computer camera</small></span>
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+
+                    <label class="entry-method entry-method--upload" for="qrFile">
+                        <span class="entry-method__icon"><i class="fa-solid fa-cloud-arrow-up"
+                                aria-hidden="true"></i></span>
+                        <span><b data-i18n="entry.upload_title">Upload QR image</b><small
+                                data-i18n="entry.upload_description">Select a photo or screenshot of the QR
+                                code</small></span>
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    </label>
+
+                    <div class="entry-method entry-method--paste">
+                        <span class="entry-method__icon"><i class="fa-solid fa-link" aria-hidden="true"></i></span>
+                        <span class="entry-method__paste">
+                            <b data-i18n="entry.paste_title">Paste report link or token</b>
+                            <small data-i18n="entry.paste_description">Enter the link shared by the school</small>
+                            <span class="entry-link-entry">
+                                <input id="linkInput" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+                                    data-i18n-placeholder="entry.link_placeholder"
+                                    data-i18n-aria-label="entry.link_aria" placeholder="Paste your secure link or token"
+                                    aria-label="Report link or access token">
+                                <button id="continueButton" type="button"><span
+                                        data-i18n="entry.continue">Continue</span> <i class="fa-solid fa-arrow-right"
+                                        aria-hidden="true"></i></button>
+                            </span>
+                        </span>
+                    </div>
+                </div>
+
+                <input id="qrFile" type="file" accept="image/*" hidden data-i18n-aria-label="entry.upload_aria">
+                <p class="entry-status" id="statusMessage" role="status" aria-live="polite"
+                    data-i18n="entry.status.ready">Your report access details are only used to open the corresponding
+                    secure report.</p>
+            </section>
+
+            <section class="entry-support">
+                <div>
+                    <p class="entry-section-label" data-i18n="entry.support_label">NEED ASSISTANCE?</p>
+                    <h2 data-i18n="entry.support_title">We're here to help.</h2>
+                    <p data-i18n="entry.support_description">If you cannot find your QR code or access link, contact the
+                        school for assistance.</p>
+                </div>
+                <a href="tel:+250788534320"><span data-i18n="entry.contact_school">Contact the school</span> <i
+                        class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </section>
+        </main>
+
+        <footer class="elf-footer"><span data-i18n="shell.footer"></span></footer>
+    </div>
+
+    <dialog class="entry-scanner" id="accessDialog" aria-labelledby="scannerTitle">
+        <div class="entry-scanner__head">
+            <div>
+                <p class="entry-section-label" data-i18n="entry.dialog_brand">ECOLE LA FONTAINE</p>
+                <h2 id="scannerTitle" data-i18n="entry.scanner_title">Scan your report QR code</h2>
+            </div>
+            <button id="closeDialog" type="button" data-i18n-aria-label="entry.close_scanner"
+                aria-label="Close scanner"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div>
+        <p class="entry-scanner__intro" data-i18n="entry.scanner_intro">Allow camera access, then hold the QR code
+            inside the frame. You can also upload an image or paste the link on the main page.</p>
+        <div class="entry-camera" id="scannerFrame">
+            <div class="entry-camera__placeholder" id="scannerPlaceholder">
+                <i class="fa-solid fa-qrcode" aria-hidden="true"></i>
+                <b data-i18n="entry.camera_ready">Camera is ready</b>
+                <small data-i18n="entry.camera_start_hint">Press Start camera to begin scanning.</small>
+            </div>
+            <video id="cameraVideo" playsinline muted></video>
+            <div class="entry-camera__corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <p class="entry-status" id="scannerStatus" role="status" aria-live="polite"
+            data-i18n="entry.status.camera_idle">Camera is not active.</p>
+        <button class="entry-primary entry-primary--modal" id="startCamera" type="button"><i class="fa-solid fa-camera"
+                aria-hidden="true"></i><span data-i18n="entry.start_camera">Start camera</span></button>
+    </dialog>
+
+    <script src="config.js"></script>
+    <script src="js/data/contract.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/data/client.js"></script>
+    <script src="js/data/provider-live.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/page.js"></script>
+    <script src="entry.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,676 @@
+/* ═══════════════════════════════════════════════════════════════════
+   ELF — shared/css/pages.css
+   The "passport" look shared by every Parent Portal page.
+
+   LOAD ORDER   tokens.css → base.css → components.css → layout.css
+                → pages.css
+
+   DESIGN IDEA
+   A school passport / engraved certificate, not an app card.
+   - Ivory paper in light mode, deep navy in dark mode.
+   - Navy carries the text, gold appears only as fine hairlines, the
+     seal and small accents, red is reserved for the one primary action.
+   - A serif for names and headings, spaced small capitals for labels,
+     a monospace line for codes. Square-ish corners, double hairlines,
+     an engraved inner frame with gold corner marks.
+   - One slow gold scan line when a card appears, nothing else moves.
+     Everything animated is switched off for reduced-motion visitors.
+
+   RULES
+   Colours, sizes, spacing, radius and shadows come from tokens.css.
+   The only values defined here are the serif font stack and the page
+   paper/surface choices, below. No inline styles are needed.
+
+   CLASSES
+   .lp-page        <body> of a page that uses this look
+   .pp             a passport card        (.pp--state for state screens)
+   .pp-frame .pp-scan .pp-crest .pp-seal .pp-school .pp-motto
+   .pp-eyebrow .pp-rule .pp-body .pp-name .pp-badge .pp-list .pp-row
+   .pp-label .pp-value .pp-actions .pp-cta .pp-note .pp-mrz
+   .pp-emblem .pp-title .pp-text .pp-contact .pp-link
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+    /* No webfont: these serifs ship with iOS, macOS, Windows and Android,
+       so nothing is downloaded and the page paints at once. */
+    --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+        "Noto Serif", Georgia, "Times New Roman", serif;
+    --pp-radius: var(--r-sm);
+    --pp-gap: var(--sp-6);
+}
+
+/* Paper and card surface per theme (existing brand tokens only). */
+:root,
+[data-theme="light"] {
+    --lp-paper: var(--elf-gold-tint);
+    --pp-surface: var(--elf-white);
+}
+
+[data-theme="dark"] {
+    --lp-paper: var(--bg-page);
+    --pp-surface: var(--bg-surface);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   1. PAGE BACKDROP
+   Warm paper (or deep navy), a soft gold glow behind the card, and a
+   very fine engraved hatch that fades out towards the bottom.
+   ═══════════════════════════════════════════════════════════════════ */
+
+.lp-page {
+    background-color: var(--lp-paper);
+    background-image: radial-gradient(75% 420px at 50% -60px, var(--gold-soft), transparent 72%);
+    background-repeat: no-repeat;
+}
+
+.lp-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(135deg, transparent 0 13px, var(--bd-subtle) 13px 14px);
+    opacity: 0.55;
+    -webkit-mask-image: linear-gradient(180deg, #000 0, transparent 62%);
+    mask-image: linear-gradient(180deg, #000 0, transparent 62%);
+}
+
+.lp-page .elf-app {
+    position: relative;
+    z-index: 1;
+}
+
+.lp-page .elf-topbar {
+    border-bottom-color: var(--bd-gold);
+}
+
+.lp-page .elf-footer {
+    background: transparent;
+    border-top: 1px solid var(--bd-gold);
+    letter-spacing: 0.04em;
+}
+
+/* On phones the crest in the card already carries the name, so the top
+   bar keeps the logo only instead of a truncated "Eco…". */
+@media (max-width: 559.98px) {
+
+    .lp-page .elf-topbar__title,
+    .lp-page .elf-topbar__sub {
+        display: none;
+    }
+}
+
+.lp-page .elf-app__main {
+    outline: none;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   2. THE CARD
+   ═══════════════════════════════════════════════════════════════════ */
+
+.pp {
+    position: relative;
+    max-width: 30rem;
+    margin: var(--sp-3) auto 0;
+    background: var(--pp-surface);
+    border: 1px solid var(--bd-base);
+    border-radius: var(--pp-radius);
+    box-shadow: var(--elev-3);
+    overflow: hidden;
+    animation: pp-rise 560ms var(--ease-out) both;
+}
+
+@media (min-width: 640px) {
+    .pp {
+        margin-top: var(--sp-7);
+    }
+}
+
+[data-theme="dark"] .pp {
+    border-color: var(--bd-gold);
+}
+
+/* Engraved inner frame with gold corner marks. */
+.pp-frame {
+    position: absolute;
+    inset: 7px;
+    z-index: 2;
+    pointer-events: none;
+    border: 1px solid var(--bd-gold);
+    border-radius: 2px;
+    background:
+        linear-gradient(var(--gold), var(--gold)) top left / 16px 2px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) top left / 2px 16px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) top right / 16px 2px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) top right / 2px 16px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) bottom left / 16px 2px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) bottom left / 2px 16px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) bottom right / 16px 2px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) bottom right / 2px 16px no-repeat;
+    background-origin: border-box;
+}
+
+/* The slow gold scan line: once, when the card appears. */
+.pp-scan {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 3;
+    height: 2px;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(90deg, transparent 0%, var(--gold) 50%, transparent 100%);
+    box-shadow: 0 0 14px 1px var(--gold);
+    animation: pp-scan 1500ms cubic-bezier(0.45, 0, 0.25, 1) 220ms 1 both;
+}
+
+@keyframes pp-rise {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes pp-scan {
+    0% {
+        top: 0;
+        opacity: 0;
+    }
+
+    12% {
+        opacity: 0.95;
+    }
+
+    88% {
+        opacity: 0.95;
+    }
+
+    100% {
+        top: calc(100% - 2px);
+        opacity: 0;
+    }
+}
+
+@keyframes pp-fade {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pp-scan {
+        display: none;
+    }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   3. CREST
+   ═══════════════════════════════════════════════════════════════════ */
+
+.pp-crest {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-8) var(--sp-6) var(--sp-5);
+    text-align: center;
+}
+
+.pp-seal {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: var(--sp-2);
+    border-radius: var(--r-full);
+    background: var(--pp-surface);
+    border: 1px solid var(--gold);
+    box-shadow: 0 0 0 4px var(--pp-surface), 0 0 0 5px var(--bd-gold);
+    overflow: hidden;
+}
+
+.pp-seal__mono {
+    font-family: var(--font-serif);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding-left: 0.08em;
+    color: var(--gold-ink);
+}
+
+.pp-seal img {
+    position: absolute;
+    inset: 3px;
+    width: calc(100% - 6px);
+    height: calc(100% - 6px);
+    object-fit: contain;
+    border-radius: var(--r-full);
+    background: var(--pp-surface);
+}
+
+.pp-school {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    padding-left: 0.3em;
+    text-transform: uppercase;
+    color: var(--fg-strong);
+    line-height: 1.3;
+}
+
+.pp-motto {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.9375rem;
+    color: var(--gold-ink);
+    letter-spacing: 0.02em;
+}
+
+.pp-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    width: 100%;
+    max-width: 17rem;
+    margin: var(--sp-3) 0 0;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+}
+
+.pp-eyebrow::before,
+.pp-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--bd-gold);
+}
+
+/* Double hairline: a thin rule, a gap, a thin rule. */
+.pp-rule {
+    height: 4px;
+    margin: 0 var(--sp-6);
+    border-block: 1px solid var(--bd-gold);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   4. IDENTITY
+   ═══════════════════════════════════════════════════════════════════ */
+
+.pp-body {
+    padding: var(--sp-6) var(--sp-6) var(--sp-2);
+}
+
+.pp-kicker {
+    margin: 0;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+}
+
+.pp-name {
+    margin: var(--sp-2) 0 var(--sp-4);
+    font-family: var(--font-serif);
+    font-size: clamp(1.625rem, 1.15rem + 2.2vw, 2.125rem);
+    font-weight: 600;
+    line-height: 1.14;
+    letter-spacing: -0.01em;
+    color: var(--fg-strong);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+
+.pp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: 3px var(--sp-3) 3px var(--sp-2);
+    border: 1px solid var(--bd-gold);
+    border-radius: 2px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    line-height: 1.5;
+}
+
+.pp-badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: var(--r-full);
+    background: var(--pp-dot, var(--gold-strong));
+}
+
+.pp-badge--active {
+    --pp-dot: var(--ok);
+}
+
+.pp-badge--graduated {
+    --pp-dot: var(--info);
+}
+
+.pp-badge--inactive {
+    --pp-dot: var(--fg-soft);
+}
+
+.pp-list {
+    margin: var(--sp-5) 0 0;
+    padding: 0;
+    border-top: 1px solid var(--bd-subtle);
+}
+
+.pp-row {
+    display: grid;
+    grid-template-columns: minmax(6.25rem, 34%) minmax(0, 1fr);
+    column-gap: var(--sp-4);
+    align-items: baseline;
+    padding: var(--sp-3) 0;
+    border-bottom: 1px solid var(--bd-subtle);
+    animation: pp-fade 460ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 55ms + 380ms);
+}
+
+.pp-label {
+    margin: 0;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    overflow-wrap: anywhere;
+}
+
+.pp-value {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--fg-strong);
+    overflow-wrap: anywhere;
+}
+
+.pp-value--mono {
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    letter-spacing: 0.08em;
+}
+
+.pp-value--muted {
+    font-weight: 400;
+    color: var(--fg-muted);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   5. ACTIONS
+   ═══════════════════════════════════════════════════════════════════ */
+
+.pp-actions {
+    padding: var(--sp-5) var(--sp-6) var(--sp-5);
+}
+
+.pp-cta {
+    gap: var(--sp-3);
+    letter-spacing: 0.03em;
+    border-radius: var(--pp-radius);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), var(--elev-2);
+}
+
+.pp-cta svg {
+    transition: transform var(--dur-2) var(--ease-out);
+}
+
+.pp-cta:hover svg {
+    transform: translateX(4px);
+}
+
+.pp-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-2);
+    margin: var(--sp-4) 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--fg-muted);
+    text-align: center;
+}
+
+.pp-note svg {
+    flex: 0 0 auto;
+    color: var(--gold-ink);
+}
+
+/* A decorative machine-readable line, like the foot of a passport page.
+   Built only from the student code already shown above it. */
+.pp-mrz {
+    margin: 0;
+    padding: var(--sp-3) var(--sp-6) var(--sp-5);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    color: var(--fg-soft);
+    user-select: none;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   6. STATE SCREENS (paused, not found, locked, inactive, offline…)
+   ═══════════════════════════════════════════════════════════════════ */
+
+.pp--state .pp-body {
+    padding-top: var(--sp-7);
+    text-align: center;
+}
+
+.pp-emblem {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    margin: 0 auto var(--sp-6);
+    border-radius: var(--r-full);
+    border: 1px solid var(--gold);
+    color: var(--gold-ink);
+    box-shadow: 0 0 0 6px var(--pp-surface), 0 0 0 7px var(--bd-gold);
+    animation: pp-fade 520ms var(--ease-out) 260ms both;
+}
+
+.pp-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.4rem, 1.1rem + 1.4vw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    color: var(--fg-strong);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+
+.pp-text {
+    max-width: 36ch;
+    margin: var(--sp-3) auto 0;
+    font-size: 0.9688rem;
+    line-height: 1.65;
+    color: var(--fg-muted);
+    overflow-wrap: anywhere;
+}
+
+.pp--state .pp-actions {
+    padding-top: var(--sp-6);
+}
+
+.pp-sub {
+    margin: var(--sp-5) auto 0;
+    padding: var(--sp-3) var(--sp-4);
+    max-width: 22rem;
+    border: 1px solid var(--bd-subtle);
+    border-radius: 2px;
+    text-align: left;
+}
+
+.pp-sub .pp-row {
+    padding: var(--sp-2) 0;
+    border-bottom: 0;
+    animation: none;
+}
+
+.pp-contact {
+    margin: 0 var(--sp-6) var(--sp-6);
+    padding-top: var(--sp-3);
+    border-top: 1px solid var(--bd-subtle);
+    display: grid;
+    gap: 0;
+}
+
+.pp-link {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    min-height: var(--tap-min);
+    color: var(--fg-base);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.pp-link svg {
+    flex: 0 0 auto;
+    color: var(--gold-ink);
+}
+
+.pp-link:hover {
+    color: var(--fg-strong);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 0.25em;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   7. LOADING (skeleton in the card's own shape)
+   ═══════════════════════════════════════════════════════════════════ */
+
+.pp--skeleton {
+    animation: none;
+}
+
+.pp--skeleton .pp-crest {
+    gap: var(--sp-3);
+}
+
+.pp--skeleton .pp-seal {
+    border-color: var(--bd-subtle);
+    box-shadow: 0 0 0 4px var(--pp-surface), 0 0 0 5px var(--bd-subtle);
+}
+
+.pp--skeleton .pp-frame {
+    opacity: 0.35;
+}
+
+.pp-skel-line {
+    height: 0.8rem;
+    margin-block: 0.35rem;
+}
+
+.pp-skel-name {
+    height: 2rem;
+    margin: var(--sp-3) 0 var(--sp-4);
+}
+
+.pp-skel-row {
+    display: grid;
+    grid-template-columns: minmax(6.25rem, 34%) 1fr;
+    column-gap: var(--sp-4);
+    padding: var(--sp-3) 0;
+    border-bottom: 1px solid var(--bd-subtle);
+}
+
+.pp-skel-btn {
+    height: 3.25rem;
+    border-radius: var(--pp-radius);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   8. SMALL SCREENS, PRINT
+   ═══════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 380px) {
+    .pp-crest {
+        padding-inline: var(--sp-4);
+    }
+
+    .pp-school {
+        letter-spacing: 0.2em;
+        padding-left: 0.2em;
+    }
+
+    .pp-body,
+    .pp-actions {
+        padding-inline: var(--sp-5);
+    }
+
+    .pp-rule,
+    .pp-contact {
+        margin-inline: var(--sp-5);
+    }
+
+    .pp-row {
+        grid-template-columns: minmax(5.25rem, 32%) minmax(0, 1fr);
+        column-gap: var(--sp-3);
+    }
+}
+
+@media print {
+
+    .lp-page::before,
+    .pp-scan,
+    .pp-frame {
+        display: none;
+    }
+
+    .pp {
+        box-shadow: none;
+        animation: none;
+        border-color: #000;
+    }
+
+    .pp-actions,
+    .pp-contact,
+    .pp-mrz {
+        display: none;
+    }
+}

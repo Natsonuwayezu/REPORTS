@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>Enter PIN · ECOLE LA FONTAINE</title>
+
+    <link rel="stylesheet" href="../shared/css/tokens.css">
+    <link rel="stylesheet" href="../shared/css/base.css">
+    <link rel="stylesheet" href="../shared/css/components.css">
+    <link rel="stylesheet" href="../shared/css/layout.css">
+    <link rel="stylesheet" href="../shared/css/pages.css">
+
+    <style>
+        /* ── PIN SPECIFIC STYLES ── */
+        .pin-container {
+            display: flex;
+            gap: var(--sp-2);
+            justify-content: center;
+            flex-wrap: nowrap;
+            transition: transform var(--dur-3) var(--ease-out);
+            margin: var(--sp-5) 0;
+        }
+
+        .pin-box {
+            position: relative;
+            width: clamp(40px, 11vw, 50px);
+            height: clamp(50px, 13.5vw, 60px);
+            font-size: clamp(1.125rem, 4.5vw, 1.5rem);
+            font-family: var(--font-mono);
+            font-weight: var(--fw-bold);
+            text-align: center;
+            border: 1.5px solid var(--bd-base);
+            border-radius: var(--r-md);
+            background: var(--bg-surface);
+            color: var(--fg-strong);
+            padding: 0;
+            transition: all var(--dur-1) var(--ease-out);
+            -webkit-text-security: none;
+        }
+
+        .pin-box:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: var(--shadow-focus);
+        }
+
+        .pin-box[data-filled="true"] {
+            border-color: var(--bd-strong);
+            background: var(--bg-surface-alt);
+        }
+
+        .pin-box[data-masked="true"] {
+            -webkit-text-security: disc;
+        }
+
+        /* ── ANIMATIONS ── */
+        .pin-container[data-state="verifying"] .pin-box {
+            border-color: var(--gold);
+            background: var(--gold-soft);
+        }
+
+        .pin-container[data-state="verifying"] .pin-box:nth-child(1) {
+            animation: pin-wave 0.6s var(--ease-out) 0s both;
+        }
+
+        .pin-container[data-state="verifying"] .pin-box:nth-child(2) {
+            animation: pin-wave 0.6s var(--ease-out) 0.08s both;
+        }
+
+        .pin-container[data-state="verifying"] .pin-box:nth-child(3) {
+            animation: pin-wave 0.6s var(--ease-out) 0.16s both;
+        }
+
+        .pin-container[data-state="verifying"] .pin-box:nth-child(4) {
+            animation: pin-wave 0.6s var(--ease-out) 0.24s both;
+        }
+
+        .pin-container[data-state="verifying"] .pin-box:nth-child(5) {
+            animation: pin-wave 0.6s var(--ease-out) 0.32s both;
+        }
+
+        .pin-container[data-state="verifying"] .pin-box:nth-child(6) {
+            animation: pin-wave 0.6s var(--ease-out) 0.40s both;
+        }
+
+        @keyframes pin-wave {
+            0% {
+                transform: translateY(0) scale(1);
+            }
+
+            35% {
+                transform: translateY(-6px) scale(1.08);
+            }
+
+            100% {
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .pin-container[data-state="success"] .pin-box {
+            border-color: var(--ok);
+            background: var(--ok-soft);
+            color: var(--ok-fg);
+            animation: pin-success-pop 0.35s var(--ease-out) both;
+        }
+
+        .pin-container[data-state="success"] .pin-box:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .pin-container[data-state="success"] .pin-box:nth-child(2) {
+            animation-delay: 0.05s;
+        }
+
+        .pin-container[data-state="success"] .pin-box:nth-child(3) {
+            animation-delay: 0.10s;
+        }
+
+        .pin-container[data-state="success"] .pin-box:nth-child(4) {
+            animation-delay: 0.15s;
+        }
+
+        .pin-container[data-state="success"] .pin-box:nth-child(5) {
+            animation-delay: 0.20s;
+        }
+
+        .pin-container[data-state="success"] .pin-box:nth-child(6) {
+            animation-delay: 0.25s;
+        }
+
+        @keyframes pin-success-pop {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .pin-container[data-state="error"] .pin-box {
+            border-color: var(--err);
+            background: var(--err-soft);
+        }
+
+        .pin-container[data-state="error"] {
+            animation: pin-shake 0.4s var(--ease-out);
+        }
+
+        @keyframes pin-shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20% {
+                transform: translateX(-8px);
+            }
+
+            40% {
+                transform: translateX(8px);
+            }
+
+            60% {
+                transform: translateX(-5px);
+            }
+
+            80% {
+                transform: translateX(5px);
+            }
+        }
+
+        .pin-error {
+            display: none;
+            background: var(--err-soft);
+            color: var(--err-fg);
+            padding: var(--sp-3) var(--sp-4);
+            border-radius: var(--r-md);
+            font-size: var(--fs-sm);
+            text-align: center;
+            margin-bottom: var(--sp-4);
+        }
+
+        .pin-error[data-visible="true"] {
+            display: block;
+        }
+
+        /* Dev Panel */
+        .dev-panel {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            align-items: flex-end;
+        }
+
+        body[data-dev="1"] .dev-panel {
+            display: flex;
+        }
+
+        .dev-panel__toggle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #333;
+            color: #fff;
+            border: 2px solid #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .dev-panel__menu {
+            display: none;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            flex-direction: column;
+            gap: 6px;
+            color: #333;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        .dev-panel[data-open="true"] .dev-panel__menu {
+            display: flex;
+        }
+
+        .dev-panel button {
+            padding: 8px 12px;
+            text-align: left;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: monospace;
+        }
+
+        .dev-panel button:hover {
+            background: #ddd;
+        }
+    </style>
+</head>
+
+<body class="elf-page lp-page" data-page="pin">
+
+    <div class="elf-app elf-app--parent">
+        <div data-elf-topbar data-subtitle="pin.page_title" data-back="index.html" data-help="help.html"></div>
+
+        <main id="main" class="elf-app__main">
+            <!-- JS injects the card -->
+        </main>
+    </div>
+
+    <!-- Container for the Dev Panel -->
+    <div id="dev-container"></div>
+
+    <script src="config.js"></script>
+    <script src="js/data/contract.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/data/client.js"></script>
+    <script src="js/data/provider-live.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/page.js"></script>
+
+    <script>
+        // 1. Setup Dev Panel IMMEDIATELY (outside of ElfPage.start)
+        var devContainer = document.getElementById('dev-container');
+        if (new URLSearchParams(location.search).get('dev') === '1') {
+            document.body.dataset.dev = '1';
+            var dev = document.createElement('div');
+            dev.className = 'dev-panel';
+            dev.innerHTML = `
+            <div class="dev-panel__menu">
+                <strong>Preview States</strong>
+                <button data-state="reset">Reset Form</button>
+                <button data-state="verify">Play Verify Wave</button>
+                <button data-state="success">Play Success</button>
+                <button data-state="error">Play Error (Shake)</button>
+                <button data-state="locked">Show Lockout Screen</button>
+            </div>
+            <div class="dev-panel__toggle">🛠</div>
+        `;
+            devContainer.appendChild(dev);
+
+            dev.querySelector('.dev-panel__toggle').onclick = function () {
+                dev.dataset.open = dev.dataset.open === 'true' ? 'false' : 'true';
+            };
+        }
+
+        // 2. Start the App
+        ElfPage.start(function (app, Page) {
+
+            var main = document.getElementById('main');
+            var nextPage = new URLSearchParams(location.search).get('next') || 'select';
+            var attemptsLeft = 3;
+            var hideTimers = new Map();
+
+            function getPin() {
+                var boxes = document.querySelectorAll('.pin-box');
+                var val = '';
+                boxes.forEach(function (b) { val += b.value; });
+                return val;
+            }
+
+            function renderCard() {
+                var frame = Page.frame();
+                var crest = Page.crest();
+
+                var identity = Page.h('div', { cls: 'pp-body', style: 'text-align:center' }, [
+                    Page.h('p', { cls: 'pp-kicker', text: ElfI18n.t('pin.title', 'Enter your PIN') }),
+                    Page.h('p', { cls: 'pp-text', style: 'margin-top:var(--sp-2)', text: ElfI18n.t('pin.intro', 'This student\'s records are protected. Enter the 6-digit PIN to continue.') })
+                ]);
+
+                var boxes = Page.h('div', { cls: 'pin-container', id: 'pin-container' });
+                for (var i = 0; i < 6; i++) {
+                    var input = Page.h('input', {
+                        type: 'text',
+                        inputmode: 'numeric',
+                        maxlength: '1',
+                        'aria-label': 'PIN digit ' + (i + 1),
+                        cls: 'pin-box',
+                        'data-index': i
+                    });
+                    boxes.appendChild(input);
+                }
+
+                var errorBanner = Page.h('div', { cls: 'pin-error', id: 'pin-error' });
+
+                var form = Page.h('form', { id: 'pin-form', novalidate: true }, [
+                    boxes,
+                    errorBanner,
+                    Page.h('button', { type: 'submit', cls: 'elf-btn elf-btn--primary elf-btn--lg elf-btn--full pp-cta', id: 'pin-submit', disabled: true }, [
+                        Page.h('span', { text: ElfI18n.t('common.continue', 'Continue') }),
+                        Page.icon('arrow', 18)
+                    ])
+                ]);
+
+                form.onsubmit = function (e) {
+                    e.preventDefault();
+                    submitPin();
+                };
+
+                var links = Page.h('div', { style: 'text-align:center; margin-top:var(--sp-5); font-size:var(--fs-sm)' }, [
+                    Page.h('a', { href: Page.url('help'), text: ElfI18n.t('pin.forgot', 'Forgot or lost your PIN?'), style: 'color:var(--fg-muted); text-decoration:none;' })
+                ]);
+
+                var actions = Page.h('div', { cls: 'pp-actions' }, [form, links]);
+
+                var card = Page.h('section', { cls: 'pp', 'aria-labelledby': 'pin-title' },
+                    frame.concat([
+                        crest,
+                        Page.h('div', { cls: 'pp-rule' }),
+                        identity,
+                        actions
+                    ])
+                );
+
+                Page.mount(main, card);
+                setupPinInputs();
+            }
+
+            function setupPinInputs() {
+                var boxes = document.querySelectorAll('.pin-box');
+                var submitBtn = document.getElementById('pin-submit');
+
+                function checkValid() {
+                    submitBtn.disabled = getPin().length !== 6 || document.getElementById('pin-container').dataset.state === 'loading';
+                }
+
+                function maskDigit(box) {
+                    var t = hideTimers.get(box);
+                    if (t) clearTimeout(t);
+                    hideTimers.delete(box);
+                    if (!box.value) {
+                        box.dataset.masked = 'false';
+                        box.dataset.filled = 'false';
+                        return;
+                    }
+                    box.type = 'password';
+                    box.dataset.masked = 'true';
+                    box.dataset.filled = 'true';
+                }
+
+                function revealDigit(box) {
+                    if (!box.value) return;
+                    var t = hideTimers.get(box);
+                    if (t) clearTimeout(t);
+                    box.type = 'text';
+                    box.dataset.masked = 'false';
+                    box.dataset.filled = 'true';
+                    hideTimers.set(box, setTimeout(function () { maskDigit(box); }, 1000));
+                }
+
+                boxes.forEach(function (box, idx) {
+                    box.addEventListener('input', function () {
+                        var v = this.value.replace(/\D/g, '');
+                        this.value = v.slice(-1);
+                        if (this.value) {
+                            revealDigit(this);
+                            if (idx < 5) boxes[idx + 1].focus();
+                        } else {
+                            maskDigit(this);
+                        }
+                        document.getElementById('pin-error').dataset.visible = 'false';
+                        checkValid();
+                    });
+
+                    box.addEventListener('keydown', function (e) {
+                        if (e.key === 'Backspace' && !this.value && idx > 0) {
+                            boxes[idx - 1].focus();
+                            boxes[idx - 1].value = '';
+                            maskDigit(boxes[idx - 1]);
+                            checkValid();
+                        }
+                    });
+
+                    box.addEventListener('paste', function (e) {
+                        e.preventDefault();
+                        var text = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+                        if (text.length > 0) {
+                            for (var i = 0; i < 6; i++) {
+                                if (i < text.length) {
+                                    boxes[i].value = text[i];
+                                    boxes[i].type = 'password';
+                                    boxes[i].dataset.masked = 'true';
+                                    boxes[i].dataset.filled = 'true';
+                                }
+                            }
+                            var nextEmpty = Array.from(boxes).findIndex(function (b) { return !b.value; });
+                            if (nextEmpty > -1) boxes[nextEmpty].focus();
+                            else boxes[5].focus();
+                            checkValid();
+                        }
+                    });
+                });
+
+                boxes[0].focus();
+            }
+
+            function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+            function submitPin() {
+                var pin = getPin();
+                if (pin.length !== 6) return;
+
+                var container = document.getElementById('pin-container');
+                var boxes = document.querySelectorAll('.pin-box');
+                var btn = document.getElementById('pin-submit');
+                var errorEl = document.getElementById('pin-error');
+
+                btn.disabled = true;
+                errorEl.dataset.visible = 'false';
+
+                container.dataset.state = 'verifying';
+
+                app.data.verifyPin(pin).then(async function (res) {
+
+                    await sleep(1100);
+                    container.dataset.state = 'loading';
+
+                    if (res.state === 'ok' || res.state === 'no_pin') {
+                        container.dataset.state = 'success';
+                        boxes.forEach(function (b) { b.type = 'text'; b.value = '✓'; b.dataset.masked = 'false'; });
+
+                        await sleep(600);
+                        location.replace(Page.url(nextPage));
+                        return;
+                    }
+
+                    if (res.state === 'pin_locked') {
+                        Page.mount(main, Page.stateScreen('locked', {
+                            message: ElfI18n.t('pin.locked_body', 'For your security, this PIN is locked for 15 minutes. Please try again later or contact the school office.')
+                        }));
+                        return;
+                    }
+
+                    if (res.state === 'pin_wrong') {
+                        attemptsLeft = res.attempts_left !== undefined ? res.attempts_left : (attemptsLeft - 1);
+
+                        container.dataset.state = 'error';
+                        await sleep(400);
+
+                        container.dataset.state = '';
+                        boxes.forEach(function (b) { b.value = ''; b.type = 'text'; b.dataset.filled = 'false'; b.dataset.masked = 'false'; });
+                        boxes[0].focus();
+
+                        var msg = attemptsLeft === 1 ? ElfI18n.t('pin.wrong.one', 'Wrong PIN. 1 attempt left.') : ElfI18n.t('pin.wrong.other', 'Wrong PIN. ' + attemptsLeft + ' attempts left.');
+                        errorEl.textContent = msg;
+                        errorEl.dataset.visible = 'true';
+
+                        btn.disabled = true;
+                        return;
+                    }
+
+                    var c = Page.classify(res);
+                    Page.mount(main, Page.stateScreen(c.state || 'server_error'));
+                });
+            }
+
+            ElfI18n.onChange(function () {
+                renderCard();
+            });
+
+            renderCard();
+
+            // 3. Attach Dev Panel Button Listeners
+            if (new URLSearchParams(location.search).get('dev') === '1') {
+                document.querySelectorAll('.dev-panel button[data-state]').forEach(function (btn) {
+                    btn.onclick = async function () {
+                        var state = btn.dataset.state;
+                        var container = document.getElementById('pin-container');
+                        var boxes = document.querySelectorAll('.pin-box');
+
+                        if (state === 'reset') {
+                            renderCard();
+                        } else if (state === 'verify') {
+                            container.dataset.state = 'verifying';
+                            setTimeout(function () { container.dataset.state = ''; }, 1500);
+                        } else if (state === 'success') {
+                            container.dataset.state = 'success';
+                            boxes.forEach(function (b) { b.type = 'text'; b.value = '✓'; b.dataset.masked = 'false'; });
+                        } else if (state === 'error') {
+                            container.dataset.state = 'error';
+                            setTimeout(function () { container.dataset.state = ''; }, 1000);
+                        } else if (state === 'locked') {
+                            Page.mount(main, Page.stateScreen('locked', {
+                                message: ElfI18n.t('pin.locked_body', 'For your security, this PIN is locked for 15 minutes. Please try again later or contact the school office.')
+                            }));
+                        }
+                    };
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

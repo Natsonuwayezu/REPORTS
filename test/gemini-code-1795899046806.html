@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Portal — ECOLE LA FONTAINE</title>
+    <style>
+        :root {
+            --bg: #f6f7fb;
+            --surface: #ffffff;
+            --surface-alt: #eef2f7;
+            --ink: #141b29;
+            --muted: #526074;
+            --border: #d8e0ea;
+            --navy: #122647;
+            --navy-deep: #0b182e;
+            --red: #9e1b24;
+            --red-hover: #7f141c;
+            --gold: #c9982c;
+            --paper: #fffdf8;
+            --paper-ink: #1a202c;
+            --paper-muted: #4a5568;
+            --paper-border: #cbd5e1;
+            --paper-head: #f1f5f9;
+            --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+        }
+
+        html[data-theme="dark"] {
+            --bg: #0c1320;
+            --surface: #141e30;
+            --surface-alt: #1b283f;
+            --ink: #f1f5f9;
+            --muted: #9fb0c7;
+            --border: #263650;
+            --navy: #1a335c;
+            --navy-deep: #09101d;
+            --red: #b9232d;
+            --red-hover: #971a22;
+            --gold: #d8a838;
+            --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            line-height: 1.5;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            background: var(--navy);
+            color: #ffffff;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            z-index: 100;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .skip-link:focus {
+            left: 12px;
+            top: 12px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* 1. Header */
+        .site-header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .topbar {
+            min-height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 10px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            min-width: 0;
+        }
+
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--navy);
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 0.95rem;
+            letter-spacing: 0.04em;
+            flex-shrink: 0;
+        }
+
+        .brand-name {
+            display: block;
+            font-weight: 800;
+            font-size: 0.98rem;
+            letter-spacing: 0.03em;
+            color: var(--ink);
+        }
+
+        .brand-motto {
+            display: block;
+            font-size: 0.82rem;
+            font-style: italic;
+            color: var(--muted);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lang-group {
+            display: inline-flex;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface-alt);
+            padding: 2px;
+        }
+
+        .lang-btn {
+            border: 0;
+            background: transparent;
+            color: var(--ink);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 6px 9px;
+            min-height: 36px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .lang-btn[aria-pressed="true"] {
+            background: var(--navy);
+            color: #ffffff;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .icon-btn:hover {
+            background: var(--surface-alt);
+        }
+
+        /* Main */
+        main {
+            flex: 1;
+            padding: 24px 0 40px;
+        }
+
+        /* 2. Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+            color: #ffffff;
+            border-radius: var(--radius-lg);
+            padding: 28px 22px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: var(--shadow);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: #f3d078;
+            margin: 0 0 8px;
+        }
+
+        .hero h1 {
+            margin: 0 0 10px;
+            font-size: clamp(1.6rem, 4vw, 2.2rem);
+            line-height: 1.18;
+        }
+
+        .hero-lead {
+            margin: 0 0 20px;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.88);
+            max-width: 54ch;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 11px 20px;
+            border-radius: var(--radius-sm);
+            background: var(--red);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.98rem;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .btn-primary:hover {
+            background: var(--red-hover);
+        }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 11px 16px;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.92rem;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .hero-assurance {
+            margin: 16px 0 0;
+            font-size: 0.86rem;
+            color: rgba(255, 255, 255, 0.82);
+        }
+
+        /* 3. Security reassurance strip */
+        .reassurance-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .reassurance-pill {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--gold);
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+        }
+
+        /* Shared section spacing */
+        .section {
+            margin-top: 28px;
+        }
+
+        .section-title {
+            margin: 0 0 12px;
+            font-size: 1.2rem;
+            line-height: 1.25;
+        }
+
+        /* 4. How it works */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .step-badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--red);
+            background: var(--surface-alt);
+            padding: 3px 8px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .card h3 {
+            margin: 0 0 6px;
+            font-size: 1rem;
+        }
+
+        .card p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        /* 5. Report preview */
+        .preview-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .report-sample {
+            background: var(--paper);
+            color: var(--paper-ink);
+            border: 1px solid var(--paper-border);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+        }
+
+        .report-sample-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--red);
+        }
+
+        .report-sample-school {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+        }
+
+        .report-sample-motto {
+            margin: 2px 0 0;
+            font-size: 0.8rem;
+            font-style: italic;
+            color: var(--paper-muted);
+        }
+
+        .report-sample-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: var(--paper-head);
+            border: 1px solid var(--paper-border);
+            white-space: nowrap;
+        }
+
+        .report-sample-banner {
+            margin: 12px 0;
+            padding: 7px 10px;
+            background: var(--red);
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 4px;
+        }
+
+        .report-sample-meta {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4px;
+            margin-bottom: 12px;
+            font-size: 0.84rem;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        .report-sample-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.84rem;
+        }
+
+        .report-sample-table th,
+        .report-sample-table td {
+            border: 1px solid var(--paper-border);
+            padding: 7px 9px;
+            text-align: left;
+        }
+
+        .report-sample-table th {
+            background: var(--paper-head);
+            font-weight: 700;
+        }
+
+        .report-sample-table .num {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .preview-caption {
+            margin: 12px 0 0;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        /* 6. Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        /* 7. Security & privacy */
+        .security-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .security-list {
+            margin: 0;
+            padding-left: 20px;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .security-list li+li {
+            margin-top: 6px;
+        }
+
+        /* 8. Footer */
+        .site-footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 20px 0;
+            margin-top: auto;
+            font-size: 0.86rem;
+            color: var(--muted);
+        }
+
+        .footer-main {
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .footer-sub {
+            margin-top: 6px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 14px;
+        }
+
+        .footer-sub a {
+            text-decoration: underline;
+        }
+
+        @media (min-width: 640px) {
+            .hero {
+                padding: 36px 32px;
+            }
+
+            .reassurance-grid,
+            .steps-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="container topbar">
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true">ELF</span>
+                <span>
+                    <span class="brand-name">ECOLE LA FONTAINE</span>
+                    <span class="brand-motto">We excel</span>
+                </span>
+            </a>
+
+            <div class="header-actions">
+                <div class="lang-group" role="group" aria-label="Language">
+                    <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+                    <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+                    <button type="button" class="lang-btn" data-lang="rw" aria-pressed="false">RW</button>
+                </div>
+
+                <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to dark theme"
+                    aria-pressed="false" title="Toggle theme">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+                    </svg>
+                </button>
+
+                <a class="icon-btn" href="help.html" aria-label="Help" title="Help">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"></path>
+                        <path d="M12 17h.01"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <div class="container">
+            <section class="hero" aria-labelledby="hero-heading">
+                <p class="hero-tag">ECOLE LA FONTAINE · Rubavu, Rwanda</p>
+                <h1 id="hero-heading">Welcome to the Parent Portal</h1>
+                <p class="hero-lead">
+                    Reach your child's academic reports securely and clearly through the personal QR link provided by
+                    the school.
+                </p>
+                <div class="hero-actions">
+                    <a class="btn-primary" href="help.html">Access Student Reports</a>
+                    <a class="btn-ghost" href="#how-it-works">See How It Works</a>
+                </div>
+                <p class="hero-assurance">
+                    Student records are accessed only through a personal school link and are never shown on the public
+                    home page.
+                </p>
+            </section>
+
+            <section class="reassurance-grid" aria-label="Key assurances">
+                <div class="reassurance-pill">Private Student Records</div>
+                <div class="reassurance-pill">Controlled by School QR Links</div>
+                <div class="reassurance-pill">PIN Protection When Enabled</div>
+            </section>
+
+            <section id="how-it-works" class="section" aria-labelledby="how-heading">
+                <h2 id="how-heading" class="section-title">How it works</h2>
+                <div class="steps-grid">
+                    <article class="card">
+                        <span class="step-badge">01</span>
+                        <h3>Open your school QR link</h3>
+                        <p>Scan the QR code in your child's report booklet or open the personal link shared by the
+                            school.</p>
+                    </article>
+                    <article class="card">
+                        <span class="step-badge">02</span>
+                        <h3>Verify with your PIN</h3>
+                        <p>Enter your 6-digit PIN if PIN protection is enabled for your child's record.</p>
+                    </article>
+                    <article class="card">
+                        <span class="step-badge">03</span>
+                        <h3>View academic reports</h3>
+                        <p>Browse available term and annual reports, assessment details, and family records.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section" aria-labelledby="preview-heading">
+                <h2 id="preview-heading" class="section-title">A closer look at your child's progress</h2>
+                <div class="preview-box">
+                    <div class="report-sample" aria-label="Sample report preview">
+                        <div class="report-sample-head">
+                            <div>
+                                <p class="report-sample-school">ECOLE LA FONTAINE</p>
+                                <p class="report-sample-motto">We excel</p>
+                            </div>
+                            <span class="report-sample-tag">Sample Preview</span>
+                        </div>
+
+                        <div class="report-sample-banner">Rapport Scolaire</div>
+
+                        <div class="report-sample-meta">
+                            <div><strong>Nom de l'élève :</strong> ........................................</div>
+                            <div><strong>Classe :</strong> ........................................</div>
+                            <div><strong>Année scolaire :</strong> ........................................</div>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table class="report-sample-table">
+                                <thead>
+                                    <tr>
+                                        <th>Matières</th>
+                                        <th class="num">1er Trimestre</th>
+                                        <th class="num">2e Trimestre</th>
+                                        <th class="num">3e Trimestre</th>
+                                        <th class="num">Annuel</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Français</td>
+                                        <td class="num">92.0</td>
+                                        <td class="num">95.0</td>
+                                        <td class="num">94.0</td>
+                                        <td class="num">93.7</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Mathématiques</td>
+                                        <td class="num">88.0</td>
+                                        <td class="num">90.0</td>
+                                        <td class="num">92.0</td>
+                                        <td class="num">90.0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Anglais</td>
+                                        <td class="num">85.0</td>
+                                        <td class="num">87.0</td>
+                                        <td class="num">89.0</td>
+                                        <td class="num">87.0</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <p class="preview-caption">
+                        Sample preview only. Actual reports are accessed only through the secure student link issued by
+                        the school.
+                    </p>
+                </div>
+            </section>
+
+            <section class="section" aria-labelledby="services-heading">
+                <h2 id="services-heading" class="section-title">Parent services</h2>
+                <div class="services-grid">
+                    <article class="card">
+                        <h3>Academic reports</h3>
+                        <p>Access term and annual reports.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Assessment details</h3>
+                        <p>Explore marks and subject performance.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Student information</h3>
+                        <p>View student and guardian information.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Information corrections</h3>
+                        <p>Submit and follow up correction requests.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section" aria-labelledby="security-heading">
+                <h2 id="security-heading" class="section-title">Security and privacy</h2>
+                <div class="security-card">
+                    <ul class="security-list">
+                        <li>Student records are private.</li>
+                        <li>Access is controlled by secure QR links.</li>
+                        <li>PIN protection is available when enabled.</li>
+                        <li>Locked or revoked links cannot provide access.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-main">ECOLE LA FONTAINE · We excel</div>
+            <div class="footer-sub">
+                <span>Rubavu, Rwanda</span>
+                <span>·</span>
+                <a href="tel:+250788534320">+250 788 534 320</a>
+                <span>·</span>
+                <a href="https://ecoleslafontaine.com" target="_blank"
+                    rel="noopener noreferrer">ecoleslafontaine.com</a>
+                <span>·</span>
+                <a href="help.html">Help &amp; Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // Language buttons only toggle active state here; text stays in English.
+            var langBtns = document.querySelectorAll('.lang-btn');
+            langBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    langBtns.forEach(function (other) {
+                        other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
+                    });
+                });
+            });
+
+            // Theme toggle switches light/dark appearance for standalone testing.
+            var themeBtn = document.querySelector('[data-theme-toggle]');
+            if (themeBtn) {
+                themeBtn.addEventListener('click', function () {
+                    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+                    var next = dark ? 'light' : 'dark';
+                    document.documentElement.setAttribute('data-theme', next);
+                    themeBtn.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
+                    themeBtn.setAttribute(
+                        'aria-label',
+                        next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+                    );
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>

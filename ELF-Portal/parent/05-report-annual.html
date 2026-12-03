@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>Annual Report · ECOLE LA FONTAINE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="../shared/css/tokens.css">
+    <link rel="stylesheet" href="../shared/css/base.css">
+    <link rel="stylesheet" href="../shared/css/components.css">
+    <link rel="stylesheet" href="../shared/css/layout.css">
+    <link rel="stylesheet" href="../shared/css/pages.css">
+    <style>
+        /* ── APP BASE ── */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #525659;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .top-bar {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1e1e24;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            border: 1px solid #444;
+            color: #fff;
+        }
+
+        .btn-print {
+            background: #10b981;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .btn-print:hover {
+            background: #059669;
+        }
+
+        /* ── SCALED WRAPPER ── */
+        .preview-scaler {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        /* ── LANDSCAPE A4 PREVIEW BOX ── */
+        .preview-box {
+            background: #ffffff;
+            width: 297mm;
+            height: 210mm;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transform-origin: top center;
+            transition: transform 0.1s ease;
+            padding: 0.8cm;
+        }
+
+        /* ── THE BIG CARD (THE CANVAS) ── */
+        .glowing-card {
+            flex: 1;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 1);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 0.3cm;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           THE REPORT CARD STYLES
+           ═══════════════════════════════════════════════════════════════ */
+        :root {
+            --crimson: #96131B;
+            --crimson-dark: #7B0E15;
+            --cream: #F5E7BD;
+            --gold: #E3A82B;
+            --ink: #111111;
+            --border-dark: #222222;
+            --border-cell: #333333;
+        }
+
+        .sheet-inner {
+            padding: 6px 10px 0 10px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            color: var(--ink);
+        }
+
+        /* Header */
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding-bottom: 2px;
+        }
+
+        .header-logo-box {
+            width: 55px;
+            height: 55px;
+            background: #f8f9fa;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .school-title-block {
+            text-align: center;
+        }
+
+        .school-name {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: #000;
+            line-height: 1.1;
+        }
+
+        .school-motto {
+            font-size: 11px;
+            font-style: italic;
+            font-weight: 700;
+            color: #666;
+            letter-spacing: 1px;
+            margin: 1px 0;
+        }
+
+        .school-location {
+            font-size: 12px;
+            font-weight: 700;
+            color: #111;
+        }
+
+        .crimson-rule {
+            width: 100%;
+            height: 2.5px;
+            background-color: var(--crimson);
+            border-radius: 2px;
+        }
+
+        .report-main-title {
+            text-align: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            padding: 2px 0;
+            color: #000;
+        }
+
+        .report-term-subtitle {
+            text-align: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            padding: 2px 0 4px 0;
+            color: #000;
+        }
+
+        /* Student Box */
+        .student-box {
+            border: 1.5px solid var(--border-dark);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 4px;
+        }
+
+        .student-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        .student-table td {
+            padding: 3px 10px;
+            font-size: 13px;
+            color: #000;
+            border-bottom: 1.2px solid var(--border-dark);
+            border-right: 1.2px solid var(--border-dark);
+        }
+
+        .student-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .student-table td:last-child {
+            border-right: none;
+        }
+
+        .field-label {
+            font-weight: 800;
+            margin-right: 5px;
+        }
+
+        .field-value {
+            font-weight: 600;
+        }
+
+        /* Annual Table (Tighter) */
+        .perf-wrapper {
+            border: 1.5px solid var(--border-dark);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 4px;
+        }
+
+        .perf-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        .perf-banner {
+            background-color: var(--crimson);
+            color: #fff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            text-align: center;
+            padding: 2px 0;
+            border-bottom: 1.2px solid #fff;
+        }
+
+        .th-crimson {
+            background-color: var(--crimson);
+            color: #fff;
+            font-weight: 800;
+            font-size: 10px;
+            text-align: center;
+            border-right: 1.2px solid #fff;
+            border-bottom: 1.2px solid var(--border-dark);
+            padding: 1px 0;
+        }
+
+        .th-crimson:last-child {
+            border-right: none;
+        }
+
+        .th-cream-group {
+            background-color: var(--cream);
+            color: #000;
+            font-weight: 800;
+            font-size: 10px;
+            text-align: center;
+            padding: 1px 0;
+            border-right: 1.2px solid var(--border-dark);
+            border-bottom: 1.2px solid var(--border-dark);
+        }
+
+        .th-cream-sub {
+            background-color: var(--cream);
+            color: #000;
+            font-weight: 700;
+            font-size: 9px;
+            text-align: center;
+            padding: 1px 0;
+            border-right: 1.2px solid var(--border-dark);
+            border-bottom: 1.2px solid var(--border-dark);
+        }
+
+        .section-row td {
+            background-color: var(--cream);
+            color: #000;
+            font-weight: 800;
+            font-size: 10px;
+            text-align: left;
+            padding: 1px 6px;
+            border-bottom: 1.2px solid var(--border-dark);
+        }
+
+        .subject-row td {
+            background-color: #fff;
+            color: #000;
+            font-weight: 700;
+            font-size: 10px;
+            padding: 1px 3px;
+            text-align: center;
+            border-right: 1.2px solid var(--border-cell);
+            border-bottom: 1.2px solid var(--border-cell);
+        }
+
+        .subject-row td:first-child {
+            text-align: left;
+            padding-left: 5px;
+        }
+
+        .subject-row td:last-child {
+            border-right: none;
+        }
+
+        .perf-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Cream/Gold Highlighted Summary Rows */
+        .summary-row td {
+            background-color: #FCF6E3;
+            color: #000;
+            font-weight: 800;
+            font-size: 9.5px;
+            padding: 1.5px 3px;
+            text-align: center;
+            border-right: 1.2px solid var(--border-dark);
+            border-bottom: 1.2px solid var(--border-dark);
+            line-height: 1.15;
+        }
+
+        .summary-row.total-row td {
+            background-color: var(--cream);
+            border-top: 1.5px solid var(--border-dark);
+        }
+
+        .summary-row td:first-child {
+            text-align: left;
+            padding-left: 5px;
+            font-size: 8.8px;
+        }
+
+        .summary-row td:last-child {
+            border-right: none;
+        }
+
+        .summary-row.remark-row td {
+            height: 16px;
+        }
+
+
+        /* Bottom Section Layout (Side by Side - Natural Content Heights) */
+        .bottom-section {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 4px;
+            align-items: flex-start;
+            /* Stops boxes from stretching to match each other's height */
+        }
+
+        .grading-box {
+            border: 1.5px solid var(--border-dark);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            flex: 1.45;
+        }
+
+        .grading-header {
+            background-color: var(--cream);
+            text-align: center;
+            font-weight: 800;
+            font-size: 11px;
+            padding: 2px 0;
+            border-bottom: 1.2px solid var(--border-dark);
+        }
+
+        .grading-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+
+        .grade-cell {
+            text-align: center;
+            padding: 3px 1px;
+            border-right: 1.2px solid var(--border-dark);
+            font-weight: 800;
+            font-size: 9px;
+            line-height: 1.25;
+        }
+
+        .grade-cell:last-child {
+            border-right: none;
+        }
+
+        /* Rounded Decision Cards */
+        .decision-card {
+            border: 1.5px solid var(--border-dark);
+            border-radius: 10px;
+            padding: 4px 7px;
+            display: flex;
+            flex-direction: column;
+            flex: 0.95;
+            background: #ffffff;
+        }
+
+        .decision-title {
+            text-align: center;
+            font-weight: 800;
+            font-size: 9.2px;
+            color: #000;
+            margin-bottom: 2px;
+        }
+
+        .decision-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5px;
+            font-size: 8.3px;
+            font-weight: 700;
+            line-height: 1.15;
+        }
+
+        .decision-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .decision-item input[type="checkbox"] {
+            width: 8.5px;
+            height: 8.5px;
+            accent-color: var(--crimson);
+            margin: 0;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        /* Headteacher Signature Box */
+        .sig-box {
+            border: 1.5px solid var(--border-dark);
+            border-radius: 10px;
+            padding: 6px 14px 4px 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+        }
+
+        .sig-title {
+            font-weight: 800;
+            font-size: 11px;
+            color: #000;
+        }
+
+        .sig-line-wrap {
+            margin-top: 45px;
+        }
+
+        .sig-line {
+            width: 100%;
+            height: 1.5px;
+            background-color: #111;
+        }
+
+        .sig-name {
+            font-weight: 700;
+            font-size: 10.5px;
+            margin-top: 2px;
+            color: #000;
+        }
+
+        .sig-title-large {
+            font-weight: 800;
+            font-size: 10px;
+            color: #000;
+            margin-bottom: 8px;
+        }
+
+        .sig-line-large {
+            width: 90%;
+            height: 1.2px;
+            background-color: #111;
+            margin-bottom: 4px;
+        }
+
+        .sig-name-large {
+            font-weight: 700;
+            font-size: 10px;
+            color: #000;
+        }
+
+        /* QR Card */
+        .qr-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #fff;
+            padding: 2px;
+            border: 1.5px solid var(--border-dark);
+            border-radius: 8px;
+        }
+
+        .qr-svg {
+            width: 55px;
+            height: 55px;
+            display: block;
+        }
+
+        .qr-badge {
+            width: 100%;
+            background-color: var(--crimson);
+            color: #fff;
+            border-radius: 4px;
+            padding: 2px;
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            font-size: 6px;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        /* Attestation / Done At */
+        .attestation-line {
+            width: 100%;
+            height: 1.5px;
+            background-color: var(--crimson);
+            margin-bottom: 3px;
+        }
+
+        .attestation-text {
+            text-align: center;
+            font-weight: 700;
+            font-size: 11px;
+            line-height: 1.2;
+            color: #000;
+        }
+
+        /* ── OUTSIDE FOOTER ── */
+        .outside-footer {
+            width: 100%;
+            padding-top: 2px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+        }
+
+        .footer-motto {
+            font-size: 11px;
+            font-weight: bold;
+            font-style: italic;
+            color: #333;
+            white-space: nowrap;
+        }
+
+        .footer-contacts {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            white-space: nowrap;
+            font-size: 8.5px;
+            color: #000;
+            font-weight: 600;
+            width: 100%;
+            flex-wrap: nowrap;
+            gap: 4px;
+        }
+
+        .footer-contacts span {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            flex-shrink: 1;
+        }
+
+        .footer-contacts i {
+            font-size: 9px;
+            color: #96131B;
+            flex-shrink: 0;
+        }
+
+        .separator {
+            color: #888;
+            font-weight: normal;
+            margin: 0 2px;
+            flex-shrink: 0;
+        }
+
+        /* ── PRINT MEDIA QUERY (LANDSCAPE) ── */
+        @page {
+            size: A4 landscape;
+            margin: 0.8cm;
+        }
+
+        @media print {
+
+            html,
+            body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+                background: #fff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .top-bar {
+                display: none !important;
+            }
+
+            .preview-scaler {
+                overflow: visible;
+                display: block;
+            }
+
+            .preview-box {
+                transform: none !important;
+                box-shadow: none;
+                border: none;
+                margin: 0;
+                width: 100%;
+                height: 100vh;
+                padding: 0;
+            }
+
+            .glowing-card {
+                box-shadow: none !important;
+                border: 1px solid #ccc !important;
+                border-radius: 8px;
+                margin-bottom: 0.2cm;
+            }
+        }
+
+
+        /* Parent portal shell integration: fixed A4 landscape canvas */
+        body.elf-page.lp-page {
+            display: block;
+            min-height: 100vh;
+            padding: 0;
+            overflow-x: hidden;
+            background: var(--bg-page);
+            font-family: Inter, sans-serif;
+        }
+
+        .pp.report-card {
+            max-width: 1200px;
+            padding: 0;
+            overflow: hidden;
+            background: var(--bg-surface);
+            border-radius: var(--r-lg);
+        }
+
+        .report-top {
+            padding: var(--sp-5) var(--sp-5) var(--sp-2);
+            background: var(--bg-surface);
+        }
+
+        .report-title {
+            text-align: center;
+            font-family: var(--font-serif);
+            font-size: var(--fs-fluid-xl);
+            font-weight: 700;
+            color: var(--fg-strong);
+            margin-bottom: var(--sp-4);
+        }
+
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .action-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .report-preview-area {
+            padding: 0 var(--sp-4) var(--sp-4);
+            background: var(--bg-surface);
+        }
+
+        .preview-container {
+            background: var(--bg-surface-alt);
+            border: 1px solid var(--bd-subtle);
+            border-radius: var(--r-md);
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .preview-box {
+            width: 297mm !important;
+            min-width: 297mm !important;
+            height: 210mm !important;
+            min-height: 210mm !important;
+            flex: 0 0 297mm !important;
+            padding: 0.8cm !important;
+            transform-origin: top center !important;
+            box-sizing: border-box;
+        }
+
+        .report-footer {
+            padding: var(--sp-4) var(--sp-5) var(--sp-5);
+            background: var(--bg-surface);
+            text-align: center;
+        }
+
+        .help-link {
+            margin: 0 auto;
+            font-size: var(--fs-sm);
+        }
+
+        .help-link__title {
+            margin: 0 0 4px;
+            color: var(--fg-strong);
+            font-weight: var(--fw-semibold);
+        }
+
+        .help-link__body {
+            margin: 0 0 8px;
+            color: var(--fg-muted);
+            line-height: 1.45;
+        }
+
+        .help-link a {
+            color: var(--accent);
+            font-weight: var(--fw-semibold);
+            text-decoration: none;
+        }
+
+        #qr-container {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            overflow: hidden;
+        }
+
+        #qr-container img,
+        #qr-container canvas {
+            width: 55px !important;
+            height: 55px !important;
+            display: block;
+        }
+
+        .subject-row td:first-child {
+            overflow: hidden;
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+        .subject-row td:first-child.subject-name-long {
+            font-size: 7px !important;
+        }
+
+        .subject-row td:first-child.subject-name-medium {
+            font-size: 8px !important;
+        }
+
+        [data-lang][hidden] {
+            display: none !important;
+        }
+
+        .dev-panel {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            align-items: flex-end;
+        }
+
+        body[data-dev="1"] .dev-panel {
+            display: flex;
+        }
+
+        .dev-panel__toggle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #333;
+            color: #fff;
+            border: 2px solid #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .3);
+        }
+
+        .dev-panel__menu {
+            display: none;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .2);
+            flex-direction: column;
+            gap: 6px;
+            color: #333;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        .dev-panel[data-open="true"] .dev-panel__menu {
+            display: flex;
+        }
+
+        .dev-panel button {
+            padding: 8px 12px;
+            text-align: left;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: monospace;
+        }
+
+        @media(max-width:600px) {
+            .action-bar {
+                justify-content: center;
+                flex-direction: column-reverse
+            }
+
+            .action-group {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap
+            }
+
+            .action-bar .elf-btn {
+                flex: 1 1 auto
+            }
+        }
+
+        @media print {
+            body {
+                background: #fff !important;
+            }
+
+            .pp-frame,
+            .pp-scan,
+            .elf-topbar,
+            .elf-footer,
+            .pp-actions,
+            .report-top,
+            .report-footer,
+            .dev-panel,
+            .elf-skip {
+                display: none !important;
+            }
+
+            .pp {
+                max-width: 100% !important;
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                background: none !important;
+                border-radius: 0 !important;
+            }
+
+            .report-preview-area,
+            .preview-container {
+                padding: 0 !important;
+                border: none !important;
+                background: none !important;
+                border-radius: 0 !important;
+            }
+
+            .preview-box {
+                transform: none !important;
+                box-shadow: none !important;
+                margin: 0 !important;
+                width: 297mm !important;
+                min-width: 297mm !important;
+                height: 210mm !important;
+                min-height: 210mm !important;
+                padding: 0.8cm !important;
+            }
+
+            @page {
+                size: A4 landscape;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+
+<body class="elf-page lp-page" data-page="report-annual">
+    <div class="elf-app elf-app--parent">
+        <div data-elf-topbar data-subtitle="report.page_title" data-back="select.html" data-help="help.html"></div>
+        <main id="main" class="elf-app__main"></main>
+    </div>
+    <footer class="elf-footer"><span data-i18n="shell.footer"></span></footer>
+    <div id="dev-container"></div>
+    <script src="config.js"></script>
+    <script src="js/data/contract.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/data/client.js"></script>
+    <script src="js/data/provider-live.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/page.js"></script>
+    <script>
+        (function () {
+            'use strict';
+            if (new URLSearchParams(location.search).get('dev') === '1') {
+                document.body.dataset.dev = '1'; var dev = document.createElement('div'); dev.className = 'dev-panel';
+                dev.innerHTML = '<div class="dev-panel__menu"><strong>Preview States</strong><button data-state="live">Live Data (API)</button><button data-state="mock">Show Mock Data</button><button data-state="unavailable">Unavailable Screen</button></div><div class="dev-panel__toggle">🛠</div>';
+                document.getElementById('dev-container').appendChild(dev); dev.querySelector('.dev-panel__toggle').onclick = function () { dev.dataset.open = dev.dataset.open === 'true' ? 'false' : 'true'; };
+            }
+            const MOCK_DATA = { state: 'ok', academic_year: '2026-2027', term: 'annual', class_name: 'PRIMARY 5', class_size: null, student: { name: 'PREVIEW STUDENT', student_code: 'PREVIEW' }, report: { subjects: [] }, summary: {}, published_at: null, headmaster: 'UWAYO GANZA Eugene' };
+            ElfPage.start(function (app, Page) {
+                var main = document.getElementById('main'), params = new URLSearchParams(location.search), year = params.get('year') || '2026-2027', term = 'annual', forcedState = null, currentData = null;
+                function render() {
+                    if (forcedState === 'unavailable') { Page.mount(main, Page.stateScreen('unavailable', { message: ElfI18n.t('report.unavailable_annual.body', 'Results for this year have not been published yet.') })); return; }
+                    Page.mount(main, Page.skeleton());
+                    if (forcedState === 'mock') { currentData = MOCK_DATA; drawReport(currentData); return; }
+                    currentData = null;
+                    app.data.report(year, term).then(function (result) {
+                        var c = Page.classify(result);
+                        if (c.kind === 'pin') { location.replace(Page.url('pin', { next: 'report-annual', year: year, term: term })); return; }
+                        if (c.kind === 'state') { Page.mount(main, Page.stateScreen(c.state, { message: c.state === 'unavailable' ? ElfI18n.t('report.unavailable_annual.body', 'Results for this year have not been published yet.') : undefined })); return; }
+                        if (c.kind === 'error') { Page.mount(main, Page.stateScreen('server_error')); return; }
+                        currentData = result; drawReport(currentData);
+                    }).catch(function () { Page.mount(main, Page.stateScreen('network_error')); });
+                }
+                function drawReport(data) {
+                    var frame = Page.frame();
+                    var header = Page.h('div', { cls: 'report-top' }, [
+                        Page.h('h1', { cls: 'report-title', text: ElfI18n.t('report.page_title_annual', 'Annual Report Card') }),
+                        Page.h('div', { cls: 'action-bar' }, [
+                            Page.h('div', { cls: 'action-group' }, [
+                                Page.h('a', { href: Page.url('select'), cls: 'elf-btn elf-btn--ghost elf-btn--sm' }, [Page.h('i', { cls: 'fa-solid fa-arrow-left' }), Page.h('span', { text: ElfI18n.t('common.back', 'Back') })]),
+                                Page.h('button', { cls: 'elf-btn elf-btn--ghost elf-btn--sm', onclick: function () { window.print(); } }, [Page.h('i', { cls: 'fa-solid fa-print' }), Page.h('span', { text: ElfI18n.t('report.print', 'Print') })]),
+                                Page.h('a', { href: Page.url('details-annual', { year: data.academic_year, term: 'annual' }), cls: 'elf-btn elf-btn--ghost elf-btn--sm' }, [Page.h('i', { cls: 'fa-solid fa-list' }), Page.h('span', { text: ElfI18n.t('report.details', 'Details') })])
+                            ]),
+                            Page.h('button', { cls: 'elf-btn elf-btn--primary elf-btn--sm', onclick: function () { downloadPdf(); } }, [Page.h('i', { cls: 'fa-solid fa-download' }), Page.h('span', { text: ElfI18n.t('report.download_pdf', 'Download PDF') })])
+                        ])
+                    ]);
+                    var canvas = document.createElement('div'); canvas.className = 'preview-box'; canvas.id = 'report-preview';
+                    canvas.innerHTML = `<div class="glowing-card">
+<div class="sheet-inner">
+<!-- HEADER SECTION -->
+<header>
+<div class="header-top">
+<div class="header-logo-box"><img alt="ECOLE LA FONTAINE logo" onerror="this.style.display='none';this.parentElement.textContent='ECOLE LA FONTAINE'" src="../shared/assets/logo.png" style="max-width:100%;max-height:100%;object-fit:contain;display:block"/></div>
+<div class="school-title-block">
+<h1 class="school-name" data-fill="school-name">ECOLE LA FONTAINE</h1>
+<div class="school-motto" data-fill="school-motto">'WE EXCEL'</div>
+<div class="school-location" data-fill="school-location">Rubavu, Rwanda</div>
+</div>
+</div>
+<div class="crimson-rule"></div>
+<div class="report-main-title" data-fill="annual-title"><span data-lang="en">END OF YEAR REPORT CARD</span><span data-lang="fr" hidden="">RAPPORT ANNUEL</span><span data-lang="rw" hidden="">RAPORO Y’UMWAKA</span></div>
+<div class="crimson-rule"></div>
+<div class="report-term-subtitle" data-fill="academic-year"><span data-lang="en">Academic Year: <span data-fill="year-value">2026-2027</span></span><span data-lang="fr" hidden="">Année scolaire : <span data-fill="year-value-fr">2026-2027</span></span><span data-lang="rw" hidden="">Umwaka w’amashuri: <span data-fill="year-value-rw">2026-2027</span></span></div>
+</header>
+<!-- STUDENT INFO BOX -->
+<section class="student-box">
+<table class="student-table">
+<colgroup>
+<col style="width: 50%;"/>
+<col style="width: 50%;"/>
+</colgroup>
+<tbody>
+<tr>
+<td><span class="field-label"><span data-lang="en">GRADE:</span><span data-lang="fr" hidden="">NIVEAU :</span><span data-lang="rw" hidden="">ICYICIRO:</span></span><span class="field-value" data-fill="grade-level">PRIMARY
+                                            5</span></td>
+<td><span class="field-label"><span data-lang="en">STUDENT NAME:</span><span data-lang="fr" hidden="">NOM DE L'ÉLÈVE :</span><span data-lang="rw" hidden="">AMAZINA Y'UMUNYESHURI:</span></span><span class="field-value" data-fill="student-name">NIYIGENA
+                                            ESTHER</span></td>
+</tr>
+<tr>
+<td><span class="field-label"><span data-lang="en">STUDENT CODE:</span><span data-lang="fr" hidden="">CODE ÉLÈVE :</span><span data-lang="rw" hidden="">NIMERO Y'UMUNYESHURI:</span></span><span class="field-value" data-fill="student-code">STU-2026-0223</span></td>
+<td><span class="field-label"><span data-lang="en">CLASS:</span><span data-lang="fr" hidden="">CLASSE :</span><span data-lang="rw" hidden="">ISHURI:</span></span><span class="field-value" data-fill="class-name">PRIMARY
+                                            5</span></td>
+</tr>
+</tbody>
+</table>
+</section>
+<!-- ANNUAL PERFORMANCE TABLE -->
+<section class="perf-wrapper">
+<div class="perf-banner"><span data-lang="en">ANNUAL ACADEMIC PERFORMANCE</span><span data-lang="fr" hidden="">PERFORMANCES ACADÉMIQUES ANNUELLES</span><span data-lang="rw" hidden="">UMUSARURO W'AMASOMO W'UMWAKA</span></div>
+<table class="perf-table">
+<colgroup>
+<col style="width: 13%;"/>
+<col style="width: 4.142857%;"/>
+<col style="width: 4.142857%;"/>
+<col style="width: 4.142857%;"/>
+<col style="width: 4.142857%;"/>
+<col style="width: 4.142857%;"/>
+<col style="width: 4.142857%;"/>
+<col style="width: 4.142857%;"/>
+<col style="width: 4.142857%;"/>
+<col style="width: 4.142857%;"/>
+<col style="width: 4.142857%;"/>
+<col style="width: 4.142857%;"/>
+<col style="width: 4.142857%;"/>
+<col style="width: 4.142857%;"/>
+<col style="width: 4.142857%;"/>
+<col style="width: 4.142857%;"/>
+<col style="width: 4.142857%;"/>
+<col style="width: 4.142857%;"/>
+<col style="width: 4.142857%;"/>
+<col style="width: 4.142857%;"/>
+<col style="width: 4.142857%;"/>
+<col style="width: 4.142857%;"/>
+</colgroup>
+<thead>
+<tr>
+<th class="th-crimson" rowspan="2"><span data-lang="en">SUBJECTS</span><span data-lang="fr" hidden="">MATIÈRES</span><span data-lang="rw" hidden="">AMASOMO</span></th>
+<th class="th-cream-group" colspan="3"><span data-lang="en">MAXIMA</span><span data-lang="fr" hidden="">MAXIMA</span><span data-lang="rw" hidden="">MAXIMA</span></th>
+<th class="th-cream-group" colspan="4"><span data-lang="en">TERM 1</span><span data-lang="fr" hidden="">TRIMESTRE 1</span><span data-lang="rw" hidden="">IGIHEMBWE 1</span></th>
+<th class="th-cream-group" colspan="4"><span data-lang="en">TERM 2</span><span data-lang="fr" hidden="">TRIMESTRE 2</span><span data-lang="rw" hidden="">IGIHEMBWE 2</span></th>
+<th class="th-cream-group" colspan="4"><span data-lang="en">TERM 3</span><span data-lang="fr" hidden="">TRIMESTRE 3</span><span data-lang="rw" hidden="">IGIHEMBWE 3</span></th>
+<th class="th-crimson" colspan="5"><span data-lang="en">ANNUAL TOTAL</span><span data-lang="fr" hidden="">TOTAL ANNUEL</span><span data-lang="rw" hidden="">IGITERANYO CY'UMWAKA</span></th>
+<th class="th-crimson" rowspan="2"><br/><br/>(%)<span data-lang="en">2ND</span><span data-lang="fr" hidden="">2E</span><span data-lang="rw" hidden="">ICYA 2</span><span data-lang="en">SIT</span><span data-lang="fr" hidden="">SESSION</span><span data-lang="rw" hidden="">ISUZUMA</span></th>
+</tr>
+<tr>
+<th class="th-cream-sub"><span data-lang="en">Test</span><span data-lang="fr" hidden="">Test</span><span data-lang="rw" hidden="">Igerageza</span></th>
+<th class="th-cream-sub"><span data-lang="en">Exam</span><span data-lang="fr" hidden="">Examen</span><span data-lang="rw" hidden="">Ikizamini</span></th>
+<th class="th-cream-sub"><span data-lang="en">Total</span><span data-lang="fr" hidden="">Total</span><span data-lang="rw" hidden="">Igiteranyo</span></th>
+<th class="th-cream-sub"><span data-lang="en">Test</span><span data-lang="fr" hidden="">Test</span><span data-lang="rw" hidden="">Igerageza</span></th>
+<th class="th-cream-sub"><span data-lang="en">Exam</span><span data-lang="fr" hidden="">Examen</span><span data-lang="rw" hidden="">Ikizamini</span></th>
+<th class="th-cream-sub"><span data-lang="en">Total</span><span data-lang="fr" hidden="">Total</span><span data-lang="rw" hidden="">Igiteranyo</span></th>
+<th class="th-cream-sub"><span data-lang="en">Grade</span><span data-lang="fr" hidden="">Note</span><span data-lang="rw" hidden="">Urwego</span></th>
+<th class="th-cream-sub"><span data-lang="en">Test</span><span data-lang="fr" hidden="">Test</span><span data-lang="rw" hidden="">Igerageza</span></th>
+<th class="th-cream-sub"><span data-lang="en">Exam</span><span data-lang="fr" hidden="">Examen</span><span data-lang="rw" hidden="">Ikizamini</span></th>
+<th class="th-cream-sub"><span data-lang="en">Total</span><span data-lang="fr" hidden="">Total</span><span data-lang="rw" hidden="">Igiteranyo</span></th>
+<th class="th-cream-sub"><span data-lang="en">Grade</span><span data-lang="fr" hidden="">Note</span><span data-lang="rw" hidden="">Urwego</span></th>
+<th class="th-cream-sub"><span data-lang="en">Test</span><span data-lang="fr" hidden="">Test</span><span data-lang="rw" hidden="">Igerageza</span></th>
+<th class="th-cream-sub"><span data-lang="en">Exam</span><span data-lang="fr" hidden="">Examen</span><span data-lang="rw" hidden="">Ikizamini</span></th>
+<th class="th-cream-sub"><span data-lang="en">Total</span><span data-lang="fr" hidden="">Total</span><span data-lang="rw" hidden="">Igiteranyo</span></th>
+<th class="th-cream-sub"><span data-lang="en">Grade</span><span data-lang="fr" hidden="">Note</span><span data-lang="rw" hidden="">Urwego</span></th>
+<th class="th-crimson"><span data-lang="en">Test</span><span data-lang="fr" hidden="">Test</span><span data-lang="rw" hidden="">Igerageza</span></th>
+<th class="th-crimson"><span data-lang="en">Exam</span><span data-lang="fr" hidden="">Examen</span><span data-lang="rw" hidden="">Ikizamini</span></th>
+<th class="th-crimson"><span data-lang="en">Total</span><span data-lang="fr" hidden="">Total</span><span data-lang="rw" hidden="">Igiteranyo</span></th>
+<th class="th-crimson"><span data-lang="en">Perc</span><span data-lang="fr" hidden="">%</span><span data-lang="rw" hidden="">%</span></th>
+<th class="th-crimson"><span data-lang="en">Grade</span><span data-lang="fr" hidden="">Note</span><span data-lang="rw" hidden="">Urwego</span></th>
+</tr>
+</thead>
+<tbody id="annual-subject-rows"></tbody>
+</table>
+</section>
+<!-- BOTTOM SECTION (Side by Side) -->
+<div class="bottom-section" style="margin-top: 12px;">
+<!-- Grading Scale -->
+<div class="grading-box">
+<div class="grading-header"><span data-lang="en">GRADING SCALE</span><span data-lang="fr" hidden="">BARÈME</span><span data-lang="rw" hidden="">URWEGO RW’AMANOTA</span></div>
+<div class="grading-grid">
+<div class="grade-cell">90-100<br/>A+</div>
+<div class="grade-cell">80-89<br/>A</div>
+<div class="grade-cell">75-79<br/>B</div>
+<div class="grade-cell">70-74<br/>C</div>
+<div class="grade-cell">60-69<br/>D</div>
+<div class="grade-cell">50-59<br/>S</div>
+<div class="grade-cell">00-49<br/>F</div>
+</div>
+</div>
+<!-- First Decision -->
+<div class="decision-card first-decision-card">
+<div class="decision-title"><span data-lang="en">FIRST DECISION</span><span data-lang="fr" hidden="">PREMIÈRE DÉCISION</span><span data-lang="rw" hidden="">ICYEMEZO CYA MBERE</span></div>
+<div class="decision-list"><label class="decision-item"><input type="checkbox"/> <span><span data-lang="en">Promoted</span><span data-lang="fr" hidden="">Admis</span><span data-lang="rw" hidden="">Yatsinze</span></span></label><label class="decision-item"><input type="checkbox"/> <span><span data-lang="en">2nd sitting</span><span data-lang="fr" hidden="">Deuxième session</span><span data-lang="rw" hidden="">Isuzuma rya kabiri</span></span></label><label class="decision-item"><input type="checkbox"/> <span><span data-lang="en">Repeated</span><span data-lang="fr" hidden="">Redouble</span><span data-lang="rw" hidden="">Asibye</span></span></label><label class="decision-item"><input type="checkbox"/> <span><span data-lang="en">Discontinued</span><span data-lang="fr" hidden="">Interrompu</span><span data-lang="rw" hidden="">Yahagaritswe</span></span></label><label class="decision-item"><input type="checkbox"/> <span><span data-lang="en">Promoted elsewhere</span><span data-lang="fr" hidden="">Admis ailleurs</span><span data-lang="rw" hidden="">Yagiye ahandi atsindira</span></span></label><label class="decision-item"><input type="checkbox"/> <span><span data-lang="en">Repeated elsewhere</span><span data-lang="fr" hidden="">Redouble ailleurs</span><span data-lang="rw" hidden="">Yagiye ahandi asibira</span></span></label></div>
+</div>
+<!-- Final Decision -->
+<div class="decision-card final-decision-card">
+<div class="decision-title"><span data-lang="en">FINAL DECISION</span><span data-lang="fr" hidden="">DÉCISION FINALE</span><span data-lang="rw" hidden="">ICYEMEZO CYA NYUMA</span></div>
+<div class="decision-list"><label class="decision-item"><input type="checkbox"/> <span><span data-lang="en">Promoted</span><span data-lang="fr" hidden="">Admis</span><span data-lang="rw" hidden="">Yatsinze</span></span></label><label class="decision-item"><input type="checkbox"/> <span><span data-lang="en">2nd sitting</span><span data-lang="fr" hidden="">Deuxième session</span><span data-lang="rw" hidden="">Isuzuma rya kabiri</span></span></label><label class="decision-item"><input type="checkbox"/> <span><span data-lang="en">Repeated</span><span data-lang="fr" hidden="">Redouble</span><span data-lang="rw" hidden="">Asibye</span></span></label><label class="decision-item"><input type="checkbox"/> <span><span data-lang="en">Discontinued</span><span data-lang="fr" hidden="">Interrompu</span><span data-lang="rw" hidden="">Yahagaritswe</span></span></label><label class="decision-item"><input type="checkbox"/> <span><span data-lang="en">Promoted elsewhere</span><span data-lang="fr" hidden="">Admis ailleurs</span><span data-lang="rw" hidden="">Yagiye ahandi atsindira</span></span></label><label class="decision-item"><input type="checkbox"/> <span><span data-lang="en">Repeated elsewhere</span><span data-lang="fr" hidden="">Redouble ailleurs</span><span data-lang="rw" hidden="">Yagiye ahandi asibira</span></span></label></div>
+</div>
+<!-- Headteacher Signature -->
+<div class="sig-box">
+<div class="sig-title"><span data-lang="en">THE SCHOOL HEADTEACHER</span><span data-lang="fr" hidden="">LE DIRECTEUR DE L'ÉCOLE</span><span data-lang="rw" hidden="">UMUYOBOZI W'ISHURI</span></div>
+<div class="sig-line-wrap">
+<div class="sig-line"></div>
+<div class="sig-name" data-fill="headmaster">UWAYO GANZA Eugene</div>
+</div>
+</div>
+<!-- QR Code -->
+<div class="qr-card" style="flex: 0 0 80px;">
+<div aria-label="Report verification QR code" class="qr-svg" id="qr-container"></div>
+<div class="qr-badge">
+<svg fill="#ffffff" height="10" viewbox="0 0 24 24" width="10">
+<path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z"></path>
+</svg>
+<span><br/><span data-lang="en">Verify this</span><span data-lang="fr" hidden="">Vérifier ce</span><span data-lang="rw" hidden="">Emeza iyi</span><span data-lang="en">Report Card</span><span data-lang="fr" hidden="">bulletin</span><span data-lang="rw" hidden="">ndangamanota</span></span>
+</div>
+</div>
+</div>
+<!-- ATTESTATION / DONE AT -->
+<div style="margin-top: 16px;">
+<div class="attestation-line"></div>
+<div class="attestation-text"><span data-lang="en">Done at ECOLE LA FONTAINE, on <span data-fill="attestation-date">—</span></span><span data-lang="fr" hidden="">Fait à ECOLE LA FONTAINE, le <span data-fill="attestation-date-fr">—</span></span><span data-lang="rw" hidden="">Byakorewe i ECOLE LA FONTAINE, ku <span data-fill="attestation-date-rw">—</span></span><br/><span data-fill="attestation-name">—</span><br/><span data-lang="en">THE SCHOOL HEADTEACHER</span><span data-lang="fr" hidden="">LE DIRECTEUR DE L'ÉCOLE</span><span data-lang="rw" hidden="">UMUYOBOZI W'ISHURI</span></div>
+</div>
+</div>
+</div>
+<div class="outside-footer">
+<div class="footer-motto">At ECOLE LA FONTAINE, We Excel</div>
+<div class="footer-contacts">
+<span><i class="fa-solid fa-location-dot"></i> Rubavu-Rugerero</span>
+<span class="separator">|</span>
+<span><i class="fa-solid fa-phone"></i> +250788534320</span>
+<span class="separator">|</span>
+<span>
+<i class="fa-brands fa-facebook"></i>
+<i class="fa-brands fa-youtube"></i>
+<i class="fa-brands fa-tiktok"></i>
+<i class="fa-brands fa-instagram"></i>
+<i class="fa-brands fa-x-twitter"></i>
+                        @ecoleslafontaine
+                    </span>
+<span class="separator">|</span>
+<span><i class="fa-solid fa-envelope"></i> ecoleslafontaine@gmail.com</span>
+<span class="separator">|</span>
+<span><i class="fa-solid fa-globe"></i> ecoleslafontaine.com</span>
+</div>
+</div>`;
+                    var preview = Page.h('div', { cls: 'preview-container' }, [canvas]);
+                    var area = Page.h('div', { cls: 'report-preview-area' }, [preview]);
+                    var footer = Page.h('div', { cls: 'report-footer' }, [Page.h('div', { cls: 'help-link' }, [
+                        Page.h('p', { cls: 'help-link__title', text: ElfI18n.t('report.need_help', 'Need help with your reports?') }),
+                        Page.h('p', { cls: 'help-link__body', text: ElfI18n.t('report.help_body', 'Read explanations or request assistance from the school.') }),
+                        Page.h('a', { href: Page.url('help'), text: ElfI18n.t('report.help_link', 'View Help & Request Assistance') })
+                    ])]);
+                    Page.mount(main, Page.h('section', { cls: 'pp report-card' }, frame.concat([header, area, footer])));
+                    populateAnnualCanvas(data);
+                    requestAnimationFrame(scalePreview);
+                    setTimeout(generateQr, 60);
+                }
+                function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+                function num(v) { if (v === null || v === undefined || v === '') return '—'; var n = Number(v); return Number.isFinite(n) ? n.toFixed(1).replace(/\.0$/, '') : esc(v); }
+                function get(obj, paths) { for (var i = 0; i < paths.length; i++) { var p = paths[i].split('.'), v = obj; for (var j = 0; j < p.length && v != null; j++)v = v[p[j]]; if (v !== undefined && v !== null && v !== '') return v; } return null; }
+                function termObj(subject, n) { return get(subject, ['terms.' + n, 'terms.term' + n, 'term' + n, 'term_' + n, 't' + n]) || {}; }
+                function termVal(subject, n, key) { var t = termObj(subject, n); return get(t, [key, key + '_marks', 'marks.' + key]) ?? get(subject, ['term' + n + '_' + key, 'term_' + n + '_' + key, 't' + n + '_' + key]); }
+                function gradeChip(g) { var v = String(g || '—').toUpperCase(), c = 'grade-chip--none'; if (v === 'A+' || v === 'A') c = 'grade-chip--a'; else if (v === 'B') c = 'grade-chip--b'; else if (v === 'C' || v === 'D') c = 'grade-chip--c'; else if (v === 'S') c = 'grade-chip--s'; else if (v === 'F') c = 'grade-chip--f'; return '<span class="grade-chip ' + c + '">' + esc(v) + '</span>'; }
+                function aggregate(subjects, paths) { var sum = 0, found = false; subjects.forEach(function (s) { var v = get(s, paths); if (v !== null && v !== undefined && v !== '') { sum += Number(v); found = true; } }); return found ? sum : null; }
+                function populateAnnualCanvas(data) {
+                    var root = document.getElementById('report-preview'); if (!root) return;
+                    var student = data.student || {}, report = data.report || {}, summary = data.summary || {}, className = String(data.class_name || data.class || student.class_name || '').trim();
+                    var nursery = /nursery|cr[eè]che|creche|maternelle/i.test(className), lang = nursery ? 'fr' : 'en';
+                    root.dataset.reportLevel = nursery ? 'nursery' : 'primary';
+                    root.querySelectorAll('[data-lang]').forEach(function (n) { n.hidden = n.getAttribute('data-lang') !== lang; });
+                    var table = root.querySelector('.perf-table');
+                    if (nursery) {
+                        root.querySelectorAll('.first-decision-card').forEach(function (n) { n.remove(); });
+                        if (table) { var cg = table.querySelector('colgroup'); if (cg && cg.lastElementChild) cg.lastElementChild.remove(); var h = table.querySelector('thead tr:first-child'); if (h && h.lastElementChild) h.lastElementChild.remove(); }
+                    }
+                    // Keep the table within 100% width: 13% for subjects, the remaining width shared equally.
+                    if (table) { var group = table.querySelector('colgroup'), count = nursery ? 21 : 22; if (group) { group.innerHTML = ''; for (var ci = 0; ci < count; ci++) { var col = document.createElement('col'); col.style.width = ci === 0 ? '13%' : (87 / (count - 1)) + '%'; group.appendChild(col); } } }
+                    function fill(k, v) { root.querySelectorAll('[data-fill="' + k + '"]').forEach(function (n) { n.textContent = v == null || v === '' ? '—' : String(v); }); }
+                    fill('school-name', get(data, ['school.name']) || 'ECOLE LA FONTAINE'); fill('school-motto', "'" + (get(data, ['school.motto']) || 'WE EXCEL') + "'"); fill('school-location', get(data, ['school.location']) || 'Rubavu, Rwanda');
+                    fill('grade-level', className.toUpperCase()); fill('student-name', student.name || student.full_name || '—'); fill('student-code', student.student_code || student.code || '—'); fill('class-name', className || '—'); fill('year-value', data.academic_year || year); fill('year-value-fr', data.academic_year || year); fill('year-value-rw', data.academic_year || year);
+                    fill('headmaster', data.headmaster || '—'); fill('attestation-name', data.headmaster || '—');
+                    var date = new Date(); var enDate = date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }); var frDate = date.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' }); fill('attestation-date', enDate); fill('attestation-date-fr', frDate); fill('attestation-date-rw', enDate);
+                    var subjects = Array.isArray(report.subjects) ? report.subjects : [], core = [], noncore = [];
+                    subjects.forEach(function (s) { var g = String(s.group || s.subject_group || 'core').toLowerCase().replace(/[ _-]/g, ''); (g.indexOf('noncore') >= 0 ? noncore : core).push(s); });
+                    var rows = '', cols = nursery ? 21 : 22;
+                    function td(v, cls) { return '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + (v == null || v === '' ? '—' : v) + '</td>'; }
+                    function row(s) {
+                        var name = s.name || s.subject_name || '', len = String(name).length, cls = len > 34 ? 'subject-name-long' : len > 24 ? 'subject-name-medium' : '';
+                        var maxTest = get(s, ['test_max', 'max_test', 'maxima.test']), maxExam = get(s, ['exam_max', 'max_exam', 'maxima.exam']), maxTotal = get(s, ['total_max', 'max_total', 'maxima.total', 'max']);
+                        var cells = '<td class="' + cls + '">' + esc(name) + '</td>' + td(num(maxTest)) + td(num(maxExam)) + td(num(maxTotal));
+                        for (var n = 1; n <= 3; n++) { cells += td(num(termVal(s, n, 'test'))) + td(num(termVal(s, n, 'exam'))) + td(num(termVal(s, n, 'total'))) + td(gradeChip(termVal(s, n, 'grade'))); }
+                        var at = get(s, ['annual', 'annual_total', 'annual_totals']) || {};
+                        var aTest = get(s, ['annual_test', 'annual_tot_test', 'annual.test', 'annual.total_test']) ?? get(at, ['test', 'tot_mg']);
+                        var aExam = get(s, ['annual_exam', 'annual_tot_exam', 'annual.exam', 'annual.total_exam']) ?? get(at, ['exam', 'tot_ex']);
+                        var aTotal = get(s, ['annual_total_marks', 'annual.total', 'annual.g_tot', 'mark']);
+                        var aPct = get(s, ['annual_percent', 'annual_percentage', 'annual.percent']);
+                        if (aPct == null && aTotal != null && maxTotal != null && Number(maxTotal) > 0) aPct = (Number(aTotal) / Number(maxTotal)) * 100;
+                        var aGrade = get(s, ['annual_grade', 'annual.grade', 'grade']);
+                        cells += td(num(aTest)) + td(num(aExam)) + td(num(aTotal)) + td(aPct == null ? '—' : num(aPct) + '%') + td(gradeChip(aGrade));
+                        if (!nursery) cells += td(num(get(s, ['second_sitting_percent', 'second_sitting', 'second_sitting_mark', 'second_sit_percent'])));
+                        return '<tr class="subject-row">' + cells + '</tr>';
+                    }
+                    if (core.length) rows += '<tr class="section-row"><td colspan="' + cols + '">' + (nursery ? 'MATIÈRES PRINCIPALES' : 'CORE SUBJECTS') + '</td></tr>' + core.map(row).join('');
+                    if (noncore.length) rows += '<tr class="section-row"><td colspan="' + cols + '">' + (nursery ? 'MATIÈRES SECONDAIRES' : 'NON-CORE SUBJECTS') + '</td></tr>' + noncore.map(row).join('');
+                    var totals = {};['test_max', 'exam_max'].forEach(function (k) { totals[k] = aggregate(subjects, [k]); }); totals.total_max = aggregate(subjects, ['total_max', 'max_total', 'max']); totals.annual_test = aggregate(subjects, ['annual_test', 'annual_tot_test']); totals.annual_exam = aggregate(subjects, ['annual_exam', 'annual_tot_exam']); totals.annual_total_marks = aggregate(subjects, ['annual_total_marks', 'mark']); if (totals.annual_total_marks == null) totals.annual_total_marks = summary.total_marks;
+                    if (totals.total_max == null) totals.total_max = summary.max_marks; var totalCells = '<td>TOTAL</td>' + td(num(totals.test_max)) + td(num(totals.exam_max)) + td(num(totals.total_max));
+                    for (var t = 1; t <= 3; t++) { totalCells += td(num(aggregate(subjects, ['term' + t + '_test', 'term_' + t + '_test']))) + td(num(aggregate(subjects, ['term' + t + '_exam', 'term_' + t + '_exam']))) + td(num(aggregate(subjects, ['term' + t + '_total', 'term_' + t + '_total']))) + td('—'); }
+                    totalCells += td(num(totals.annual_test)) + td(num(totals.annual_exam)) + td(num(totals.annual_total_marks)) + td(summary.average == null ? '—' : num(summary.average) + '%') + td(gradeChip(summary.grade)); if (!nursery) totalCells += td('—');
+                    rows += '<tr class="summary-row total-row">' + totalCells + '</tr>';
+                    var body = root.querySelector('#annual-subject-rows'); if (body) body.innerHTML = rows;
+                    // Populate the annual percentage and position cells from the live summary; no preview totals are reused.
+                    var rank = summary.rank == null ? '—' : summary.rank + ' of ' + (summary.class_size || data.class_size || '—');
+                    var annualPct = summary.average == null ? '—' : num(summary.average) + '%';
+                    var summaryRows = root.querySelectorAll('.perf-table tbody tr.summary-row');
+                    // The source canvas has dedicated summary rows; add live values in a compact row below the totals.
+                    if (body) {
+
+                        var blankGroups =
+                            '<td colspan="4"></td>' +
+                            '<td colspan="4"></td>' +
+                            '<td colspan="4"></td>' +
+                            '<td colspan="5"></td>' +
+                            (nursery ? '' : '<td></td>');
+
+                        var rowStyle = ' style="height:22px;background:#F5E7BD"';
+                        var signatureStyle = ' style="height:22px;background:#F5E7BD"';
+
+                        var stats =
+                            // Percentage
+                            '<tr class="subject-row"' + rowStyle + '>' +
+                            '<td colspan="4" style="font-weight:800;text-align:center">PERCENTAGE</td>' +
+                            '<td colspan="4"></td>' +
+                            '<td colspan="4"></td>' +
+                            '<td colspan="4"></td>' +
+                            '<td colspan="5" style="font-weight:800;text-align:center">' +
+                            annualPct +
+                            '</td>' +
+                            (nursery ? '' : '<td></td>') +
+                            '</tr>' +
+
+                            // Position
+                            '<tr class="subject-row"' + rowStyle + '>' +
+                            '<td colspan="4" style="font-weight:800;text-align:center">POSITION</td>' +
+                            '<td colspan="4"></td>' +
+                            '<td colspan="4"></td>' +
+                            '<td colspan="4"></td>' +
+                            '<td colspan="5" style="font-weight:800;text-align:center">' +
+                            esc(rank) +
+                            '</td>' +
+                            (nursery ? '' : '<td></td>') +
+                            '</tr>' +
+
+                            // Class Teacher's Remarks and Signature
+                            '<tr class="subject-row signature-row"' + rowStyle + '>' +
+                            '<td colspan="4" style="font-weight:800;text-align:center;white-space:nowrap;font-size:8px">' +
+                            (nursery
+                                ? "REMARQUES ET SIGNATURE DE L’ENSEIGNANT(E)"
+                                : "CLASS TEACHER'S REMARKS AND SIGNATURE") +
+                            '</td>' +
+                            blankGroups +
+                            '</tr>' +
+
+                            // Parent's Signature
+                            '<tr class="subject-row signature-row"' + rowStyle + '>' +
+                            '<td colspan="4" style="font-weight:800;text-align:center;white-space:nowrap">' +
+                            (nursery
+                                ? "SIGNATURE DU PARENT"
+                                : "PARENT'S SIGNATURE") +
+                            '</td>' +
+                            blankGroups +
+                            '</tr>';
+
+                        body.insertAdjacentHTML('beforeend', stats);
+
+                    }
+                    var firstDecision = get(data, ['first_decision', 'decisions.first', 'promotion.first_decision']);
+                    if (firstDecision) { var firstCard = root.querySelector('.first-decision-card'); if (firstCard) { var firstChecks = firstCard.querySelectorAll('input[type=checkbox]'); var decisionValues = ['promoted', 'second_sitting', 'repeated', 'discontinued', 'promoted_elsewhere', 'repeated_elsewhere']; firstChecks.forEach(function (c, i) { c.checked = String(firstDecision).toLowerCase().replace(/[ -]/g, '_') === decisionValues[i]; }); } }
+                    var finalDecision = get(data, ['final_decision', 'decisions.final', 'promotion.final_decision']);
+                    if (finalDecision) { var finalCard = root.querySelector('.final-decision-card'); if (finalCard) { var checks = finalCard.querySelectorAll('input[type=checkbox]'); var values = ['promoted', 'second_sitting', 'repeated', 'discontinued', 'promoted_elsewhere', 'repeated_elsewhere']; checks.forEach(function (c, i) { c.checked = String(finalDecision).toLowerCase().replace(/[ -]/g, '_') === values[i]; }); } }
+                }
+                function generateQr() { var q = document.getElementById('qr-container'); if (!q || typeof QRCode === 'undefined') return; var token = sessionStorage.getItem('elf_portal_token'); if (!token) return; var u = new URL('index.html', location.href); u.searchParams.set('t', token); q.innerHTML = ''; new QRCode(q, { text: u.toString(), width: 55, height: 55, colorDark: '#111111', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); }
+                function scalePreview() { var w = document.querySelector('.preview-container'), p = document.getElementById('report-preview'); if (!w || !p) return; var s = Math.min(w.clientWidth / p.offsetWidth, 1); p.style.transform = 'scale(' + s + ')'; w.style.height = (p.offsetHeight * s) + 'px'; }
+                window.addEventListener('resize', scalePreview);
+                function downloadPdf() { var el = document.getElementById('report-preview'); if (!el || typeof html2canvas !== 'function' || !window.jspdf || !window.jspdf.jsPDF) { alert('PDF tools could not be loaded. Please refresh and try again.'); return; } var btn = document.querySelector('.action-bar .elf-btn--primary'), old = btn ? btn.innerHTML : null, disabled = btn ? btn.disabled : false, transform = el.style.transform, wrap = el.parentElement, height = wrap.style.height; if (btn) { btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating...'; btn.disabled = true; } el.style.transform = 'none'; wrap.style.height = 'auto'; html2canvas(el, { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false }).then(function (c) { var pdf = new window.jspdf.jsPDF('l', 'mm', 'a4'); pdf.addImage(c.toDataURL('image/jpeg', 1), 'JPEG', 0, 0, 297, 210); var name = currentData && currentData.student && currentData.student.name ? currentData.student.name.replace(/\s+/g, '_') : 'Student'; pdf.save(name + '-annual-' + (currentData.academic_year || 'Year') + '.pdf'); }).catch(function (e) { console.error('PDF generation failed:', e); alert('Could not generate PDF. Please try again.'); }).finally(function () { el.style.transform = transform; wrap.style.height = height; if (btn) { btn.innerHTML = old; btn.disabled = disabled; } requestAnimationFrame(scalePreview); }); }
+                render();
+                ElfI18n.onChange(function () { if (currentData) drawReport(currentData); else if (forcedState === 'mock') drawReport(MOCK_DATA); });
+                if (new URLSearchParams(location.search).get('dev') === '1') document.querySelectorAll('.dev-panel button[data-state]').forEach(function (b) { b.onclick = function () { forcedState = b.dataset.state === 'live' ? null : b.dataset.state; render(); }; });
+            });
+        })();
+    </script>
+</body>
+
+</html>

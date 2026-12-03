@@ -331,49 +331,84 @@
         headmaster: str({ nullable: true, optional: true })
     });
 
-    /* ── Annual report: PROPOSED shape ────────────────────────────────
-       The backend does not produce this yet. It is designed against
-       the proposal in contract v2 and is tolerant on purpose: a term
-       may be missing or null (unpublished), marks may be null, and
-       promotion may be null. */
-    var ANNUAL_TERM_MARK = obj({
-        mark: num({ nullable: true }),
-        grade: str({ nullable: true })
+    /* ── Annual report: LIVE shape ────────────────────────────────────
+       Produced by `elf_sync.py annual`. Annual totals are the SUM of the
+       three term totals (the school system's own rule). A term without
+       marks has null cells, a term may be missing entirely, and the
+       conduct, second sitting and decision fields are not supplied by
+       the school system yet (null). Terms are keyed '1', '2', '3'. */
+    var ANNUAL_CELL = obj({
+        test: num({ nullable: true, optional: true }),
+        exam: num({ nullable: true, optional: true }),
+        total: num({ nullable: true, optional: true }),
+        percentage: num({ nullable: true, optional: true }),
+        grade: str({ nullable: true, optional: true })
     }, { nullable: true, optional: true });
 
     var ANNUAL_SUBJECT = obj({
         name: str(),
+        group: str({ nullable: true, optional: true, oneOf: ['core', 'non_core'] }),
         color: COLOR,
-        max: num(),
-        t1: ANNUAL_TERM_MARK,
-        t2: ANNUAL_TERM_MARK,
-        t3: ANNUAL_TERM_MARK,
-        annual: ANNUAL_TERM_MARK
+        max: obj({
+            test: num({ nullable: true, optional: true }),
+            exam: num({ nullable: true, optional: true }),
+            total: num()
+        }),
+        terms: obj({
+            '1': ANNUAL_CELL,
+            '2': ANNUAL_CELL,
+            '3': ANNUAL_CELL
+        }),
+        annual: obj({
+            test: num({ nullable: true, optional: true }),
+            exam: num({ nullable: true, optional: true }),
+            total: num({ nullable: true }),
+            max: num({ nullable: true, optional: true }),
+            percentage: num({ nullable: true, optional: true }),
+            grade: str({ nullable: true, optional: true })
+        })
     });
 
     var ANNUAL_TERM_SUMMARY = obj({
         total: num({ nullable: true }),
         max: num({ nullable: true }),
-        average: num({ nullable: true }),
-        rank: int({ nullable: true })
+        percentage: num({ nullable: true }),
+        rank: int({ nullable: true }),
+        class_size: int({ nullable: true, optional: true })
+    }, { nullable: true, optional: true });
+
+    var ANNUAL_TOTALS = obj({
+        total: num({ nullable: true }),
+        max: num({ nullable: true }),
+        percentage: num({ nullable: true }),
+        grade: str({ nullable: true, optional: true }),
+        rank: int({ nullable: true }),
+        class_size: int({ nullable: true, optional: true })
     }, { nullable: true, optional: true });
 
     var ANNUAL_REPORT = obj({
         subjects: arr(ANNUAL_SUBJECT),
         terms: obj({
-            t1: ANNUAL_TERM_SUMMARY,
-            t2: ANNUAL_TERM_SUMMARY,
-            t3: ANNUAL_TERM_SUMMARY
+            '1': ANNUAL_TERM_SUMMARY,
+            '2': ANNUAL_TERM_SUMMARY,
+            '3': ANNUAL_TERM_SUMMARY
         }, { optional: true }),
+        annual: ANNUAL_TOTALS,
+        conduct: any({ nullable: true, optional: true }),
+        second_sitting: any({ nullable: true, optional: true }),
+        decisions: obj({
+            first: any({ nullable: true, optional: true }),
+            final: any({ nullable: true, optional: true })
+        }, { nullable: true, optional: true }),
         promotion: str({ nullable: true, optional: true, oneOf: [PROMOTION.PROMOTED, PROMOTION.REPEAT] }),
         comment: str({ nullable: true, optional: true }),
         headmaster: str({ nullable: true, optional: true })
     });
 
     var ANNUAL_REPORT_STATUS = freeze({
-        status: 'proposed',
-        liveInBackend: false,
-        note: 'Contract v2 lists the annual report as PROPOSED. The live API does not produce it yet.'
+        status: 'live',
+        liveInBackend: true,
+        note: 'Produced by elf_sync.py annual (see ELF_Backend_Contract_v2.md section 4).'
     });
 
     /* ── Details ──────────────────────────────────────────────────── */
@@ -773,7 +808,6 @@
         if (action === ACTIONS.REPORT && state === STATES.OK && isObj(response.report)) {
             if (response.term === 'annual') {
                 check(response.report, ANNUAL_REPORT, 'report', errors, warnings, false);
-                warnings.push(problem('report', 'proposed_shape', ANNUAL_REPORT_STATUS.note));
             } else if (isTerm(response.term)) {
                 check(response.report, TERM_REPORT, 'report', errors, warnings, false);
             }

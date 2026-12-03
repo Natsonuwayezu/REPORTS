@@ -6,83 +6,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="robots" content="noindex,nofollow">
     <meta name="referrer" content="no-referrer">
-    <meta name="theme-color" content="#c0242c">
-    <title>Enter PIN · Ecole La Fontaine</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="../shared/tokens.css">
-    <link rel="stylesheet" href="../shared/base.css">
-    <link rel="stylesheet" href="../shared/components.css">
-    <link rel="stylesheet" href="../shared/layout.css">
+    <title>Enter PIN · ECOLE LA FONTAINE</title>
+
+    <link rel="stylesheet" href="../shared/css/tokens.css">
+    <link rel="stylesheet" href="../shared/css/base.css">
+    <link rel="stylesheet" href="../shared/css/components.css">
+    <link rel="stylesheet" href="../shared/css/layout.css">
+    <link rel="stylesheet" href="../shared/css/pages.css">
+
     <style>
-        /* ═══════════════ PAGE-SPECIFIC ═══════════════ */
-
-        .pin-page {
-            max-width: 420px;
-            margin: 0 auto;
-            padding-top: var(--sp-6);
-        }
-
-        .pin-hero {
-            text-align: center;
-            margin-bottom: var(--sp-7);
-        }
-
-        .pin-hero__icon {
-            width: 72px;
-            height: 72px;
-            border-radius: var(--r-full);
-            background: var(--accent-soft);
-            color: var(--accent);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto var(--sp-5);
-            font-size: 28px;
-        }
-
-        .pin-hero__title {
-            font-family: var(--font-display);
-            font-size: var(--fs-fluid-2xl);
-            font-weight: var(--fw-bold);
-            color: var(--fg-strong);
-            line-height: var(--lh-tight);
-            letter-spacing: var(--tracking-tight);
-        }
-
-        .pin-hero__sub {
-            margin-top: var(--sp-3);
-            font-size: var(--fs-base);
-            color: var(--fg-muted);
-            line-height: var(--lh-loose);
-            max-width: 380px;
-            margin-inline: auto;
-        }
-
-        .pin-form {
-            display: flex;
-            flex-direction: column;
-            gap: var(--sp-5);
-        }
-
-        .pin-form__label {
-            display: block;
-            text-align: center;
-            font-size: var(--fs-sm);
-            font-weight: var(--fw-semibold);
-            color: var(--fg-strong);
-            margin-bottom: var(--sp-3);
-        }
-
-        /* ═════════════ PIN boxes: the core interaction ═════════════ */
-        .elf-pin {
+        /* ── PIN SPECIFIC STYLES ── */
+        .pin-container {
             display: flex;
             gap: var(--sp-2);
             justify-content: center;
             flex-wrap: nowrap;
             transition: transform var(--dur-3) var(--ease-out);
+            margin: var(--sp-5) 0;
         }
 
-        .elf-pin__box {
+        .pin-box {
             position: relative;
             width: clamp(40px, 11vw, 50px);
             height: clamp(50px, 13.5vw, 60px);
@@ -95,73 +38,52 @@
             background: var(--bg-surface);
             color: var(--fg-strong);
             padding: 0;
-            transition: border-color var(--dur-1) var(--ease-out),
-                box-shadow var(--dur-1) var(--ease-out),
-                background-color var(--dur-2) var(--ease-out),
-                color var(--dur-2) var(--ease-out),
-                transform var(--dur-2) var(--ease-out);
+            transition: all var(--dur-1) var(--ease-out);
+            -webkit-text-security: none;
         }
 
-        .elf-pin__box:focus {
+        .pin-box:focus {
             outline: none;
             border-color: var(--accent);
             box-shadow: var(--shadow-focus);
         }
 
-        .elf-pin__box[data-filled="true"] {
+        .pin-box[data-filled="true"] {
             border-color: var(--bd-strong);
             background: var(--bg-surface-alt);
         }
 
-        /* When filled but not focused, keep the border clearly visible */
-        .elf-pin__box[data-masked="true"][data-filled="true"] {
-            border-color: var(--bd-strong);
-            background: var(--bg-surface-alt);
-        }
-
-        /* Native input rendering: real digits when revealed, native password dots when masked. */
-        .elf-pin__box {
-            color: var(--fg-strong);
-            caret-color: var(--accent);
-            -webkit-text-security: none;
-        }
-
-        .elf-pin__box[data-masked="true"] {
+        .pin-box[data-masked="true"] {
             -webkit-text-security: disc;
         }
 
-        .elf-pin__box::selection {
-            background: var(--accent-soft);
-            color: var(--fg-strong);
-        }
-
-        /* Wave: boxes flash gold, one after another, left to right */
-        .elf-pin[data-state="verifying"] .elf-pin__box {
+        /* ── ANIMATIONS ── */
+        .pin-container[data-state="verifying"] .pin-box {
             border-color: var(--gold);
             background: var(--gold-soft);
         }
 
-        .elf-pin[data-state="verifying"] .elf-pin__box:nth-child(1) {
+        .pin-container[data-state="verifying"] .pin-box:nth-child(1) {
             animation: pin-wave 0.6s var(--ease-out) 0s both;
         }
 
-        .elf-pin[data-state="verifying"] .elf-pin__box:nth-child(2) {
+        .pin-container[data-state="verifying"] .pin-box:nth-child(2) {
             animation: pin-wave 0.6s var(--ease-out) 0.08s both;
         }
 
-        .elf-pin[data-state="verifying"] .elf-pin__box:nth-child(3) {
+        .pin-container[data-state="verifying"] .pin-box:nth-child(3) {
             animation: pin-wave 0.6s var(--ease-out) 0.16s both;
         }
 
-        .elf-pin[data-state="verifying"] .elf-pin__box:nth-child(4) {
+        .pin-container[data-state="verifying"] .pin-box:nth-child(4) {
             animation: pin-wave 0.6s var(--ease-out) 0.24s both;
         }
 
-        .elf-pin[data-state="verifying"] .elf-pin__box:nth-child(5) {
+        .pin-container[data-state="verifying"] .pin-box:nth-child(5) {
             animation: pin-wave 0.6s var(--ease-out) 0.32s both;
         }
 
-        .elf-pin[data-state="verifying"] .elf-pin__box:nth-child(6) {
+        .pin-container[data-state="verifying"] .pin-box:nth-child(6) {
             animation: pin-wave 0.6s var(--ease-out) 0.40s both;
         }
 
@@ -179,68 +101,34 @@
             }
         }
 
-        /* Slight lift of the whole row during verify (after wave) */
-        .elf-pin[data-state="verifying"] {
-            animation: pin-lift 0.55s var(--ease-out) 0.5s forwards;
-        }
-
-        @keyframes pin-lift {
-            0% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-3px);
-            }
-
-            100% {
-                transform: translateY(0);
-            }
-        }
-
-        /* Loading state keeps the entered PIN visible and stable during verification. */
-        .elf-pin[data-state="loading"] .elf-pin__box {
-            border-color: var(--gold);
-            background: var(--gold-tint);
-        }
-
-        /* Success: boxes turn green */
-        .elf-pin[data-state="success"] .elf-pin__box {
+        .pin-container[data-state="success"] .pin-box {
             border-color: var(--ok);
             background: var(--ok-soft);
+            color: var(--ok-fg);
             animation: pin-success-pop 0.35s var(--ease-out) both;
         }
 
-        .elf-pin[data-state="success"] .elf-pin__box {
-            color: var(--ok-fg);
-            -webkit-text-security: none;
-        }
-
-        .elf-pin[data-state="success"] .elf-pin__box::placeholder {
-            color: var(--ok-fg);
-        }
-
-        .elf-pin[data-state="success"] .elf-pin__box:nth-child(1) {
+        .pin-container[data-state="success"] .pin-box:nth-child(1) {
             animation-delay: 0s;
         }
 
-        .elf-pin[data-state="success"] .elf-pin__box:nth-child(2) {
+        .pin-container[data-state="success"] .pin-box:nth-child(2) {
             animation-delay: 0.05s;
         }
 
-        .elf-pin[data-state="success"] .elf-pin__box:nth-child(3) {
+        .pin-container[data-state="success"] .pin-box:nth-child(3) {
             animation-delay: 0.10s;
         }
 
-        .elf-pin[data-state="success"] .elf-pin__box:nth-child(4) {
+        .pin-container[data-state="success"] .pin-box:nth-child(4) {
             animation-delay: 0.15s;
         }
 
-        .elf-pin[data-state="success"] .elf-pin__box:nth-child(5) {
+        .pin-container[data-state="success"] .pin-box:nth-child(5) {
             animation-delay: 0.20s;
         }
 
-        .elf-pin[data-state="success"] .elf-pin__box:nth-child(6) {
+        .pin-container[data-state="success"] .pin-box:nth-child(6) {
             animation-delay: 0.25s;
         }
 
@@ -258,17 +146,12 @@
             }
         }
 
-        /* Wrong PIN: shake the row, boxes flash red */
-        .elf-pin[data-state="error"] .elf-pin__box {
+        .pin-container[data-state="error"] .pin-box {
             border-color: var(--err);
             background: var(--err-soft);
         }
 
-        .elf-pin[data-state="error"] .elf-pin__box::after {
-            color: var(--err-fg);
-        }
-
-        .elf-pin[data-state="error"] {
+        .pin-container[data-state="error"] {
             animation: pin-shake 0.4s var(--ease-out);
         }
 
@@ -296,140 +179,30 @@
             }
         }
 
-        /* Whole-page fade-out on success before routing */
-        body[data-leaving="true"] .elf-app__main {
-            animation: page-leave 0.4s var(--ease-in) forwards;
-        }
-
-        @keyframes page-leave {
-            to {
-                opacity: 0;
-                transform: translateY(-6px);
-            }
-        }
-
-        /* Respect reduced motion */
-        @media (prefers-reduced-motion: reduce) {
-
-            .elf-pin[data-state="verifying"] .elf-pin__box,
-            .elf-pin[data-state="verifying"],
-            .elf-pin[data-state="success"] .elf-pin__box,
-            .elf-pin[data-state="error"],
-            body[data-leaving="true"] .elf-app__main {
-                animation: none !important;
-            }
-
-            .elf-pin[data-state="loading"] .elf-pin__box::after {
-                animation-duration: 1.2s;
-            }
-        }
-
-        /* Error banner */
-        .pin-form__error {
+        .pin-error {
             display: none;
-            align-items: flex-start;
-            gap: var(--sp-2);
-            padding: var(--sp-3) var(--sp-4);
             background: var(--err-soft);
             color: var(--err-fg);
-            border: 1px solid rgba(179, 38, 30, 0.25);
+            padding: var(--sp-3) var(--sp-4);
             border-radius: var(--r-md);
             font-size: var(--fs-sm);
-            line-height: var(--lh-snug);
-            animation: pin-error-in 0.25s var(--ease-out);
-        }
-
-        .pin-form__error[data-visible="true"] {
-            display: flex;
-        }
-
-        .pin-form__error i {
-            flex: 0 0 auto;
-            margin-top: 1px;
-        }
-
-        @keyframes pin-error-in {
-            from {
-                opacity: 0;
-                transform: translateY(-4px);
-            }
-
-            to {
-                opacity: 1;
-                transform: none;
-            }
-        }
-
-        .pin-form__actions {
-            display: flex;
-            flex-direction: column;
-            gap: var(--sp-3);
-            margin-top: var(--sp-2);
-        }
-
-        .pin-help {
             text-align: center;
-            font-size: var(--fs-sm);
-            color: var(--fg-muted);
-            line-height: var(--lh-base);
-            margin-top: var(--sp-5);
+            margin-bottom: var(--sp-4);
         }
 
-        .pin-help a {
-            color: var(--accent);
-            font-weight: var(--fw-semibold);
-        }
-
-        /* Lockout */
-        .lockout {
-            display: none;
-            text-align: center;
-            padding: var(--sp-6) 0;
-        }
-
-        .lockout[data-visible="true"] {
+        .pin-error[data-visible="true"] {
             display: block;
-            animation: pin-error-in 0.3s var(--ease-out);
         }
 
-        .lockout__icon {
-            width: 72px;
-            height: 72px;
-            border-radius: var(--r-full);
-            background: var(--err-soft);
-            color: var(--err-fg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto var(--sp-5);
-            font-size: 30px;
-        }
-
-        .lockout__title {
-            font-family: var(--font-display);
-            font-size: var(--fs-fluid-xl);
-            font-weight: var(--fw-bold);
-            color: var(--fg-strong);
-            margin-bottom: var(--sp-2);
-        }
-
-        .lockout__body {
-            font-size: var(--fs-base);
-            color: var(--fg-muted);
-            line-height: var(--lh-loose);
-            max-width: 360px;
-            margin: 0 auto var(--sp-5);
-        }
-
-        /* Dev panel */
+        /* Dev Panel */
         .dev-panel {
             position: fixed;
-            bottom: var(--sp-4);
-            right: var(--sp-4);
-            z-index: var(--z-toast);
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
             display: none;
             flex-direction: column;
-            gap: var(--sp-2);
+            gap: 8px;
             align-items: flex-end;
         }
 
@@ -438,553 +211,343 @@
         }
 
         .dev-panel__toggle {
-            width: 44px;
-            height: 44px;
-            border-radius: var(--r-full);
-            background: var(--fg-strong);
-            color: var(--fg-inverse);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #333;
+            color: #fff;
+            border: 2px solid #fff;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: var(--shadow-lg);
+            font-size: 20px;
             cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
         }
 
-        .dev-panel__body {
-            background: var(--bg-elevated);
-            border: 1px solid var(--bd-base);
-            border-radius: var(--r-md);
-            padding: var(--sp-3);
-            box-shadow: var(--shadow-xl);
+        .dev-panel__menu {
             display: none;
-            max-width: 260px;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
             flex-direction: column;
-            gap: 4px;
+            gap: 6px;
+            color: #333;
+            font-family: monospace;
+            font-size: 12px;
         }
 
-        .dev-panel[data-open="true"] .dev-panel__body {
+        .dev-panel[data-open="true"] .dev-panel__menu {
             display: flex;
         }
 
-        .dev-panel__heading {
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--fg-soft);
-            margin-bottom: 2px;
-        }
-
         .dev-panel button {
-            padding: 4px 8px;
-            border-radius: 4px;
-            background: var(--bg-surface-alt);
-            color: var(--fg-base);
-            border: 1px solid var(--bd-subtle);
+            padding: 8px 12px;
             text-align: left;
-            font-family: var(--font-mono);
-            font-size: 11px;
-            line-height: 1.5;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: monospace;
         }
 
         .dev-panel button:hover {
-            background: var(--accent-soft);
-            color: var(--accent);
-            border-color: var(--accent);
-        }
-
-        .dev-panel button[data-active="true"] {
-            background: var(--accent);
-            color: #fff;
-            border-color: var(--accent);
-        }
-
-        @media print {
-
-            .elf-topbar,
-            .elf-footer,
-            .dev-panel,
-            .elf-skip,
-            .pin-help {
-                display: none !important;
-            }
+            background: #ddd;
         }
     </style>
 </head>
 
-<body class="elf-page">
-
-    <a href="#main" class="elf-skip">Skip to content</a>
+<body class="elf-page lp-page" data-page="pin">
 
     <div class="elf-app elf-app--parent">
-
-        <div data-elf-topbar data-title="Ecole La Fontaine" data-sub-en="Parent Portal" data-sub-fr="Portail Parent"
-            data-sub-rw="Urubuga rw'Umubyeyi" data-back="01-landing.html" data-help="18-help.html"></div>
-
-        <main id="main" class="elf-app__main">
-            <div class="pin-page">
-
-                <div class="pin-hero">
-                    <div class="pin-hero__icon" aria-hidden="true">
-                        <i class="fa-solid fa-lock"></i>
-                    </div>
-                    <h1 class="pin-hero__title">
-                        <span data-lang="en">Enter your PIN</span>
-                        <span data-lang="fr" hidden>Saisissez votre code PIN</span>
-                        <span data-lang="rw" hidden>Andika PIN yawe</span>
-                    </h1>
-                    <p class="pin-hero__sub">
-                        <span data-lang="en">This student's records are protected. Enter the 6-digit PIN to
-                            continue.</span>
-                        <span data-lang="fr" hidden>Les résultats de cet élève sont protégés. Entrez le code PIN à 6
-                            chiffres pour continuer.</span>
-                        <span data-lang="rw" hidden>Amakuru y'uyu munyeshuri ararinzwe. Andika PIN y'imibare 6 kugira ngo
-                            ukomeze.</span>
-                    </p>
-                </div>
-
-                <form class="pin-form" id="pin-form" autocomplete="off" novalidate>
-                    <div>
-                        <label class="pin-form__label" for="pin-0">
-                            <span data-lang="en">6-digit PIN</span>
-                            <span data-lang="fr" hidden>Code PIN à 6 chiffres</span>
-                            <span data-lang="rw" hidden>PIN y'imibare 6</span>
-                        </label>
-                        <div class="elf-pin" id="pin-boxes" role="group" aria-label="PIN">
-                            <input class="elf-pin__box" id="pin-0" type="text" inputmode="numeric" pattern="[0-9]*"
-                                maxlength="1" autocomplete="off" aria-label="PIN digit 1">
-                            <input class="elf-pin__box" id="pin-1" type="text" inputmode="numeric" pattern="[0-9]*"
-                                maxlength="1" autocomplete="off" aria-label="PIN digit 2">
-                            <input class="elf-pin__box" id="pin-2" type="text" inputmode="numeric" pattern="[0-9]*"
-                                maxlength="1" autocomplete="off" aria-label="PIN digit 3">
-                            <input class="elf-pin__box" id="pin-3" type="text" inputmode="numeric" pattern="[0-9]*"
-                                maxlength="1" autocomplete="off" aria-label="PIN digit 4">
-                            <input class="elf-pin__box" id="pin-4" type="text" inputmode="numeric" pattern="[0-9]*"
-                                maxlength="1" autocomplete="off" aria-label="PIN digit 5">
-                            <input class="elf-pin__box" id="pin-5" type="text" inputmode="numeric" pattern="[0-9]*"
-                                maxlength="1" autocomplete="off" aria-label="PIN digit 6">
-                        </div>
-                        <span class="elf-sr" id="pin-announce" aria-live="polite"></span>
-                    </div>
-
-                    <div class="pin-form__error" id="pin-error" role="alert" aria-live="assertive">
-                        <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
-                        <span id="pin-error-text">
-                            <span data-lang="en">Wrong PIN. Please try again.</span>
-                            <span data-lang="fr" hidden>Code PIN incorrect. Veuillez réessayer.</span>
-                            <span data-lang="rw" hidden>PIN wanditse si yo. Ongera ugerageze.</span>
-                        </span>
-                    </div>
-
-                    <div class="pin-form__actions">
-                        <button type="submit" class="elf-btn elf-btn--primary elf-btn--xl elf-btn--full" id="pin-submit"
-                            disabled>
-                            <span data-lang="en">Continue</span>
-                            <span data-lang="fr" hidden>Continuer</span>
-                            <span data-lang="rw" hidden>Komeza</span>
-                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                        </button>
-                        <a href="01-landing.html" class="elf-btn elf-btn--ghost elf-btn--full">
-                            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                            <span data-lang="en">Back</span>
-                            <span data-lang="fr" hidden>Retour</span>
-                            <span data-lang="rw" hidden>Subira inyuma</span>
-                        </a>
-                    </div>
-                </form>
-
-                <div class="lockout" id="lockout" data-visible="false" role="alert" aria-live="assertive">
-                    <div class="lockout__icon" aria-hidden="true">
-                        <i class="fa-solid fa-clock"></i>
-                    </div>
-                    <h2 class="lockout__title">
-                        <span data-lang="en">Too many attempts</span>
-                        <span data-lang="fr" hidden>Trop de tentatives</span>
-                        <span data-lang="rw" hidden>Wagerageje inshuro nyinshi</span>
-                    </h2>
-                    <p class="lockout__body">
-                        <span data-lang="en">For your security, this PIN is locked for 15 minutes. Please try again
-                            later or contact the school office.</span>
-                        <span data-lang="fr" hidden>Pour votre sécurité, ce code PIN est verrouillé pendant 15 minutes.
-                            Réessayez plus tard ou contactez le secrétariat.</span>
-                        <span data-lang="rw" hidden>Kubera umutekano wawe, ntushobora kongera kugerageza gukoresha iyi PIN mu gihe cy'iminota 15. Ongera ugerageze
-                            nyuma y'icyo gihe cyangwa uvugane n'ubuyobozi bw'ishuri.</span>
-                    </p>
-                    <a href="01-landing.html" class="elf-btn elf-btn--ghost">
-                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                        <span data-lang="en">Back to landing</span>
-                        <span data-lang="fr" hidden>Retour</span>
-                        <span data-lang="rw" hidden>Subira inyuma</span>
-                    </a>
-                </div>
-
-                <p class="pin-help">
-                    <span data-lang="en">Forgot or lost your PIN? </span>
-                    <span data-lang="fr" hidden>PIN oublié ou perdu ? </span>
-                    <span data-lang="rw" hidden>Wibagiwe PIN yawe cyangwa warayibuze? </span>
-                    <span data-lang="en">Contact the school office.</span>
-                    <span data-lang="fr" hidden>Contactez le secrétariat.</span>
-                    <span data-lang="rw" hidden>Baza ku biro by'ishuri.</span>
-                </p>
-
-            </div>
-        </main>
-
-        <footer class="elf-footer">
-            <span data-lang="en">© 2026 Ecole La Fontaine · Rubavu, Rwanda</span>
-            <span data-lang="fr" hidden>© 2026 Ecole La Fontaine · Rubavu, Rwanda</span>
-            <span data-lang="rw" hidden>© 2026 Ecole La Fontaine · Rubavu, Rwanda</span>
-        </footer>
+        <div data-elf-topbar data-subtitle="pin.page_title" data-back="index.html" data-help="help.html"></div>
+        <main id="main" class="elf-app__main"></main>
     </div>
 
-    <div class="dev-panel" id="dev-panel" data-open="false">
-        <div class="dev-panel__body">
-            <div class="dev-panel__heading">Preview state</div>
-            <button data-state="ok">ok · form</button>
-            <button data-state="wrong">wrong PIN (2 left)</button>
-            <button data-state="locked">pin_locked</button>
-            <button data-state="no_pin">no_pin (skip)</button>
-            <div class="dev-panel__heading" style="margin-top:8px">Replay animation</div>
-            <button data-state="anim-verify">verify wave</button>
-            <button data-state="anim-success">success</button>
-            <button data-state="anim-error">error shake</button>
-            <button data-state="anim-loading">loading spin</button>
-        </div>
-        <div class="dev-panel__toggle" role="button" tabindex="0"
-            onclick="this.parentElement.dataset.open = this.parentElement.dataset.open === 'true' ? 'false' : 'true'"
-            aria-label="Toggle dev panel">
-            <i class="fa-solid fa-bug" aria-hidden="true"></i>
-        </div>
-    </div>
+    <div id="dev-container"></div>
 
-    <script src="../shared/mock.js"></script>
-    <script src="../shared/api.js"></script>
+    <script src="config.js"></script>
+    <script src="js/data/contract.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/data/client.js"></script>
+    <script src="js/data/provider-live.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/page.js"></script>
+
     <script>
-        /* ═══════════════════════════════════════════════════════════════════
-           MOCK DATA
-           ═══════════════════════════════════════════════════════════════════ */
-        const MOCK = {
-            correct_pin: '123456',
-            attempts_left: 3,
-            locked: false,
-            next_url: '01-landing.html',
-            // how long a typed digit stays visible before hiding
-            reveal_ms: 1000
-        };
+        // 1. Setup Dev Panel IMMEDIATELY
+        if (new URLSearchParams(location.search).get('dev') === '1') {
+            document.body.dataset.dev = '1';
+            var dev = document.createElement('div');
+            dev.className = 'dev-panel';
+            dev.innerHTML = `
+            <div class="dev-panel__menu">
+                <strong>Preview States</strong>
+                <button data-state="reset">Reset Form</button>
+                <button data-state="verify">Play Verify Wave</button>
+                <button data-state="success">Play Success</button>
+                <button data-state="error">Play Error (Shake)</button>
+                <button data-state="locked">Show Lockout Screen</button>
+            </div>
+            <div class="dev-panel__toggle">🛠</div>
+        `;
+            document.getElementById('dev-container').appendChild(dev);
 
-        /* ── Elements ───────────────────────────────────────────────── */
-        const boxGroup = document.getElementById('pin-boxes');
-        const boxes = Array.from(document.querySelectorAll('.elf-pin__box'));
-        const form = document.getElementById('pin-form');
-        const submitBtn = document.getElementById('pin-submit');
-        const errorEl = document.getElementById('pin-error');
-        const errorText = document.getElementById('pin-error-text');
-        const lockoutEl = document.getElementById('lockout');
-        const announce = document.getElementById('pin-announce');
-
-        /* timers per box, so re-entering cancels a previous hide */
-        const hideTimers = new Map();
-
-        /* ── Visibility toggle: show digit, then hide ───────────────── */
-        function revealDigit(box) {
-            if (!box.value) return;
-            const t = hideTimers.get(box);
-            if (t) clearTimeout(t);
-            box.type = 'text';
-            box.dataset.masked = 'false';
-            box.dataset.filled = 'true';
-            const timer = setTimeout(() => maskDigit(box), MOCK.reveal_ms);
-            hideTimers.set(box, timer);
-        }
-
-        function maskDigit(box) {
-            const t = hideTimers.get(box);
-            if (t) clearTimeout(t);
-            hideTimers.delete(box);
-            if (!box.value) {
-                box.type = 'text';
-                box.dataset.masked = 'false';
-                box.dataset.filled = 'false';
-                return;
-            }
-            box.type = 'password';
-            box.dataset.masked = 'true';
-            box.dataset.filled = 'true';
-        }
-
-        function refreshSubmitState() {
-            submitBtn.disabled = getPin().length !== 6
-                || boxGroup.dataset.state === 'verifying'
-                || boxGroup.dataset.state === 'loading';
-        }
-
-        function getPin() {
-            return boxes.map(b => b.value).join('');
-        }
-
-        function clearError() {
-            errorEl.dataset.visible = 'false';
-        }
-
-        /* ── Input wiring ───────────────────────────────────────────── */
-        boxes.forEach((box, idx) => {
-            box.addEventListener('input', () => {
-                const v = box.value.replace(/\D/g, '');
-                box.value = v.slice(-1); // keep last typed digit only
-                box.dataset.filled = box.value ? 'true' : 'false';
-                clearError();
-                if (box.value) {
-                    revealDigit(box);
-                    if (idx < boxes.length - 1) boxes[idx + 1].focus();
-                    announce.textContent = 'Digit ' + (idx + 1) + ' of 6 entered';
-                } else {
-                    maskDigit(box);
-                }
-                refreshSubmitState();
-            });
-
-            box.addEventListener('keydown', (e) => {
-                if (e.key === 'Backspace' && !box.value && idx > 0) {
-                    const prev = boxes[idx - 1];
-                    prev.value = '';
-                    prev.dataset.filled = 'false';
-                    maskDigit(prev);
-                    prev.focus();
-                    refreshSubmitState();
-                }
-                if (e.key === 'ArrowLeft' && idx > 0) boxes[idx - 1].focus();
-                if (e.key === 'ArrowRight' && idx < boxes.length - 1) boxes[idx + 1].focus();
-            });
-
-            box.addEventListener('paste', (e) => {
-                e.preventDefault();
-                const text = (e.clipboardData || window.clipboardData).getData('text');
-                const digits = text.replace(/\D/g, '').slice(0, 6).split('');
-                digits.forEach((d, i) => {
-                    if (boxes[i]) {
-                        const oldTimer = hideTimers.get(boxes[i]);
-                        if (oldTimer) clearTimeout(oldTimer);
-                        hideTimers.delete(boxes[i]);
-                        boxes[i].value = d;
-                        boxes[i].type = 'password';
-                        boxes[i].dataset.filled = 'true';
-                        boxes[i].dataset.masked = 'true';   // pasted = show native password dot
-                    }
-                });
-                const nextEmpty = boxes.findIndex(b => !b.value);
-                (boxes[nextEmpty] || boxes[boxes.length - 1]).focus();
-                refreshSubmitState();
-                clearError();
-            });
-
-            box.addEventListener('focus', () => {
-                // Clicking into a filled box re-shows the digit for another 1 s,
-                // then it hides again. Useful if the parent wants to double-check.
-                if (box.value) revealDigit(box);
-                box.select();
-            });
-
-        });
-
-        boxes[0].focus();
-
-        /* ── Verification sequence ──────────────────────────────────── */
-        const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-
-        async function runVerifySequence() {
-            // 1. Wave flash (gold)
-            boxGroup.dataset.state = 'verifying';
-            refreshSubmitState();
-            await sleep(1100); // wave + lift
-
-            // 2. Loading spin
-            boxGroup.dataset.state = 'loading';
-            await sleep(900); // simulate server round-trip
-
-            return true; // resolved; caller decides success vs error
-        }
-
-        function setSuccess() {
-            boxGroup.dataset.state = 'success';
-            boxes.forEach(box => {
-                box.type = 'text';
-                box.value = '✓';
-                box.dataset.masked = 'false';
-            });
-            announce.textContent = 'Verified. Redirecting.';
-        }
-        function setError() {
-            boxGroup.dataset.state = 'error';
-            announce.textContent = 'Wrong PIN. Try again.';
-        }
-        function clearState() {
-            boxGroup.dataset.state = '';
-        }
-
-        /* ── Submit ─────────────────────────────────────────────────── */
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const pin = getPin();
-            if (pin.length !== 6) return;
-            if (MOCK.locked) { showLockout(); return; }
-            if (boxGroup.dataset.state === 'verifying' || boxGroup.dataset.state === 'loading') return;
-
-            const vr = await Promise.all([ELF.call('verify_pin', { pin: pin }), runVerifySequence()]).then(a => a[0]);
-            if (['paused', 'locked', 'not_found'].indexOf(vr.state) >= 0) { location.href = '01-landing.html'; return; }
-            if (vr.state === 'pin_locked') { MOCK.locked = true; showLockout(); return; }
-            if (vr.state === 'network_error' || vr.state === 'server_error') { resetToForm(); return; }
-            if (vr.state === 'ok' || vr.state === 'no_pin') {
-                if (vr.session) ELF.setSession(vr.session);
-                setSuccess();
-                document.body.dataset.leaving = 'true';
-                await sleep(600);
-                window.location.href = MOCK.next_url;
-                return;
-            }
-
-            // Wrong PIN
-            MOCK.attempts_left = (typeof vr.attempts_left === 'number') ? vr.attempts_left : MOCK.attempts_left - 1;
-            setError();
-            await sleep(500); // let the shake finish
-
-            if (MOCK.attempts_left <= 0) {
-                MOCK.locked = true;
-                showLockout();
-                return;
-            }
-
-            // reset form for retry
-            boxes.forEach(b => {
-                const timer = hideTimers.get(b);
-                if (timer) clearTimeout(timer);
-                hideTimers.delete(b);
-                b.value = '';
-                b.type = 'text';
-                b.dataset.filled = 'false';
-                b.dataset.masked = 'false';
-            });
-            refreshSubmitState();
-            clearState();
-            boxes[0].focus();
-            showError(MOCK.attempts_left);
-        });
-
-        /* ── Error text with attempts remaining ─────────────────────── */
-        function showError(attemptsLeft) {
-            const lang = document.documentElement.getAttribute('lang') || 'en';
-            const messages = {
-                1: {
-                    en: 'Wrong PIN. 1 attempt left.',
-                    fr: 'Code PIN incorrect. 1 tentative restante.',
-                    rw: 'PIN wanditse si yo. Usigaranye igerageza rimwe.'
-                },
-                2: {
-                    en: 'Wrong PIN. 2 attempts left.',
-                    fr: 'Code PIN incorrect. 2 tentatives restantes.',
-                    rw: 'PIN wanditse si yo. Usigaranye amagerageza abiri.'
-                }
+            dev.querySelector('.dev-panel__toggle').onclick = function () {
+                dev.dataset.open = dev.dataset.open === 'true' ? 'false' : 'true';
             };
-            const msg = messages[attemptsLeft] || {
-                en: 'Wrong PIN. Please try again.',
-                fr: 'Code PIN incorrect. Veuillez réessayer.',
-                rw: 'PIN wanditse si yo. Ongera ugerageze.'
-            };
-            errorText.innerHTML =
-                '<span data-lang="en"' + (lang === 'en' ? '' : ' hidden') + '>' + msg.en + '</span>' +
-                '<span data-lang="fr"' + (lang === 'fr' ? '' : ' hidden') + '>' + msg.fr + '</span>' +
-                '<span data-lang="rw"' + (lang === 'rw' ? '' : ' hidden') + '>' + msg.rw + '</span>';
-            errorEl.dataset.visible = 'true';
         }
 
-        /* ── Lockout ────────────────────────────────────────────────── */
-        function showLockout() {
-            form.style.display = 'none';
-            lockoutEl.dataset.visible = 'true';
-        }
+        // 2. Start the App
+        ElfPage.start(function (app, Page) {
 
-        function resetToForm() {
-            form.style.display = '';
-            lockoutEl.dataset.visible = 'false';
-            boxes.forEach(b => {
-                const timer = hideTimers.get(b);
-                if (timer) clearTimeout(timer);
-                hideTimers.delete(b);
-                b.value = '';
-                b.setAttribute('type', 'text');
-                b.dataset.filled = 'false';
-                b.dataset.masked = 'false';
-            });
-            boxes[0].focus();
-            refreshSubmitState();
-            clearError();
-            clearState();
-        }
+            var main = document.getElementById('main');
+            var nextPage = new URLSearchParams(location.search).get('next') || 'select';
+            var attemptsLeft = 3;
+            var hideTimers = new Map();
 
-        /* ── Boot / dev panel ───────────────────────────────────────── */
-        window.addEventListener('DOMContentLoaded', () => {
-            const params = new URLSearchParams(location.search);
-            if (params.get('dev') === '1') document.body.dataset.dev = '1';
-            if (params.get('state') === 'locked') { MOCK.locked = true; showLockout(); }
-            if (params.get('state') === 'no_pin') { window.location.href = MOCK.next_url; }
+            function getPin() {
+                var boxes = document.querySelectorAll('.pin-box');
+                var val = '';
+                boxes.forEach(function (b) { val += b.value; });
+                return val;
+            }
 
-            document.querySelectorAll('.dev-panel button[data-state]').forEach(btn => {
-                btn.addEventListener('click', async () => {
-                    document.querySelectorAll('.dev-panel button[data-state]').forEach(b => b.dataset.active = 'false');
-                    btn.dataset.active = 'true';
-                    const s = btn.dataset.state;
+            function renderCard() {
+                var frame = Page.frame();
+                var crest = Page.crest();
 
-                    if (s === 'ok') { MOCK.locked = false; MOCK.attempts_left = 3; resetToForm(); return; }
-                    if (s === 'wrong') { MOCK.locked = false; MOCK.attempts_left = 2; resetToForm(); showError(2); return; }
-                    if (s === 'locked') { MOCK.locked = true; showLockout(); return; }
-                    if (s === 'no_pin') { window.location.href = MOCK.next_url; return; }
+                var identity = Page.h('div', { cls: 'pp-body', style: 'text-align:center' }, [
+                    Page.h('p', { cls: 'pp-kicker', text: ElfI18n.t('pin.title', 'Enter your PIN') }),
+                    Page.h('p', { cls: 'pp-text', style: 'margin-top:var(--sp-2)', text: ElfI18n.t('pin.intro', 'This student\'s records are protected. Enter the 6-digit PIN to continue.') })
+                ]);
 
-                    if (s === 'anim-verify') {
-                        resetToForm();
-                        boxes.forEach((b, i) => { b.value = String(i + 1); b.type = 'password'; b.dataset.filled = 'true'; b.dataset.masked = 'true'; });
-                        refreshSubmitState();
-                        boxGroup.dataset.state = 'verifying';
-                        await sleep(1500);
-                        clearState();
-                        resetToForm();
+                var boxes = Page.h('div', { cls: 'pin-container', id: 'pin-container' });
+                for (var i = 0; i < 6; i++) {
+                    var input = Page.h('input', {
+                        type: 'text',
+                        inputmode: 'numeric',
+                        maxlength: '1',
+                        'aria-label': 'PIN digit ' + (i + 1),
+                        cls: 'pin-box',
+                        'data-index': i
+                    });
+                    boxes.appendChild(input);
+                }
+
+                var errorBanner = Page.h('div', { cls: 'pin-error', id: 'pin-error' });
+
+                // The button is hidden because we auto-submit, but we keep it for form accessibility
+                var form = Page.h('form', { id: 'pin-form', novalidate: true, style: 'display:none' }, [
+                    boxes,
+                    errorBanner
+                ]);
+
+                form.onsubmit = function (e) {
+                    e.preventDefault();
+                    submitPin();
+                };
+
+                var links = Page.h('div', { style: 'text-align:center; margin-top:var(--sp-5); font-size:var(--fs-sm)' }, [
+                    Page.h('a', { href: Page.url('help'), text: ElfI18n.t('pin.forgot', 'Forgot or lost your PIN?'), style: 'color:var(--fg-muted); text-decoration:none;' })
+                ]);
+
+                var actions = Page.h('div', { cls: 'pp-actions' }, [form, links]);
+
+                var card = Page.h('section', { cls: 'pp', 'aria-labelledby': 'pin-title' },
+                    frame.concat([
+                        crest,
+                        Page.h('div', { cls: 'pp-rule' }),
+                        identity,
+                        actions
+                    ])
+                );
+
+                Page.mount(main, card);
+                setupPinInputs();
+            }
+
+            function setupPinInputs() {
+                var boxes = document.querySelectorAll('.pin-box');
+
+                function maskDigit(box) {
+                    var t = hideTimers.get(box);
+                    if (t) clearTimeout(t);
+                    hideTimers.delete(box);
+                    if (!box.value) {
+                        box.dataset.masked = 'false';
+                        box.dataset.filled = 'false';
                         return;
                     }
-                    if (s === 'anim-success') {
-                        resetToForm();
-                        boxes.forEach((b, i) => { b.value = String(i + 1); b.type = 'password'; b.dataset.filled = 'true'; b.dataset.masked = 'true'; });
-                        refreshSubmitState();
-                        setSuccess();
-                        await sleep(1400);
-                        clearState();
-                        resetToForm();
-                        return;
-                    }
-                    if (s === 'anim-error') {
-                        resetToForm();
-                        boxes.forEach((b, i) => { b.value = String(i + 1); b.type = 'password'; b.dataset.filled = 'true'; b.dataset.masked = 'true'; });
-                        refreshSubmitState();
-                        setError();
-                        await sleep(1400);
-                        clearState();
-                        resetToForm();
-                        return;
-                    }
-                    if (s === 'anim-loading') {
-                        resetToForm();
-                        boxes.forEach((b, i) => { b.value = String(i + 1); b.type = 'password'; b.dataset.filled = 'true'; b.dataset.masked = 'true'; });
-                        refreshSubmitState();
-                        boxGroup.dataset.state = 'loading';
-                        await sleep(1800);
-                        clearState();
-                        resetToForm();
-                        return;
-                    }
+                    box.type = 'password';
+                    box.dataset.masked = 'true';
+                    box.dataset.filled = 'true';
+                }
+
+                function revealDigit(box) {
+                    if (!box.value) return;
+                    var t = hideTimers.get(box);
+                    if (t) clearTimeout(t);
+                    box.type = 'text';
+                    box.dataset.masked = 'false';
+                    box.dataset.filled = 'true';
+                    hideTimers.set(box, setTimeout(function () { maskDigit(box); }, 1000));
+                }
+
+                boxes.forEach(function (box, idx) {
+                    box.addEventListener('input', function () {
+                        var v = this.value.replace(/\D/g, '');
+                        this.value = v.slice(-1);
+                        if (this.value) {
+                            revealDigit(this);
+                            if (idx < 5) boxes[idx + 1].focus();
+
+                            // FIX 2: Auto-verify when the 6th digit is entered
+                            if (idx === 5 && getPin().length === 6) {
+                                submitPin();
+                            }
+                        } else {
+                            maskDigit(this);
+                        }
+                        document.getElementById('pin-error').dataset.visible = 'false';
+                    });
+
+                    box.addEventListener('keydown', function (e) {
+                        if (e.key === 'Backspace' && !this.value && idx > 0) {
+                            boxes[idx - 1].focus();
+                            boxes[idx - 1].value = '';
+                            maskDigit(boxes[idx - 1]);
+                        }
+                    });
+
+                    box.addEventListener('paste', function (e) {
+                        e.preventDefault();
+                        var text = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+                        if (text.length > 0) {
+                            for (var i = 0; i < 6; i++) {
+                                if (i < text.length) {
+                                    boxes[i].value = text[i];
+                                    boxes[i].type = 'password';
+                                    boxes[i].dataset.masked = 'true';
+                                    boxes[i].dataset.filled = 'true';
+                                }
+                            }
+                            var nextEmpty = Array.from(boxes).findIndex(function (b) { return !b.value; });
+                            if (nextEmpty > -1) {
+                                boxes[nextEmpty].focus();
+                            } else {
+                                boxes[5].focus();
+                                // FIX 2: Auto-verify after paste
+                                if (getPin().length === 6) submitPin();
+                            }
+                        }
+                    });
+
+                    // FIX 1: Re-reveal the digit for 1s when the box is clicked/focused
+                    box.addEventListener('focus', function () {
+                        if (this.value) {
+                            revealDigit(this);
+                            this.select(); // Select the text so typing replaces it immediately
+                        }
+                    });
                 });
-            });
-        });
 
-        /* Re-render attempts-left text when language flips */
-        window.addEventListener('elf:lang', () => {
-            if (errorEl.dataset.visible === 'true' && MOCK.attempts_left > 0) {
-                showError(MOCK.attempts_left);
+                boxes[0].focus();
+            }
+
+            function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+            function submitPin() {
+                var pin = getPin();
+                if (pin.length !== 6) return;
+
+                // Prevent double submission
+                var container = document.getElementById('pin-container');
+                if (container.dataset.state === 'verifying' || container.dataset.state === 'loading') return;
+
+                var boxes = document.querySelectorAll('.pin-box');
+                var errorEl = document.getElementById('pin-error');
+
+                errorEl.dataset.visible = 'false';
+                container.dataset.state = 'verifying';
+
+                app.data.verifyPin(pin).then(async function (res) {
+
+                    await sleep(1100); // Let wave finish
+                    container.dataset.state = 'loading';
+
+                    if (res.state === 'ok' || res.state === 'no_pin') {
+                        container.dataset.state = 'success';
+                        boxes.forEach(function (b) { b.type = 'text'; b.value = '✓'; b.dataset.masked = 'false'; });
+
+                        await sleep(600);
+                        location.replace(Page.url(nextPage));
+                        return;
+                    }
+
+                    if (res.state === 'pin_locked') {
+                        Page.mount(main, Page.stateScreen('locked', {
+                            message: ElfI18n.t('pin.locked_body', 'For your security, this PIN is locked for 15 minutes. Please try again later or contact the school office.')
+                        }));
+                        return;
+                    }
+
+                    if (res.state === 'pin_wrong') {
+                        attemptsLeft = res.attempts_left !== undefined ? res.attempts_left : (attemptsLeft - 1);
+
+                        container.dataset.state = 'error';
+                        await sleep(400);
+
+                        container.dataset.state = '';
+                        boxes.forEach(function (b) { b.value = ''; b.type = 'text'; b.dataset.filled = 'false'; b.dataset.masked = 'false'; });
+                        boxes[0].focus();
+
+                        var msg = attemptsLeft === 1 ? ElfI18n.t('pin.wrong.one', 'Wrong PIN. 1 attempt left.') : ElfI18n.t('pin.wrong.other', 'Wrong PIN. ' + attemptsLeft + ' attempts left.');
+                        errorEl.textContent = msg;
+                        errorEl.dataset.visible = 'true';
+                        return;
+                    }
+
+                    var c = Page.classify(res);
+                    Page.mount(main, Page.stateScreen(c.state || 'server_error'));
+                });
+            }
+
+            ElfI18n.onChange(function () {
+                renderCard();
+            });
+
+            renderCard();
+
+            // 3. Attach Dev Panel Button Listeners
+            if (new URLSearchParams(location.search).get('dev') === '1') {
+                document.querySelectorAll('.dev-panel button[data-state]').forEach(function (btn) {
+                    btn.onclick = async function () {
+                        var state = btn.dataset.state;
+                        var container = document.getElementById('pin-container');
+                        var boxes = document.querySelectorAll('.pin-box');
+
+                        if (state === 'reset') {
+                            renderCard();
+                        } else if (state === 'verify') {
+                            container.dataset.state = 'verifying';
+                            setTimeout(function () { container.dataset.state = ''; }, 1500);
+                        } else if (state === 'success') {
+                            container.dataset.state = 'success';
+                            boxes.forEach(function (b) { b.type = 'text'; b.value = '✓'; b.dataset.masked = 'false'; });
+                        } else if (state === 'error') {
+                            container.dataset.state = 'error';
+                            setTimeout(function () { container.dataset.state = ''; }, 1000);
+                        } else if (state === 'locked') {
+                            Page.mount(main, Page.stateScreen('locked', {
+                                message: ElfI18n.t('pin.locked_body', 'For your security, this PIN is locked for 15 minutes. Please try again later or contact the school office.')
+                            }));
+                        }
+                    };
+                });
             }
         });
     </script>
