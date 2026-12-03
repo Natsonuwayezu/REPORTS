@@ -113,25 +113,67 @@
     scheduleScan();
   }
 
+  /* QR decoder: the browser's own BarcodeDetector when it reads QR codes (Chrome on Android, Edge...),
+     otherwise the jsQR library (Firefox, Safari, Chrome on Windows/Mac...). jsQR is loaded only when needed:
+     first from js/vendor/jsQR.js if you put it there, otherwise from unpkg. */
+  var decoderPromise = null;
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src; s.async = true;
+      s.onload = function () { resolve(); };
+      s.onerror = function () { s.remove(); reject(new Error('load failed')); };
+      document.head.appendChild(s);
+    });
+  }
+  function getDecoder() {
+    if (decoderPromise) return decoderPromise;
+    decoderPromise = (async function () {
+      if ('BarcodeDetector' in window) {
+        try {
+          var formats = await window.BarcodeDetector.getSupportedFormats();
+          if (formats.indexOf('qr_code') !== -1) return new window.BarcodeDetector({ formats: ['qr_code'] });
+        } catch (e) { /* fall through to jsQR */ }
+      }
+      if (typeof window.jsQR !== 'function') {
+        try { await loadScript('js/vendor/jsQR.js'); } catch (e1) { /* not bundled */ }
+      }
+      if (typeof window.jsQR !== 'function') {
+        await loadScript('https://unpkg.com/jsqr@1.4.0/dist/jsQR.js');
+      }
+      var canvas = document.createElement('canvas');
+      var ctx = canvas.getContext('2d', { willReadFrequently: true });
+      return {
+        detect: async function (src) {
+          var w = src.videoWidth || src.naturalWidth || src.width;
+          var h = src.videoHeight || src.naturalHeight || src.height;
+          if (!w || !h) return [];
+          var scale = Math.min(1, 1000 / Math.max(w, h));
+          canvas.width = Math.round(w * scale); canvas.height = Math.round(h * scale);
+          ctx.drawImage(src, 0, 0, canvas.width, canvas.height);
+          var img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          var res = window.jsQR(img.data, img.width, img.height, { inversionAttempts: 'attemptBoth' });
+          return res && res.data ? [{ rawValue: res.data }] : [];
+        }
+      };
+    })();
+    decoderPromise.catch(function () { decoderPromise = null; });
+    return decoderPromise;
+  }
+
   async function startCamera() {
     setStatus('entry.status.camera_starting', 'Starting camera…', false, scannerStatus);
 
-    if (!('BarcodeDetector' in window)) {
-      setStatus('entry.status.scanner_unsupported', 'QR scanning is not supported by this browser. Upload a QR image or paste the link instead.', true, scannerStatus);
-      return;
-    }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       setStatus('entry.status.camera_https', 'Camera access requires HTTPS or localhost. Upload a QR image or paste the link instead.', true, scannerStatus);
       return;
     }
 
     try {
-      var formats = await window.BarcodeDetector.getSupportedFormats();
-      if (formats.indexOf('qr_code') === -1) {
+      try { detector = await getDecoder(); } catch (e) {
         setStatus('entry.status.scanner_unsupported', 'QR scanning is not supported by this browser. Upload a QR image or paste the link instead.', true, scannerStatus);
         return;
       }
-      detector = new window.BarcodeDetector({ formats: ['qr_code'] });
       stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: { ideal: 'environment' } },
         audio: false
@@ -154,7 +196,7 @@
 
   async function decodeUploadedImage(file) {
     if (!file) return;
-    if (!('BarcodeDetector' in window) || typeof window.createImageBitmap !== 'function') {
+    if (typeof window.createImageBitmap !== 'function') {
       setStatus('entry.status.image_unsupported', 'This browser cannot read QR images. Try a supported browser or paste the report link.', true);
       fileInput.value = '';
       return;
@@ -164,7 +206,7 @@
     var bitmap = null;
     try {
       bitmap = await window.createImageBitmap(file);
-      var imageDetector = new window.BarcodeDetector({ formats: ['qr_code'] });
+      var imageDetector = await getDecoder();
       var codes = await imageDetector.detect(bitmap);
       if (!codes || !codes.length || !codes[0].rawValue) {
         setStatus('entry.status.image_no_qr', 'No QR code was found in that image. Try a clearer image or paste the link.', true);
