@@ -204,6 +204,10 @@
             text-transform: uppercase;
         }
 
+        /* readable on the white cards in both themes */
+        .guardian-card .elf-btn--ghost { color: var(--crimson); border-color: var(--crimson); background: #fff; }
+        .guardian-card .guardian-type { color: var(--crimson); }
+
         .guardian-name {
             font-size: 16px;
             font-weight: 700;
@@ -553,13 +557,14 @@
                 canvas.id = 'report-preview';
 
                 var address = data.address || {};
+                function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
                 var guardians = data.guardians || [];
 
                 var guardiansHtml = '';
                 guardians.forEach(function (g) {
                     var isMother = String(g.type).toLowerCase() === 'mother';
                     var isFather = String(g.type).toLowerCase() === 'father';
-                    var typeLabel = isMother ? 'Mother' : isFather ? 'Father' : 'Guardian';
+                    var typeLabel = isMother ? ElfI18n.t('moreinfo.guardian_type.mother', 'Mother') : isFather ? ElfI18n.t('moreinfo.guardian_type.father', 'Father') : ElfI18n.t('moreinfo.guardian_type.guardian', 'Guardian');
 
                     // Build request links
                     var reqName = Page.url('request-change', { field: 'guardian_name', guardian_id: g.id });
@@ -571,26 +576,26 @@
                     <div class="guardian-card">
                         <div class="guardian-header">
                             <div>
-                                <div class="guardian-type">${typeLabel} ${g.is_primary ? ' · Primary' : ''}</div>
-                                <div class="guardian-name">${g.name || '—'}</div>
+                                <div class="guardian-type">${esc(typeLabel)}${g.is_primary ? ' · ' + esc(ElfI18n.t('moreinfo.primary', 'Primary contact')) : ''}</div>
+                                <div class="guardian-name">${esc(g.name) || '—'}</div>
                             </div>
-                            <a href="${reqName}" class="elf-btn elf-btn--ghost elf-btn--sm" style="font-size:11px;">Edit Name</a>
+                            <a href="${reqName}" class="elf-btn elf-btn--ghost elf-btn--sm" style="font-size:11px;">${ElfI18n.t('moreinfo.edit_name', 'Edit name')}</a>
                         </div>
                         <div class="guardian-grid">
                             <div class="guardian-field">
-                                <strong>Phone</strong>
-                                <div>${g.phone || '—'}</div>
-                                <a href="${reqPhone}" class="request-btn"><i class="fa-solid fa-pen"></i> Request change</a>
+                                <strong>${ElfI18n.t('moreinfo.phone', 'Phone')}</strong>
+                                <div>${esc(g.phone) || '—'}</div>
+                                <a href="${reqPhone}" class="request-btn"><i class="fa-solid fa-pen"></i> ${ElfI18n.t('moreinfo.request_change', 'Request change')}</a>
                             </div>
                             <div class="guardian-field">
-                                <strong>Email</strong>
-                                <div>${g.email || '—'}</div>
-                                <a href="${reqEmail}" class="request-btn"><i class="fa-solid fa-pen"></i> Request change</a>
+                                <strong>${ElfI18n.t('moreinfo.email', 'Email')}</strong>
+                                <div>${esc(g.email) || '—'}</div>
+                                <a href="${reqEmail}" class="request-btn"><i class="fa-solid fa-pen"></i> ${ElfI18n.t('moreinfo.request_change', 'Request change')}</a>
                             </div>
                             <div class="guardian-field">
-                                <strong>National ID</strong>
-                                <div>${g.national_id || '—'}</div>
-                                <a href="${reqId}" class="request-btn"><i class="fa-solid fa-pen"></i> Request change</a>
+                                <strong>${ElfI18n.t('moreinfo.national_id', 'National ID')}</strong>
+                                <div>${esc(g.national_id) || '—'}</div>
+                                <a href="${reqId}" class="request-btn"><i class="fa-solid fa-pen"></i> ${ElfI18n.t('moreinfo.request_change', 'Request change')}</a>
                             </div>
                         </div>
                     </div>
@@ -604,36 +609,36 @@
                 canvas.innerHTML = `
                 <div class="info-header">
                     <h1>${ElfI18n.t('moreinfo.page_title', 'Family Information')}</h1>
-                    <p>${ElfI18n.t('moreinfo.loading', 'Official record for this student')}</p>
+                    <p>${ElfI18n.t('moreinfo.subtitle', 'Official record for this student')}</p>
                 </div>
                 
                 ${noticeHtml}
 
                 <div class="info-section">
-                    <div class="info-section-title">Home Address</div>
+                    <div class="info-section-title">${ElfI18n.t('moreinfo.home_address', 'Home address')}</div>
                     <div class="address-card">
-                        <div class="address-item"><strong>Province</strong>${address.province || '—'}</div>
-                        <div class="address-item"><strong>District</strong>${address.district || '—'}</div>
-                        <div class="address-item"><strong>Sector</strong>${address.sector || '—'}</div>
-                        <div class="address-item"><strong>Cell</strong>${address.cell || '—'}</div>
-                        <div class="address-item"><strong>Village</strong>${address.village || '—'}</div>
-                        <div class="address-item"><strong>Address</strong>${address.address || '—'}</div>
+                        <div class="address-item"><strong>${ElfI18n.t('moreinfo.province', 'Province')}</strong>${esc(address.province) || '—'}</div>
+                        <div class="address-item"><strong>${ElfI18n.t('moreinfo.district', 'District')}</strong>${esc(address.district) || '—'}</div>
+                        <div class="address-item"><strong>${ElfI18n.t('moreinfo.sector', 'Sector')}</strong>${esc(address.sector) || '—'}</div>
+                        <div class="address-item"><strong>${ElfI18n.t('moreinfo.cell', 'Cell')}</strong>${esc(address.cell) || '—'}</div>
+                        <div class="address-item"><strong>${ElfI18n.t('moreinfo.village', 'Village')}</strong>${esc(address.village) || '—'}</div>
+                        <div class="address-item"><strong>${ElfI18n.t('moreinfo.address', 'Address')}</strong>${esc(address.address) || '—'}</div>
                     </div>
                 </div>
 
                 <div class="info-section">
-                    <div class="info-section-title">Medical Insurance</div>
+                    <div class="info-section-title">${ElfI18n.t('moreinfo.medical_insurance', 'Medical insurance')}</div>
                     <div class="address-card" style="grid-template-columns: 1fr;">
                         <div class="address-item" style="display:flex; justify-content:space-between; align-items:center;">
-                            <div><strong>Insurance Number</strong>${data.medical_insurance || '—'}</div>
-                            <a href="${Page.url('request-change', { field: 'medical_insurance' })}" class="request-btn"><i class="fa-solid fa-pen"></i> Request change</a>
+                            <div><strong>${ElfI18n.t('moreinfo.insurance_number', 'Insurance number')}</strong>${esc(data.medical_insurance) || '—'}</div>
+                            <a href="${Page.url('request-change', { field: 'medical_insurance' })}" class="request-btn"><i class="fa-solid fa-pen"></i> ${ElfI18n.t('moreinfo.request_change', 'Request change')}</a>
                         </div>
                     </div>
                 </div>
 
                 <div class="info-section">
-                    <div class="info-section-title">Guardians</div>
-                    ${guardiansHtml || '<p style="font-size:13px; color:#666;">No guardians on file.</p>'}
+                    <div class="info-section-title">${ElfI18n.t('moreinfo.guardians', 'Guardians')}</div>
+                    ${guardiansHtml || '<p style="font-size:13px; color:#666;">' + esc(ElfI18n.t('moreinfo.no_guardians', 'No guardians are on file.')) + '</p>'}
                 </div>
             `;
 

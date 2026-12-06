@@ -252,7 +252,7 @@
     }
 
     function renderFooter() {
-        var f = document.querySelector('[data-elf-footer]');
+        var f = document.querySelector('[data-elf-footer], [data-i18n="shell.footer"]');
         if (!f) return;
         f.textContent = tx('shell.footer', { year: new Date().getFullYear(), name: school().NAME || '', place: school().PLACE || '' });
     }

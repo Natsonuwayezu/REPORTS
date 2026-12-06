@@ -342,7 +342,7 @@ def cover_halves(path):
 
 
 # white inner area of the QR frame on the back cover, in pixels of the 2000 x 1414 spread (left half = back cover)
-QR_WINDOW_PX = (107, 920, 280, 1090)
+QR_WINDOW_PX = (107, 948, 282, 1121)
 SPREAD_PX = (2000, 1414)
 
 

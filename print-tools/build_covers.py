@@ -88,6 +88,7 @@ def main():
     ap.add_argument('--complete-only', action='store_true')
     ap.add_argument('--merge', action='store_true')
     ap.add_argument('--interior', action='store_true')
+    ap.add_argument('--skip-built', nargs='+', metavar='DIR', help='skip students already built in these earlier output folders (build only the remaining)')
     ap.add_argument('--allow-missing-qr', action='store_true')
     ap.add_argument('--no-qr-read-test', action='store_true')
     a = ap.parse_args()
@@ -137,8 +138,11 @@ def main():
     pidx = pb.file_index(a.photos, pb.IMG, recursive=False)
     font = pb.register_fonts()
     made, rows, merged = 0, [], {}
+    already = pb.built_codes(a.skip_built, '_COVER_')
     for st in students:
         code = st['student_code']
+        if pb.safe(code) in already:
+            rows.append([code, st['full_name'], st['class'], 'already built', 'built in an earlier folder']); continue
         slot = str(st.get('photo_slot') or '').upper() or pb.class_slot(st['class'])
         photos = {}
         for sl, pth in (st.get('photos') or {}).items():
@@ -189,6 +193,7 @@ def main():
     with open(out_dir / 'covers_report.csv', 'w', newline='', encoding='utf-8-sig') as fh:
         wr = csv.writer(fh); wr.writerow(['student_code', 'name', 'class', 'result', 'notes']); wr.writerows(rows)
     skipped = [r for r in rows if r[3] in ('SKIPPED', 'skipped')]
+    print(f"already built earlier: {sum(1 for r in rows if r[3] == 'already built')}")
     print(f'{made} cover sets made in {out_dir.resolve()} | skipped: {len(skipped)} (see covers_report.csv)')
     for r in skipped[:15]:
         print('  skipped:', r[0], r[1], '-', r[4])

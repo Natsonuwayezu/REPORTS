@@ -155,7 +155,7 @@
                         row(ElfI18n.t('landing.date_of_birth', 'Date of birth'), s.date_of_birth ? ElfI18n.formatDate(s.date_of_birth) : '—', 3),
                         row(ElfI18n.t('landing.birthplace', 'Place of birth'), s.birthplace || '—', 4),
                         row(ElfI18n.t('landing.nationality', 'Nationality'), s.nationality || '—', 5),
-                        row(ElfI18n.t('landing.gender', 'Gender'), s.gender === 'M' ? ElfI18n.t('gender.male', 'Male') : (s.gender === 'F' ? ElfI18n.t('gender.female', 'Female') : '—'), 6)
+                        row(ElfI18n.t('landing.gender', 'Gender'), (/^(m|male)$/i.test(s.gender || '') ? ElfI18n.t('gender.male', 'Male') : (/^(f|female)$/i.test(s.gender || '') ? ElfI18n.t('gender.female', 'Female') : '—')), 6)
                     ])
                 ]);
 

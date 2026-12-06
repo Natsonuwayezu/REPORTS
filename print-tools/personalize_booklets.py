@@ -61,7 +61,7 @@ REMARK_LINE2 = 1565
 FONT_SIZE = 11.5
 COMPLETE_KEYS = [('full_name', 'name'), ('gender', 'gender'), ('sdms_code', 'SDMS code'), ('date_of_birth', 'date of birth'), ('year_of_admission', 'year of admission'),
                  ('father_name', "father's name"), ('father_phone', "father's phone"), ('mother_name', "mother's name"), ('mother_phone', "mother's phone")]
-QR_WINDOW_PX = (107, 920, 280, 1090)      # white window of the QR frame on the back cover (1000 x 1414 px per page)
+QR_WINDOW_PX = (107, 948, 282, 1121)      # white window of the QR frame on the back cover (1000 x 1414 px per page)
 BACK_PX = (1000, 1414)
 QR_MARGIN_PX = 4
 
@@ -214,6 +214,20 @@ def qr_reads_ok(path):
         return False
     val, _, _ = cv2.QRCodeDetector().detectAndDecode(img)
     return bool(val)
+
+
+pb_safe = lambda x: safe(x)
+
+
+def built_codes(folders, marker):
+    """student codes that already have a built file (name starts with the code, contains marker) in any of the folders."""
+    done = set()
+    for f in folders or []:
+        if Path(f).is_dir():
+            for q in Path(f).rglob('*.pdf'):
+                if marker in q.name and not q.name.startswith('BATCH_'):
+                    done.add(q.name.split('_')[0])
+    return done
 
 
 # ------------------------------------------------------------------ drawing
@@ -413,6 +427,7 @@ def main():
     ap.add_argument('--complete-only', action='store_true', help='only students whose identification is complete (all 9 fields)')
     ap.add_argument('--merge', action='store_true', help='also one print file per class')
     ap.add_argument('--pages-pdf', action='store_true')
+    ap.add_argument('--skip-built', nargs='+', metavar='DIR', help='skip students already built in these earlier output folders (build only the remaining)')
     ap.add_argument('--allow-missing-qr', action='store_true', help='make booklets even when a QR image is missing (NOT for printing)')
     ap.add_argument('--no-qr-read-test', action='store_true')
     a = ap.parse_args()
@@ -442,10 +457,14 @@ def main():
     T = None if a.check else load_templates(a.templates)
 
     problems, rows, made, merged, incomplete = [], [], 0, {}, 0
+    already = built_codes(a.skip_built, '_PRINT')
     photos_wanted = Path(a.photos).is_dir()
     out_dir = Path(a.out)
     for st in students:
         code = st['student_code']
+        if pb_safe(code) in already:
+            rows.append([code, st['full_name'], st['class'], '', '', '', 'already built earlier (skipped)'])
+            continue
         slot = (str(st.get('photo_slot') or '').upper() or class_slot(st['class']))
         photos = {}
         for sl, pth in (st.get('photos') or {}).items():

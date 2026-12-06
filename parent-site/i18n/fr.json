@@ -71,6 +71,8 @@
     "nationality": "Nationalité",
     "gender": "Sexe",
     "view_records": "Voir les résultats",
+    "protected_title": "Dossier protégé",
+    "protected_body": "Les résultats de cet élève sont protégés par un code PIN. Saisissez-le pour continuer.",
     "personal_link": "Ce lien est personnel. Ne le partagez pas."
   },
   "pin": {
@@ -80,6 +82,8 @@
     "label": "Code PIN à 6 chiffres",
     "hint": "Utilisez les 6 chiffres donnés par l'école.",
     "checking": "Vérification…",
+    "digit_label": "Chiffre {n} sur 6 du code PIN",
+    "success": "Code PIN accepté",
     "wrong": {
       "one": "Code PIN incorrect. {n} tentative restante.",
       "other": "Code PIN incorrect. {n} tentatives restantes."
@@ -152,7 +156,12 @@
       "headteacher": "LE DIRECTEUR DE L'ÉCOLE",
       "verify": "Vérifier ce bulletin",
       "done_at": "Fait à {school}, le {date}"
-    }
+    },
+    "need_help": "Besoin d'aide avec les bulletins ?",
+    "help_body": "Lisez les explications ou demandez l'aide de l'école.",
+    "help_link": "Voir l'aide et demander de l'assistance",
+    "print": "Imprimer",
+    "page_title_annual": "Bulletin annuel"
   },
   "promotion": {
     "promoted": "Promu",
@@ -189,7 +198,9 @@
     "unavailable_annual": {
       "title": "Détails non disponibles",
       "body": "Les détails d'évaluation annuels n'ont pas encore été publiés. Veuillez contacter le secrétariat."
-    }
+    },
+    "page_title_annual": "Détails annuels des évaluations",
+    "title_annual": "Détails annuels des évaluations"
   },
   "moreinfo": {
     "page_title": "Informations familiales",
@@ -223,7 +234,9 @@
     "unavailable": {
       "title": "Informations non disponibles",
       "body": "Les informations familiales n'ont pas encore été publiées. Veuillez contacter le secrétariat."
-    }
+    },
+    "subtitle": "Dossier officiel de cet élève",
+    "edit_name": "Modifier le nom"
   },
   "request": {
     "page_title": "Demander une modification",
@@ -317,6 +330,33 @@
   },
   "help": {
     "page_title": "Aide",
+    "select": {
+      "page_title": "Choisir une période",
+      "document_title": "Choisir le type de bulletin · ECOLE LA FONTAINE",
+      "kicker": "Choisissez une période",
+      "heading": "Types de bulletins",
+      "year": "Choisissez l’année scolaire",
+      "term_prompt": "Veuillez choisir un type de bulletin",
+      "term_number": "Trimestre",
+      "midterm": "Mi-trimestre",
+      "end_of_term": "Fin de trimestre",
+      "annual_report": "Bulletin annuel",
+      "full_year": "Année complète",
+      "published": "Publié",
+      "not_published": "Non publié",
+      "locked": "Verrouillé",
+      "help_title": "Besoin d’aide concernant les bulletins ?",
+      "help_body": "Consultez les explications ou demandez de l’aide à l’école.",
+      "help_link": "Consulter l’aide et demander de l’assistance",
+      "none_body": "Aucune année scolaire n’est encore disponible pour cet élève. Veuillez contacter le secrétariat de l’école.",
+      "dev_preview": "États d’aperçu",
+      "dev_live": "Données réelles",
+      "dev_all_published": "Tous publiés",
+      "dev_none_published": "Aucun publié",
+      "dev_locked": "Tous verrouillés",
+      "dev_empty": "Aucune année (vide)",
+      "dev_tools": "Outils de développement"
+    },
     "title": "Comment utiliser le portail des parents",
     "intro": "Un guide court, étape par étape.",
     "start": {
@@ -368,33 +408,6 @@
     "contact": {
       "title": "Besoin d'aide ?",
       "body": "Contactez le secrétariat. Nous sommes là pour vous aider."
-    },
-    "select": {
-      "page_title": "Choisir une période",
-      "document_title": "Choisir le type de bulletin · ECOLE LA FONTAINE",
-      "kicker": "Choisissez une période",
-      "heading": "Types de bulletins",
-      "year": "Choisissez l’année scolaire",
-      "term_prompt": "Veuillez choisir un type de bulletin",
-      "term_number": "Trimestre",
-      "midterm": "Mi-trimestre",
-      "end_of_term": "Fin de trimestre",
-      "annual_report": "Bulletin annuel",
-      "full_year": "Année complète",
-      "published": "Publié",
-      "not_published": "Non publié",
-      "locked": "Verrouillé",
-      "help_title": "Besoin d’aide concernant les bulletins ?",
-      "help_body": "Consultez les explications ou demandez de l’aide à l’école.",
-      "help_link": "Consulter l’aide et demander de l’assistance",
-      "none_body": "Aucune année scolaire n’est encore disponible pour cet élève. Veuillez contacter le secrétariat de l’école.",
-      "dev_preview": "États d’aperçu",
-      "dev_live": "Données réelles",
-      "dev_all_published": "Tous publiés",
-      "dev_none_published": "Aucun publié",
-      "dev_locked": "Tous verrouillés",
-      "dev_empty": "Aucune année (vide)",
-      "dev_tools": "Outils de développement"
     }
   },
   "entry": {

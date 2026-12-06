@@ -203,6 +203,7 @@
     /* t(key, params?, fallback?) → text. A key found nowhere gives the
        fallback if one is passed, else the key itself. */
     function t(key, params, fallback) {
+        if (typeof params === 'string') { fallback = params; params = null; }   /* t('key', 'English text') */
         var d = dicts[current];
         if (!(d && key in d)) (gaps[current] || (gaps[current] = {}))[key] = true;
         var v = lookup(key);
@@ -240,6 +241,7 @@
             el = list[i];
             tag = String(el.tagName || '').toUpperCase();
             if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') continue;   /* never touch user input */
+            if (el.getAttribute('data-i18n') === 'shell.footer') continue;   /* the shell fills the footer ({year} {name} {place}) */
             el.textContent = t(el.getAttribute('data-i18n'));
         }
 
