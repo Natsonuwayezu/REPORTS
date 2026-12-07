@@ -132,6 +132,14 @@ export function computeAnnualClass(cls, termAssessments, marks, students, subjec
     let any = false;
     const termTot = {};
     for (const n of Object.keys(termAssessments)) termTot[n] = [0, 0];
+    // A term counts for this learner only if they have at least one mark in it (joined late / left early => fair annual).
+    const active = new Set();
+    for (const [n, lst] of Object.entries(termAssessments)) {
+      for (const s of subs) {
+        const [, , t] = subjectScores(s, lst.filter((a) => a.subject_id === s.id), marks, st.id);
+        if (t !== null) { active.add(n); break; }
+      }
+    }
     subs.forEach((s, i) => {
       const per = {};
       let sumT = 0, sumE = 0, sumTot = 0, sumMax = 0;
@@ -141,8 +149,10 @@ export function computeAnnualClass(cls, termAssessments, marks, students, subjec
         const [mg, ex, total] = subjectScores(s, subA, marks, st.id);
         const pct = total !== null ? (total / (mgm + exm)) * 100 : null;
         per[n] = { test: round1(mg), exam: round1(ex), total: round1(total), percentage: round1(pct), grade: getGrade(pct, scale) };
-        sumT += mg || 0; sumE += ex || 0; sumTot += total || 0; sumMax += mgm + exm;
-        termTot[n][0] += total || 0; termTot[n][1] += mgm + exm;
+        if (active.has(n)) {
+          sumT += mg || 0; sumE += ex || 0; sumTot += total || 0; sumMax += mgm + exm;
+          termTot[n][0] += total || 0; termTot[n][1] += mgm + exm;
+        }
         any = any || total !== null;
       }
       const ap = sumMax > 0 ? (sumTot / sumMax) * 100 : null;
@@ -156,7 +166,7 @@ export function computeAnnualClass(cls, termAssessments, marks, students, subjec
     const aPct = aMax > 0 ? (aScore / aMax) * 100 : 0;
     const terms = {};
     for (const [n, v] of Object.entries(termTot)) {
-      terms[n] = { total: round1(v[0]), max: v[1], percentage: v[1] > 0 ? round1((v[0] / v[1]) * 100) : null,
+      terms[n] = { total: active.has(n) ? round1(v[0]) : null, max: v[1], percentage: v[1] > 0 ? round1((v[0] / v[1]) * 100) : null,
         rank: termRank[n].get(st.id) ?? null, class_size: roster.length };
     }
     out.push({ student_code: st.student_code, class_id: cls.id, class_name: cls.name,

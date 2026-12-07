@@ -150,6 +150,10 @@
             text-decoration: underline;
         }
 
+
+        .pdf-capture td, .pdf-capture th { line-height: 1 !important; vertical-align: middle !important; }
+        .pdf-capture .subject-row td { padding-top: 1px !important; padding-bottom: 5px !important; }
+
         /* Print */
         @media print {
             body {
@@ -199,6 +203,20 @@
                 flex: 0 0 210mm !important;
                 border-radius: 0 !important;
             }
+
+            .action-bar, .report-top, .report-footer { display: none !important; }
+            .preview-container {
+                height: auto !important;
+                overflow: visible !important;
+                display: block !important;
+            }
+            #report-preview { transform: none !important; margin: 0 !important; box-sizing: border-box !important; height: 296mm !important; min-height: 0 !important; max-height: 296mm !important; overflow: hidden !important; page-break-after: avoid !important; break-after: avoid !important; }
+            html, body { height: auto !important; overflow: visible !important; }
+
+            body.elf-printing > *:not(#elf-print-host) { display: none !important; }
+            #elf-print-host { display: block !important; position: static !important; margin: 0 !important; padding: 0 !important; }
+            #elf-print-host > #report-preview { transform: none !important; margin: 0 !important; box-shadow: none !important; }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 
             @page {
                 size: A4 portrait;
@@ -1925,7 +1943,28 @@
                 var termHeader = root.querySelector('[data-fill="term-header"]');
                 if (termHeader) termHeader.textContent = reportLang === 'fr' ? headerPair[1] : headerPair[0];
 
-                var subjects = Array.isArray(report.subjects) ? report.subjects : [];
+                var NONCORE_RE = /^\s*(reading|creative\s*arts?|sports?|arts?\s*cr[eé]atifs?|lecture|education\s*physique)/i;
+                var pick = function () { for (var i = 0; i < arguments.length; i++) if (arguments[i] != null && arguments[i] !== '') return arguments[i]; return null; };
+                var subjects = (Array.isArray(report.subjects) ? report.subjects : []).map(function (x) {
+                    var n = Object.assign({}, x);
+                    n.test = pick(x.test, x.test_mark);
+                    n.exam = pick(x.exam, x.exam_mark);
+                    n.test_max = pick(x.test_max);
+                    n.exam_max = pick(x.exam_max);
+                    var tm = (n.test_max != null || n.exam_max != null) ? (Number(n.test_max) || 0) + (Number(n.exam_max) || 0) : null;
+                    n.total_max = pick(x.total_max, x.max, tm);
+                    var pc = pick(x.percent, x.percentage);
+                    if (pc == null && x.mark != null && Number(n.total_max) > 0) pc = Number(x.mark) / Number(n.total_max) * 100;
+                    n.percent = pc;
+                    if (!x.group && !x.subject_group) n.group = NONCORE_RE.test(String(x.name || x.subject_name || '')) ? 'noncore' : 'core';
+                    return n;
+                });
+                var sumOf = function (key) { var t = 0, c = 0; subjects.forEach(function (x) { if (x[key] != null && !isNaN(Number(x[key]))) { t += Number(x[key]); c++; } }); return c ? t : null; };
+                summary = Object.assign({}, summary);
+                if (summary.total_test == null) summary.total_test = sumOf('test');
+                if (summary.total_exam == null) summary.total_exam = sumOf('exam');
+                if (summary.max_test == null) summary.max_test = sumOf('test_max');
+                if (summary.max_exam == null) summary.max_exam = sumOf('exam_max');
                 var groups = { core: [], noncore: [] };
                 subjects.forEach(function (subject) {
                     var group = String(subject.group || subject.subject_group || 'core').toLowerCase().replace(/[ _-]/g, '');
@@ -1937,7 +1976,7 @@
                     var fontSize = length > 34 ? '8px' : length > 27 ? '9px' : length > 21 ? '10px' : '';
                     var absent = !!subject.absent;
                     var mark = subject.mark;
-                    var failed = mark !== null && mark !== undefined && Number(mark) < 50;
+                    var failed = subject.percent != null ? Number(subject.percent) < 50 : (mark != null && subject.total_max != null && Number(subject.total_max) > 0 && Number(mark) / Number(subject.total_max) < 0.5);
                     var value = function (v) { return v == null || v === '' ? '&mdash;' : reportNumber(v); };
                     var pct = subject.percent == null ? '&mdash;' : reportNumber(subject.percent) + '%';
                     return '<tr class="subject-row' + (absent ? ' absent' : '') + '">' +
@@ -1963,8 +2002,8 @@
                 if (grade) grade.innerHTML = gradeChip(summary.grade || '—');
                 var rank = root.querySelector('[data-fill="rank"]');
                 if (rank) rank.textContent = summary.rank == null ? '—' : (reportLang === 'fr' ? summary.rank + 'e sur ' + (summary.class_size || data.class_size || '—') : summary.rank + ' of ' + (summary.class_size || data.class_size || '—'));
-                fill('headmaster', data.headmaster || '—');
-                fill('attestation-name', data.headmaster || '—');
+                fill('headmaster', data.headmaster || 'UWAYO GANZA Eugene');
+                fill('attestation-name', data.headmaster || 'UWAYO GANZA Eugene');
                 var published = data.published_at ? new Date(data.published_at) : null;
                 var dateText = published && !isNaN(published.getTime()) ? published.toLocaleDateString(reportLang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
                 fill('attestation-date', dateText); fill('attestation-date-fr', dateText); fill('attestation-date-rw', dateText);
@@ -1988,64 +2027,51 @@
             }
             window.addEventListener('resize', scalePreview);
 
-            // 4. PDF Download Logic using html2canvas + jsPDF
+            (function () {
+                var home = null, mark = null;
+                window.addEventListener('beforeprint', function () {
+                    var pv = document.getElementById('report-preview');
+                    if (!pv || document.getElementById('elf-print-host')) return;
+                    home = pv.parentNode; mark = document.createComment('print-home'); home.insertBefore(mark, pv);
+                    var host = document.createElement('div'); host.id = 'elf-print-host'; host.appendChild(pv);
+                    document.body.appendChild(host); document.body.classList.add('elf-printing');
+                });
+                window.addEventListener('afterprint', function () {
+                    var host = document.getElementById('elf-print-host'); if (!host) return;
+                    var pv = host.firstChild; if (home && mark && mark.parentNode) { home.insertBefore(pv, mark); mark.parentNode.removeChild(mark); }
+                    host.parentNode.removeChild(host); document.body.classList.remove('elf-printing');
+                    requestAnimationFrame(function () { if (typeof scalePreview === 'function') scalePreview(); });
+                });
+            })();
+            window.addEventListener('beforeprint', function () {
+                var pv = document.getElementById('report-preview');
+                if (pv) { pv.style.transform = 'none'; if (pv.parentElement) pv.parentElement.style.height = 'auto'; }
+            });
+            window.addEventListener('afterprint', function () { requestAnimationFrame(scalePreview); });
+
+            // 4. PDF download (image-based A4 PDF)
             function downloadPdf() {
-                var element = document.getElementById('report-preview');
-                if (!element) {
-                    alert('The report preview is not available.');
-                    return;
-                }
-
-                if (typeof html2canvas !== 'function' || !window.jspdf || !window.jspdf.jsPDF) {
-                    alert('PDF tools could not be loaded. Please refresh and try again.');
-                    return;
-                }
-
-                var btn = document.querySelector('.action-bar .elf-btn--primary');
-                var oldHtml = btn ? btn.innerHTML : null;
-                var wasDisabled = btn ? btn.disabled : false;
-                var originalTransform = element.style.transform;
-                var wrapper = element.parentElement;
-                var originalHeight = wrapper ? wrapper.style.height : '';
-
-                if (btn) {
-                    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating...';
-                    btn.disabled = true;
-                }
-
-                // Capture the unscaled A4 canvas at high resolution.
-                element.style.transform = 'none';
-                if (wrapper) wrapper.style.height = 'auto';
-
-                html2canvas(element, {
-                    scale: 2,
-                    useCORS: true,
-                    backgroundColor: '#ffffff',
-                    logging: false
+                var el = document.getElementById('report-preview');
+                if (!el) return;
+                if (typeof html2canvas !== 'function' || !window.jspdf || !window.jspdf.jsPDF) { window.print(); return; }
+                var btn = document.querySelector('.action-bar .elf-btn--primary'), oldHtml = btn ? btn.innerHTML : null, wasDisabled = btn ? btn.disabled : false;
+                var transform = el.style.transform, wrap = el.parentElement, wrapH = wrap ? wrap.style.height : '';
+                if (btn) { btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ' + ElfI18n.t('report.generating', 'Preparing PDF...'); btn.disabled = true; }
+                el.style.transform = 'none'; if (wrap) wrap.style.height = 'auto'; el.classList.add('pdf-capture');
+                var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+                fonts.then(function () {
+                    return html2canvas(el, { scale: 3, useCORS: true, backgroundColor: '#ffffff', logging: false, scrollX: 0, scrollY: -window.scrollY });
                 }).then(function (canvas) {
-                    var imgData = canvas.toDataURL('image/jpeg', 1.0);
-                    var jsPDF = window.jspdf.jsPDF;
-                    var pdf = new jsPDF('p', 'mm', 'a4');
-
-                    pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
-
-                    var studentName = currentData && currentData.student && currentData.student.name
-                        ? currentData.student.name.replace(/\s+/g, '_')
-                        : 'Student';
-                    var termValue = currentData && currentData.term ? currentData.term : 'Term';
-                    var yearValue = currentData && currentData.academic_year ? currentData.academic_year : 'Year';
-
-                    pdf.save(studentName + '-' + termValue + '-' + yearValue + '.pdf');
+                    var pdf = new window.jspdf.jsPDF('p', 'mm', 'a4');
+                    pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+                    var nm = currentData && currentData.student && currentData.student.name ? String(currentData.student.name).replace(/\s+/g, '_') : 'Student';
+                    pdf.save(nm + '-Term' + (currentData && currentData.term ? currentData.term : '') + '-' + (currentData && currentData.academic_year ? currentData.academic_year : '') + '.pdf');
                 }).catch(function (err) {
                     console.error('PDF generation failed:', err);
-                    alert('Could not generate PDF. Please try again.');
-                }).finally(function () {
-                    element.style.transform = originalTransform;
-                    if (wrapper) wrapper.style.height = originalHeight;
-                    if (btn) {
-                        btn.innerHTML = oldHtml;
-                        btn.disabled = wasDisabled;
-                    }
+                    alert('Could not create the PDF. Please use Print and choose Save as PDF.');
+                }).then(function () {
+                    el.classList.remove('pdf-capture'); el.style.transform = transform; if (wrap) wrap.style.height = wrapH;
+                    if (btn) { btn.innerHTML = oldHtml; btn.disabled = wasDisabled; }
                     requestAnimationFrame(scalePreview);
                 });
             }

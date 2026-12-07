@@ -67,6 +67,7 @@
             if (v === null || v === undefined || v === false) return;
             if (k === 'text') node.textContent = v;
             else if (k === 'cls') node.className = v;
+            else if (typeof v === 'function' && k.indexOf('on') === 0) node.addEventListener(k.slice(2), v);
             else node.setAttribute(k, v === true ? '' : v);
         });
         (kids || []).forEach(function (c) { if (c) node.appendChild(c); });
