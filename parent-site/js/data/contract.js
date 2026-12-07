@@ -108,7 +108,7 @@
 
     /* Academic term values, always strings. 'annual' on details returns
        terms 1 to 3 that are available. */
-    var TERMS = freeze(['1', '2', '3', 'annual']);
+    var TERMS = freeze(['1', '2', '3', 'annual', 'mid1', 'mid2', 'mid3']);
 
     /* request_change.field */
     var REQUEST_FIELDS = freeze([
@@ -275,6 +275,17 @@
 
     var COLOR = int({ min: SUBJECT_COLOR.MIN, max: SUBJECT_COLOR.MAX });
 
+    /* Assessment rows come from the subjects table, where the colour can
+       be null (no colour set) or arrive as the text "6". Both are real
+       backend replies and both are accepted; pages turn them into a
+       colour with subjectColorToken(), which gives null when there is
+       none. */
+    var COLOR_LOOSE = custom(function (v) {
+        if (isInt(v) && v >= SUBJECT_COLOR.MIN && v <= SUBJECT_COLOR.MAX) return null;
+        if (isStr(v) && /^[1-8]$/.test(v)) return null;
+        return 'expected a colour index 1 to 8, as a number or as text';
+    }, { nullable: true });
+
     /* Term inside an assessment row: the contract says "terms 1 to 3"
        without fixing the JSON type, so '1' and 1 are both accepted. */
     var ASSESSMENT_TERM = custom(function (v) {
@@ -426,7 +437,7 @@
         subjects: obj({
             id: id(),
             name: str(),
-            color: COLOR,
+            color: COLOR_LOOSE,
             sort_order: num({ nullable: true, optional: true })
         }, { nullable: true })
     });
@@ -629,9 +640,12 @@
     function isRequestStatus(s) { return isStr(s) && has(REQUEST_STATUSES, s); }
     function isSubjectColor(n) { return isInt(n) && n >= SUBJECT_COLOR.MIN && n <= SUBJECT_COLOR.MAX; }
 
-    /* 3 → '--subj-3', or null when the index is not 1 to 8. The page
+    /* 3 or "3" → '--subj-3', or null when the index is not 1 to 8 (or is null). The page
        decides how to use the token; nothing is invented for bad input. */
-    function subjectColorToken(n) { return isSubjectColor(n) ? '--subj-' + n : null; }
+    function subjectColorToken(n) {
+        if (isStr(n) && /^[1-8]$/.test(n)) n = parseInt(n, 10);
+        return isSubjectColor(n) ? '--subj-' + n : null;
+    }
 
     function isRetryable(state) { return has(RETRYABLE_STATES, state); }
     function isInlineState(state) { return has(INLINE_STATES, state); }

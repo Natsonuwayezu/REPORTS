@@ -49,7 +49,7 @@
 (function (root) {
     'use strict';
 
-    var PAGES = ['index', 'landing', 'pin', 'select', 'report-term', 'report-annual', 'details-term',
+    var PAGES = ['index', 'landing', 'pin', 'select', 'report-term', 'report-midterm', 'report-annual', 'details-term',
         'details-annual', 'more-info', 'request-change', 'my-requests', 'blocked', 'help'];
     var SVG_NS = 'http://www.w3.org/2000/svg';
     var PLAIN = /^[A-Za-z0-9_-]{1,32}$/;

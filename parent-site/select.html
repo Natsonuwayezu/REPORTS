@@ -708,8 +708,10 @@
                     [1, 2, 3].forEach(function (tNum) {
                         var apiTerm = yearObj.terms.find(function (t) { return t.term === String(tNum); });
                         var isPublished = apiTerm ? apiTerm.available : false;
+                        var apiMid = yearObj.terms.find(function (t) { return t.term === 'mid' + tNum; });
+                        var midPublished = apiMid ? apiMid.available : false;
 
-                        cards.push({ id: tNum + '-mid', title: tr('help.select.term_number', 'Term') + ' ' + tNum, subtitle: tr('help.select.midterm', 'Midterm'), isPublished: isPublished, term: String(tNum) });
+                        cards.push({ id: tNum + '-mid', title: tr('help.select.term_number', 'Term') + ' ' + tNum, subtitle: tr('help.select.midterm', 'Midterm'), isPublished: midPublished, term: 'mid' + tNum });
                         cards.push({ id: tNum + '-end', title: tr('help.select.term_number', 'Term') + ' ' + tNum, subtitle: tr('help.select.end_of_term', 'End of Term'), isPublished: isPublished, term: String(tNum) });
                     });
 
@@ -724,7 +726,7 @@
                         else if (!forcedState) visualState = 'is-available';
                         if (forcedState === 'locked') visualState = 'is-locked';
 
-                        var route = (c.term === 'annual') ? 'report-annual' : 'report-term';
+                        var route = (c.term === 'annual') ? 'report-annual' : (String(c.term).indexOf('mid') === 0 ? 'report-midterm' : 'report-term');
                         var url = Page.url(route, { year: yearStr, term: c.term });
 
                         var cardEl = Page.h('a', {
