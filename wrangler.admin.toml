@@ -1,0 +1,5 @@
+name = "elf-parent-portal"
+compatibility_date = "2026-11-28"
+
+[assets]
+directory = "./admin-site"

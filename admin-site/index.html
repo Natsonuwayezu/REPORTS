@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>ELF Admin</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --card: #fff;
+      --ink: #14203a;
+      --mute: #5b6781;
+      --line: #dde3ee;
+      --brand: #1c3d7a;
+      --brand2: #2f5fb8;
+      --ok: #14803c;
+      --warn: #b45309;
+      --bad: #b91c1c;
+      --chip: #eef2fa
+    }
+
+    @media(prefers-color-scheme:dark) {
+      :root {
+        --bg: #0e1424;
+        --card: #172038;
+        --ink: #e8edf8;
+        --mute: #9aa7c4;
+        --line: #27324f;
+        --brand: #7ea6f0;
+        --brand2: #9dbcf6;
+        --ok: #4ade80;
+        --warn: #fbbf24;
+        --bad: #f87171;
+        --chip: #1e2a48
+      }
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit
+    }
+
+    .btn {
+      background: var(--brand);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 14px;
+      cursor: pointer;
+      font-weight: 600
+    }
+
+    @media(prefers-color-scheme:dark) {
+      .btn {
+        color: #0e1424
+      }
+    }
+
+    .btn.alt {
+      background: var(--chip);
+      color: var(--ink);
+      border: 1px solid var(--line)
+    }
+
+    .btn.bad {
+      background: var(--bad);
+      color: #fff
+    }
+
+    .btn.ok {
+      background: var(--ok);
+      color: #fff
+    }
+
+    .btn:disabled {
+      opacity: .5;
+      cursor: default
+    }
+
+    .btn.sm {
+      padding: 5px 10px;
+      font-size: 13px
+    }
+
+    input,
+    select,
+    textarea {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 11px;
+      width: 100%
+    }
+
+    .login {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 16px
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 26px;
+      width: 100%;
+      max-width: 380px
+    }
+
+    .box h1 {
+      margin: 0 0 4px;
+      font-size: 20px
+    }
+
+    .mute {
+      color: var(--mute)
+    }
+
+    .err {
+      color: var(--bad);
+      min-height: 20px;
+      margin: 8px 0
+    }
+
+    #app {
+      display: none;
+      min-height: 100vh
+    }
+
+    aside {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 210px;
+      background: var(--card);
+      border-right: 1px solid var(--line);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    aside .brand {
+      font-weight: 700;
+      color: var(--brand);
+      margin: 2px 6px 12px
+    }
+
+    aside a {
+      padding: 9px 11px;
+      border-radius: 8px;
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer
+    }
+
+    aside a.on {
+      background: var(--chip);
+      font-weight: 600;
+      color: var(--brand)
+    }
+
+    aside .who {
+      margin-top: auto;
+      font-size: 13px;
+      color: var(--mute);
+      padding: 6px
+    }
+
+    main {
+      margin-left: 210px;
+      padding: 22px;
+      max-width: 1100px
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 20px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px
+    }
+
+    .stat b {
+      font-size: 26px;
+      display: block
+    }
+
+    .stat span {
+      color: var(--mute);
+      font-size: 13px
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center
+    }
+
+    .row>* {
+      flex: 0 0 auto
+    }
+
+    .row .grow {
+      flex: 1 1 180px
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden
+    }
+
+    th,
+    td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px
+    }
+
+    th {
+      color: var(--mute);
+      font-weight: 600;
+      background: var(--chip)
+    }
+
+    .tw {
+      overflow-x: auto
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--chip)
+    }
+
+    .tag.ok {
+      color: var(--ok)
+    }
+
+    .tag.warn {
+      color: var(--warn)
+    }
+
+    .tag.bad {
+      color: var(--bad)
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .5);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 9
+    }
+
+    .modal.on {
+      display: grid
+    }
+
+    .modal .box {
+      max-width: 460px
+    }
+
+    .pin {
+      font: 700 34px/1 ui-monospace, monospace;
+      letter-spacing: .2em;
+      text-align: center;
+      margin: 14px 0
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 10px;
+      display: none;
+      z-index: 20
+    }
+
+    @media(max-width:800px) {
+      aside {
+        position: static;
+        width: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        border-right: 0;
+        border-bottom: 1px solid var(--line)
+      }
+
+      aside .brand,
+      aside .who {
+        display: none
+      }
+
+      main {
+        margin-left: 0;
+        padding: 14px
+      }
+    }
+
+    @media print {
+      body * {
+        visibility: hidden
+      }
+
+      #printpin,
+      #printpin * {
+        visibility: visible
+      }
+
+      #printpin {
+        position: absolute;
+        left: 0;
+        top: 0
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login" id="login">
+    <div class="box">
+      <h1>ELF Admin</h1>
+      <p class="mute" id="lmsg">Sign in with your school system admin password.</p>
+      <form id="lform" autocomplete="off"><input type="password" id="pw" placeholder="Password"
+          autocomplete="current-password" required>
+        <div class="err" id="lerr"></div><button class="btn" style="width:100%" id="lbtn">Sign in</button>
+      </form>
+      <div id="pk" style="display:none">
+        <div class="err" id="perr"></div><button class="btn" style="width:100%" id="pbtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="app">
+    <aside id="nav"></aside>
+    <main id="view"></main>
+  </div>
+  <div class="modal" id="modal">
+    <div class="box" id="mbox"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <div id="printpin" style="display:none"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@10.0.0/dist/bundle/index.umd.min.js"></script>
+  <script>
+    const BASE = 'https://jofgxbfhvfsninkzcaob.supabase.co/functions/v1/';
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    let token = '', me = null, meta = null, idleT = null;
+    try { token = sessionStorage.getItem('elf_adm') || '' } catch (e) { }
+    const MESSAGES = { wrong_password: 'Wrong password.', locked: 'Too many wrong tries. Wait 15 minutes.', school_unreachable: 'The school system could not be reached.', unauthorized: 'Your session ended. Sign in again.', mfa_required: 'Fingerprint or face check needed.', super_admin_only: 'Only the super admin can do this.', server_error: 'Server error. Try again.', server_not_configured: 'The server is not fully configured yet.' };
+
+    async function call(fn, body) {
+      let r;
+      try { r = await fetch(BASE + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-session': token }, body: JSON.stringify(body) }) }
+      catch (e) { throw new Error('No connection to the server.') }
+      let j = {}; try { j = await r.json() } catch (e) { }
+      if (r.status === 401 && token && fn !== 'portal-admin-auth' || (r.status === 401 && body.action !== 'login')) signOut(true);
+      if (!r.ok || j.ok === false) { const e = new Error(MESSAGES[j.error] || j.error || ('Error ' + r.status)); e.code = j.error; throw e }
+      return j;
+    }
+    const api = b => call('portal-admin', b), auth = b => call('portal-admin-auth', b);
+    function toast(m) { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 3200) }
+    function modal(html) { $('#mbox').innerHTML = html; $('#modal').classList.add('on') }
+    function closeModal() { $('#modal').classList.remove('on') }
+    $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal() });
+
+    /* ---------- sign in ---------- */
+    function resetIdle() { clearTimeout(idleT); if (token) idleT = setTimeout(() => signOut(true), 15 * 60 * 1000) }
+    ['click', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, resetIdle, { passive: true }));
+    function signOut(auto) {
+      if (token) { try { fetch(BASE + 'portal-admin-auth', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-session': token }, body: JSON.stringify({ action: 'logout' }), keepalive: true }) } catch (e) { } }
+      token = ''; me = null; try { sessionStorage.removeItem('elf_adm') } catch (e) { }
+      $('#app').style.display = 'none'; $('#login').style.display = 'grid'; $('#pk').style.display = 'none'; $('#lform').style.display = 'block'; $('#pw').value = '';
+      $('#lmsg').textContent = auto === true ? 'You were signed out. Sign in again.' : 'Sign in with your school system admin password.';
+    }
+    $('#lform').addEventListener('submit', async e => {
+      e.preventDefault(); $('#lerr').textContent = ''; $('#lbtn').disabled = true;
+      try {
+        const r = await auth({ action: 'login', password: $('#pw').value });
+        token = r.token; try { sessionStorage.setItem('elf_adm', token) } catch (x) { }
+        $('#pw').value = ''; me = { role: r.role, label: r.label };
+        if (r.next === 'done') enter(); else passkeyStep(r.next);
+      } catch (x) { $('#lerr').textContent = x.message }
+      $('#lbtn').disabled = false;
+    });
+    function passkeyStep(kind) {
+      $('#lform').style.display = 'none'; $('#pk').style.display = 'block'; $('#perr').textContent = '';
+      const reg = kind === 'passkey_register';
+      $('#lmsg').textContent = reg ? 'First time on this account: set up fingerprint or face so only you can open the super admin dashboard.' : 'Confirm it is you with fingerprint or face.';
+      $('#pbtn').textContent = reg ? 'Set up fingerprint or face' : 'Confirm with fingerprint or face';
+      $('#pbtn').onclick = async () => {
+        $('#perr').textContent = ''; $('#pbtn').disabled = true;
+        try {
+          if (!window.SimpleWebAuthnBrowser) throw new Error('The fingerprint library did not load. Check your connection.');
+          if (reg) { const o = await auth({ action: 'passkey_register_begin' }); const resp = await SimpleWebAuthnBrowser.startRegistration(o.options); await auth({ action: 'passkey_register_finish', response: resp }) }
+          else { const o = await auth({ action: 'passkey_auth_begin' }); const resp = await SimpleWebAuthnBrowser.startAuthentication(o.options); await auth({ action: 'passkey_auth_finish', response: resp }) }
+          enter();
+        } catch (x) { $('#perr').textContent = x.name === 'NotAllowedError' ? 'The check was cancelled or timed out. Try again.' : x.message }
+        $('#pbtn').disabled = false;
+      };
+      if (!reg) $('#pbtn').click();
+    }
+    async function enter() {
+      try { me = await api({ action: 'me' }); meta = await api({ action: 'meta' }) } catch (x) { if (x.code === 'mfa_required') { passkeyStep('passkey_auth'); return } toast(x.message); return }
+      $('#login').style.display = 'none'; $('#app').style.display = 'block'; resetIdle(); buildNav(); route();
+    }
+
+    /* ---------- layout ---------- */
+    const PAGES = [['dash', 'Dashboard'], ['req', 'Change requests'], ['stu', 'Students'], ['pub', 'Publishing'], ['ctl', 'Controls', 1], ['log', 'Logs'], ['adm', 'Sign-ins', 1]];
+    function buildNav() {
+      $('#nav').innerHTML = '<div class="brand">ELF Admin</div>' + PAGES.filter(p => !p[2] || me.role === 'super_admin').map(p => `<a data-p="${p[0]}" href="#${p[0]}">${p[1]}</a>`).join('') +
+        `<div class="who">${esc(me.email || me.label || '')}<br>${me.role === 'super_admin' ? 'Super admin' : 'Admin'}<br><a style="padding:6px 0" id="so">Sign out</a></div>`;
+      $('#so').onclick = () => signOut();
+    }
+    addEventListener('hashchange', () => { if (me) route() });
+    function route() {
+      const p = (location.hash || '#dash').slice(1).split('/')[0];
+      document.querySelectorAll('#nav a[data-p]').forEach(a => a.classList.toggle('on', a.dataset.p === p));
+      ({ dash: vDash, req: vReq, stu: vStu, pub: vPub, ctl: vCtl, log: vLog, adm: vAdm }[p] || vDash)();
+    }
+    const V = h => { $('#view').innerHTML = h };
+    const fail = x => { V(`<div class="card"><b>Could not load.</b><br><span class="mute">${esc(x.message)}</span></div>`) };
+    const fdt = s => s ? new Date(s).toLocaleString() : '—';
+
+    /* ---------- dashboard ---------- */
+    async function vDash() {
+      V('<h2>Dashboard</h2><div class="mute">Loading…</div>');
+      try {
+        const d = await api({ action: 'dashboard' }), c = d.counts, s = d.settings || {};
+        const st = [['Students', c.students], ['Active', c.active], ['Published reports', c.published_reports], ['Draft reports', c.draft_reports], ['PIN protected', c.pin_protected], ['QR locked', c.locked], ['Records hidden', c.records_hidden], ['Scans today', c.scans_today], ['Failed PINs (24h)', c.failed_pins_24h], ['Pending requests', c.pending_change_requests]];
+        V('<h2>Dashboard</h2>' + (s.global_pause ? '<div class="card"><span class="tag bad">Portal is paused</span> Parents see the pause message.</div>' : '') + (s.hide_all_results ? '<div class="card"><span class="tag warn">All results hidden</span></div>' : '') +
+          '<div class="grid">' + st.map(x => `<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('') + '</div>' +
+          '<h2 style="font-size:16px">Recent syncs</h2><div class="tw"><table><tr><th>Type</th><th>Year</th><th>Term</th><th>When</th></tr>' + (d.recent_syncs || []).map(r => `<tr><td>${esc(r.sync_type)}</td><td>${esc(r.academic_year)}</td><td>${esc(r.term)}</td><td>${fdt(r.created_at)}</td></tr>`).join('') + '</table></div>');
+      } catch (x) { fail(x) }
+    }
+
+    /* ---------- change requests ---------- */
+    const FIELD = { student_name: 'Student name', date_of_birth: 'Date of birth', birthplace: 'Birthplace', nationality: 'Nationality', guardian_name: 'Guardian name', guardian_phone: 'Guardian phone', guardian_email: 'Guardian email', guardian_national_id: 'Guardian national ID', address: 'Address', medical_insurance: 'Medical insurance', other: 'Other' };
+    let reqFilter = 'pending';
+    async function vReq() {
+      V(`<h2>Change requests</h2><div class="row" style="margin-bottom:12px">${['pending', 'approved', 'rejected', 'applied'].map(s => `<button class="btn sm ${s === reqFilter ? '' : 'alt'}" data-s="${s}">${s[0].toUpperCase() + s.slice(1)}</button>`).join('')}</div><div id="rl" class="mute">Loading…</div>`);
+      document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { reqFilter = b.dataset.s; vReq() });
+      try {
+        const r = await api({ action: 'requests_list', status: reqFilter === 'applied' ? 'approved' : reqFilter });
+        let rows = r.requests.filter(x => reqFilter === 'applied' ? !!x.applied_at : reqFilter === 'approved' ? !x.applied_at : true);
+        $('#rl').innerHTML = rows.length ? rows.map(x => `<div class="card"><div class="row"><b class="grow">${esc(FIELD[x.field_name] || x.field_name || x.field)}</b><span class="tag">${esc(x.student_code)}</span><span class="mute">${fdt(x.created_at)}</span></div>
+      <div style="margin:8px 0">${x.current_value ? `<span class="mute">Current:</span> ${esc(x.current_value)} &nbsp;→&nbsp; ` : ''}<span class="mute">Requested:</span> <b>${esc(x.requested_value)}</b></div>${x.note || x.parent_note ? `<div class="mute">Parent note: ${esc(x.note || x.parent_note)}</div>` : ''}
+      ${x.review_note ? `<div class="mute">Your note: ${esc(x.review_note)}</div>` : ''}
+      <div class="row" style="margin-top:10px">${x.status === 'pending' ? `<input class="grow" placeholder="Message to the parent (optional)" id="n${x.id}"><button class="btn ok sm" data-a="approved" data-id="${x.id}">Approve</button><button class="btn bad sm" data-a="rejected" data-id="${x.id}">Reject</button>` :
+            `<span class="tag ${x.status === 'approved' ? 'ok' : 'bad'}">${esc(x.status)}</span>${x.applied_at ? `<span class="tag ok">Applied to school record ${fdt(x.applied_at)}</span>` : x.status === 'approved' ? `<button class="btn sm" data-apply="${x.id}">Apply to school record</button>` : ''}`}</div></div>`).join('') : '<div class="card mute">Nothing here.</div>';
+        document.querySelectorAll('[data-a]').forEach(b => b.onclick = async () => { b.disabled = true; try { await api({ action: 'request_review', id: +b.dataset.id, status: b.dataset.a, note: ($('#n' + b.dataset.id) || {}).value || '' }); toast('Saved'); vReq() } catch (x) { toast(x.message); b.disabled = false } });
+        document.querySelectorAll('[data-apply]').forEach(b => b.onclick = async () => { if (!confirm('Write this change into the school record now?')) return; b.disabled = true; try { await api({ action: 'request_apply', id: +b.dataset.apply }); toast('Applied to the school record'); vReq() } catch (x) { toast(x.message); b.disabled = false } });
+      } catch (x) { fail(x) }
+    }
+
+    /* ---------- students ---------- */
+    async function vStu() {
+      const classes = (meta.classes || []).map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+      V(`<h2>Students</h2><div class="row" style="margin-bottom:12px"><input class="grow" id="q" placeholder="Search name or code"><select id="cl" style="width:auto"><option value="">All classes</option>${classes}</select><button class="btn" id="go">Search</button></div><div id="sl" class="mute">Type a name or pick a class.</div>`);
+      const run = async () => {
+        $('#sl').textContent = 'Loading…';
+        try {
+          const r = await api({ action: 'student_search', search: $('#q').value, class_id: $('#cl').value || undefined });
+          $('#sl').innerHTML = r.students.length ? `<div class="tw"><table><tr><th>Name</th><th>Code</th><th>Class</th><th>QR</th><th>PIN</th><th></th></tr>${r.students.map(s => `<tr><td>${esc(s.name)}</td><td>${esc(s.student_code)}</td><td>${esc(s.class_name)}</td><td><span class="tag ${s.qr_status === 'active' ? 'ok' : 'bad'}">${esc(s.qr_status || '—')}</span>${s.hide_records ? ' <span class="tag warn">hidden</span>' : ''}</td><td>${s.pin_enabled ? '<span class="tag ok">set</span>' : '<span class="tag warn">none</span>'}</td><td><button class="btn alt sm" data-c="${esc(s.student_code)}">Open</button></td></tr>`).join('')}</table></div>` : '<div class="card mute">No students found.</div>';
+          document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => stuOpen(b.dataset.c));
+        } catch (x) { fail(x) }
+      };
+      $('#go').onclick = run; $('#q').onkeydown = e => { if (e.key === 'Enter') run() }; $('#cl').onchange = run;
+    }
+    async function stuOpen(code) {
+      try {
+        const r = await api({ action: 'student_get', student_code: code }), a = r.access || {}, s = r.student, sup = me.role === 'super_admin';
+        modal(`<h2 style="margin:0">${esc(s.name)}</h2><div class="mute">${esc(s.student_code)} · ${esc(s.class_name)}</div>
+     <div class="card" style="margin-top:12px"><div class="row"><span>QR link: <span class="tag ${a.qr_status === 'active' ? 'ok' : 'bad'}">${esc(a.qr_status)}</span></span><span>PIN: ${a.pin_enabled ? '<span class="tag ok">set</span>' : '<span class="tag warn">none</span>'}</span><span>Records: ${a.hide_records ? '<span class="tag warn">hidden</span>' : 'visible'}</span></div></div>
+     <div class="row" style="margin-bottom:8px">${a.qr_status === 'active' ? '<button class="btn alt sm" id="lk">Lock QR</button>' : '<button class="btn alt sm" id="ul">Unlock QR</button>'}<button class="btn alt sm" id="hd">${a.hide_records ? 'Show records' : 'Hide records'}</button></div>
+     <div class="row" style="margin-bottom:8px"><button class="btn sm" id="sp">${a.pin_enabled ? 'New random PIN' : 'Set random PIN'}</button>${a.pin_enabled ? '<button class="btn alt sm" id="rp">Remove PIN</button>' : ''}${sup ? '<button class="btn bad sm" id="rq">Regenerate QR</button>' : ''}</div>
+     <div class="mute" style="font-size:13px">Recent scans: ${(r.recent_scans || []).slice(0, 5).map(x => esc(x.result) + ' ' + fdt(x.created_at)).join(' · ') || 'none'}</div>
+     <div class="row" style="margin-top:12px"><button class="btn alt" id="cm" style="margin-left:auto">Close</button></div>`);
+        const upd = async (b, m) => { try { await api(b); toast(m); stuOpen(code) } catch (x) { toast(x.message) } };
+        $('#cm').onclick = closeModal;
+        if ($('#lk')) $('#lk').onclick = () => { const why = prompt('Reason for locking (optional)'); if (why !== null) upd({ action: 'student_update', student_code: code, qr_status: 'locked', lock_reason: why }, 'QR locked') };
+        if ($('#ul')) $('#ul').onclick = () => upd({ action: 'student_update', student_code: code, qr_status: 'active' }, 'QR unlocked');
+        $('#hd').onclick = () => upd({ action: 'student_update', student_code: code, hide_records: !a.hide_records }, 'Saved');
+        $('#sp').onclick = async () => { const n = new Uint32Array(1); crypto.getRandomValues(n); const pin = String(n[0] % 1000000).padStart(6, '0'); try { await api({ action: 'set_pin', student_code: code, pin }); showPin(s, pin) } catch (x) { toast(x.message) } };
+        if ($('#rp')) $('#rp').onclick = () => { if (confirm('Remove the PIN? Parents will see masked details again.')) upd({ action: 'remove_pin', student_code: code }, 'PIN removed') };
+        if ($('#rq')) $('#rq').onclick = () => { if (confirm('The printed QR code of this learner will stop working at once and a new one must be printed. Continue?')) upd({ action: 'regenerate_qr', student_code: code }, 'QR regenerated') };
+      } catch (x) { toast(x.message) }
+    }
+    function showPin(s, pin) {
+      modal(`<h2 style="margin:0">PIN for ${esc(s.name)}</h2><div class="mute">Shown once. Give it to the parent, then close this.</div><div class="pin" id="pv">${pin}</div>
+   <div class="row" style="justify-content:center"><button class="btn alt" id="cp">Copy</button><button class="btn alt" id="pr">Print</button><button class="btn" id="ok">Done</button></div>`);
+      $('#cp').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(pin).then(() => toast('Copied')) };
+      $('#pr').onclick = () => { $('#printpin').innerHTML = `<div style="font:16px system-ui;padding:30px"><b>Ecole La Fontaine</b><p>${esc(s.name)} · ${esc(s.student_code)}</p><p>Parent portal PIN:</p><div style="font:700 40px monospace;letter-spacing:.2em">${pin}</div><p>Keep it private.</p></div>`; $('#printpin').style.display = 'block'; print(); $('#printpin').style.display = 'none' };
+      $('#ok').onclick = () => { closeModal(); vStu() };
+    }
+
+    /* ---------- publishing ---------- */
+    async function vPub() {
+      const periods = meta.periods || []; const classes = (meta.classes || []).map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+      V(`<h2>Publishing</h2><div class="row" style="margin-bottom:12px"><select id="pp" style="width:auto">${periods.map((p, i) => `<option value="${i}">${esc(p.academic_year)} · Term ${esc(p.term)}</option>`).join('')}</select><select id="pc" style="width:auto"><option value="">All classes</option>${classes}</select><select id="ps" style="width:auto"><option value="">Any state</option><option value="published">Published</option><option value="unpublished">Unpublished</option></select><button class="btn" id="pgo">Show</button></div><div id="pl" class="mute">Choose a term and press Show.</div>`);
+      $('#pgo').onclick = async () => {
+        const p = periods[+$('#pp').value]; if (!p) return; $('#pl').textContent = 'Loading…';
+        try {
+          const r = await api({ action: 'records_list', academic_year: p.academic_year, term: p.term, class_id: $('#pc').value || undefined, status: $('#ps').value || undefined });
+          const by = {}; r.rows.forEach(x => (by[x.class_name || 'No class'] = by[x.class_name || 'No class'] || []).push(x));
+          $('#pl').innerHTML = `<div class="row" style="margin-bottom:10px"><button class="btn ok sm" id="pb">Publish checked</button><button class="btn alt sm" id="ub">Unpublish checked</button><span class="mute" id="pc2"></span></div>` + Object.keys(by).map(cn => `<details class="card" open><summary><b>${esc(cn)}</b> <span class="mute">(${by[cn].length})</span> <label style="margin-left:10px"><input type="checkbox" style="width:auto" data-all="${esc(cn)}"> all</label></summary><div class="tw"><table><tr><th></th><th>Name</th><th>Code</th><th>State</th></tr>${by[cn].map(x => `<tr><td>${x.result_id ? `<input type="checkbox" style="width:auto" class="ck" data-cl="${esc(cn)}" value="${x.result_id}">` : ''}</td><td>${esc(x.name)}</td><td>${esc(x.student_code)}</td><td><span class="tag ${x.state === 'published' ? 'ok' : x.state === 'not_synced' ? '' : 'warn'}">${esc(x.state.replace('_', ' '))}</span>${x.changed_since_published ? ' <span class="tag warn">changed</span>' : ''}</td></tr>`).join('')}</table></div></details>`).join('');
+          document.querySelectorAll('[data-all]').forEach(c => c.onchange = () => document.querySelectorAll('.ck[data-cl="' + c.dataset.all + '"]').forEach(k => k.checked = c.checked));
+          const act = async pub => { const ids = [...document.querySelectorAll('.ck:checked')].map(k => +k.value); if (!ids.length) return toast('Check at least one learner'); if (!confirm((pub ? 'Publish ' : 'Unpublish ') + ids.length + ' report(s)?')) return; try { const x = await api({ action: 'publish', ids, publish: pub }); toast(x.changed + ' changed'); $('#pgo').click() } catch (e) { toast(e.message) } };
+          $('#pb').onclick = () => act(true); $('#ub').onclick = () => act(false);
+        } catch (x) { fail(x) }
+      };
+    }
+
+    /* ---------- controls (super admin) ---------- */
+    async function vCtl() {
+      if (me.role !== 'super_admin') return V('<div class="card">Super admin only.</div>');
+      V('<h2>Controls</h2><div class="mute">Loading…</div>');
+      try {
+        const r = await api({ action: 'settings_get' }), s = r.settings || {}, pm = s.pause_message || {};
+        V(`<h2>Controls</h2><div class="card"><div class="row"><b class="grow">Pause the whole portal</b><span class="tag ${s.global_pause ? 'bad' : 'ok'}">${s.global_pause ? 'Paused' : 'Live'}</span><button class="btn sm ${s.global_pause ? 'ok' : 'bad'}" id="gp">${s.global_pause ? 'Resume portal' : 'Pause portal'}</button></div></div>
+     <div class="card"><div class="row"><b class="grow">Hide all results</b><span class="tag ${s.hide_all_results ? 'warn' : 'ok'}">${s.hide_all_results ? 'Hidden' : 'Visible'}</span><button class="btn alt sm" id="ha">${s.hide_all_results ? 'Show all results' : 'Hide all results'}</button></div></div>
+     <div class="card"><b>Pause message</b>${['en', 'fr', 'rw'].map(l => `<div style="margin-top:8px"><span class="mute">${l.toUpperCase()}</span><textarea rows="2" id="pm_${l}">${esc(pm[l] || '')}</textarea></div>`).join('')}<div style="margin-top:10px"><button class="btn sm" id="sm">Save message</button></div></div>
+     <div class="card"><b>Bulk lock a class</b><div class="row" style="margin-top:8px"><select id="bc" style="width:auto">${(meta.classes || []).map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><input class="grow" id="br" placeholder="Reason (optional)"><button class="btn bad sm" id="bl">Lock class</button><button class="btn alt sm" id="bu">Unlock class</button></div></div>`);
+        const set = async b => { try { await api({ action: 'settings_set', ...b }); toast('Saved'); vCtl() } catch (x) { toast(x.message) } };
+        $('#gp').onclick = () => { if (confirm(s.global_pause ? 'Resume the portal for parents?' : 'Pause the portal? Parents will see the pause message.')) set({ global_pause: !s.global_pause }) };
+        $('#ha').onclick = () => set({ hide_all_results: !s.hide_all_results });
+        $('#sm').onclick = () => set({ pause_message: { en: $('#pm_en').value, fr: $('#pm_fr').value, rw: $('#pm_rw').value } });
+        const bulk = async st => { if (!confirm((st === 'locked' ? 'Lock' : 'Unlock') + ' every learner in this class?')) return; try { const x = await api({ action: 'bulk_lock', class_id: +$('#bc').value, qr_status: st, reason: $('#br').value }); toast(x.count + ' learners updated') } catch (e) { toast(e.message) } };
+        $('#bl').onclick = () => bulk('locked'); $('#bu').onclick = () => bulk('active');
+      } catch (x) { fail(x) }
+    }
+
+    /* ---------- logs and sign-ins ---------- */
+    let logKind = 'admin';
+    async function vLog() {
+      V(`<h2>Logs</h2><div class="row" style="margin-bottom:12px">${[['admin', 'Admin actions'], ['scan', 'Scans'], ['sync', 'Syncs']].map(k => `<button class="btn sm ${k[0] === logKind ? '' : 'alt'}" data-k="${k[0]}">${k[1]}</button>`).join('')}</div><div id="ll" class="mute">Loading…</div>`);
+      document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { logKind = b.dataset.k; vLog() });
+      try {
+        const r = await api({ action: 'logs', kind: logKind, limit: 150 });
+        const cols = r.rows[0] ? Object.keys(r.rows[0]).filter(k => !['id', 'admin_id'].includes(k)) : [];
+        $('#ll').innerHTML = r.rows.length ? `<div class="tw"><table><tr>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>${r.rows.map(x => `<tr>${cols.map(c => `<td>${esc(c === 'created_at' ? fdt(x[c]) : typeof x[c] === 'object' && x[c] ? JSON.stringify(x[c]) : x[c])}</td>`).join('')}</tr>`).join('')}</table></div>` : '<div class="card mute">Nothing logged yet.</div>';
+      } catch (x) { fail(x) }
+    }
+    async function vAdm() {
+      if (me.role !== 'super_admin') return V('<div class="card">Super admin only.</div>');
+      V('<h2>Sign-ins</h2><div class="mute">Loading…</div>');
+      try {
+        const r = await api({ action: 'admins_list' });
+        V(`<h2>Sign-ins</h2><p class="mute">Admin accounts come from the school system. Change a password or role there and it changes here.</p><h3 style="font-size:16px">Registered fingerprint or face devices</h3><div class="tw"><table><tr><th>Account</th><th>Device</th><th>Added</th><th>Last used</th></tr>${r.passkeys.map(k => `<tr><td>${esc(k.admin_key)}</td><td>${esc(k.id)}…</td><td>${fdt(k.created_at)}</td><td>${fdt(k.last_used)}</td></tr>`).join('') || '<tr><td colspan="4" class="mute">None</td></tr>'}</table></div>
+     <h3 style="font-size:16px">Recent sign-ins</h3><div class="tw"><table><tr><th>Name</th><th>Role</th><th>Verified</th><th>Signed in</th><th>Last active</th></tr>${r.sessions.map(x => `<tr><td>${esc(x.label)}</td><td>${esc(x.role)}</td><td>${x.mfa_ok ? 'yes' : 'no'}</td><td>${fdt(x.created_at)}</td><td>${fdt(x.last_seen)}</td></tr>`).join('')}</table></div>`);
+      } catch (x) { fail(x) }
+    }
+
+    /* ---------- start ---------- */
+    if (token) { auth({ action: 'me' }).then(r => { me = { role: r.role, label: r.label }; r.mfa_ok ? enter() : passkeyStep('passkey_auth') }).catch(() => signOut()) }
+  </script>
+</body>
+
+</html>

@@ -11,9 +11,6 @@
 
     <!-- Icons & Scripts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
     <link rel="stylesheet" href="shared/css/tokens.css">
     <link rel="stylesheet" href="shared/css/base.css">
     <link rel="stylesheet" href="shared/css/components.css">
@@ -21,400 +18,31 @@
     <link rel="stylesheet" href="shared/css/pages.css">
 
     <style>
-        /* ── MORE INFO SPECIFIC STYLES ── */
-
-        .pp.report-card {
-            max-width: 900px;
-            padding: 0;
-            overflow: hidden;
-            background: var(--bg-surface);
-            border-radius: var(--r-lg);
-        }
-
-        /* Part 1: Top (Header & Buttons) */
-        .report-top {
-            padding: var(--sp-5) var(--sp-5) var(--sp-2);
-            background: var(--bg-surface);
-        }
-
-        .report-title {
-            text-align: center;
-            font-family: var(--font-serif);
-            font-size: var(--fs-fluid-xl);
-            font-weight: 700;
-            color: var(--fg-strong);
-            margin-bottom: var(--sp-4);
-        }
-
-        .action-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .action-group {
-            display: flex;
-            gap: 8px;
-        }
-
-        @media (max-width: 600px) {
-            .action-bar {
-                justify-content: center;
-                flex-direction: column-reverse;
-            }
-
-            .action-group {
-                width: 100%;
-                justify-content: center;
-                flex-wrap: wrap;
-            }
-
-            .action-bar .elf-btn {
-                flex: 1 1 auto;
-            }
-        }
-
-        /* Part 2: Middle (The Double Box) */
-        .report-preview-area {
-            padding: 0 var(--sp-4) var(--sp-4);
-            background: var(--bg-surface);
-        }
-
-        /* The outer box */
-        .preview-container {
-            background: var(--bg-surface-alt);
-            border: 1px solid var(--bd-subtle);
-            border-radius: var(--r-md);
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            overflow: hidden;
-            box-sizing: border-box;
-        }
-
-        [data-theme="dark"] .preview-container {
-            background: #1e293b;
-            border-color: #334155;
-        }
-
-        /* A4 Portrait Canvas */
-        .preview-box {
-            background: #ffffff;
-            width: 210mm;
-            min-width: 210mm;
-            min-height: 297mm;
-            height: auto;
-            flex: 0 0 210mm;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            transform-origin: top center;
-            border-radius: 2px;
-            box-sizing: border-box;
-            padding: 1.27cm;
-        }
-
-        /* --- PROFILE CARDS DESIGN --- */
-        .info-header {
-            text-align: center;
-            margin-bottom: var(--sp-6);
-        }
-
-        .info-header h1 {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 26px;
-            font-weight: 800;
-            color: var(--crimson);
-            margin-bottom: 4px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .info-header p {
-            font-size: 14px;
-            color: #555;
-            font-weight: 600;
-        }
-
-        .info-section {
-            margin-bottom: var(--sp-5);
-        }
-
-        .info-section-title {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 15px;
-            font-weight: 800;
-            color: #333;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            border-bottom: 2px solid var(--crimson);
-            padding-bottom: 4px;
-            display: inline-block;
-        }
-
-        /* Home Address Card */
-        .address-card {
-            border: 1.5px solid var(--border-dark);
-            border-radius: 12px;
-            padding: 16px;
-            background: #fff;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .address-item {
-            font-size: 13px;
-            color: #333;
-        }
-
-        .address-item strong {
-            display: block;
-            font-size: 10px;
-            color: #888;
-            text-transform: uppercase;
-            margin-bottom: 2px;
-        }
-
-        /* Guardian Card */
-        .guardian-card {
-            border: 1.5px solid var(--border-dark);
-            border-radius: 12px;
-            padding: 16px;
-            background: #fff;
-            margin-bottom: 12px;
-        }
-
-        .guardian-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-
-        .guardian-type {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 14px;
-            font-weight: 800;
-            color: var(--crimson);
-            text-transform: uppercase;
-        }
-
-        /* readable on the white cards in both themes */
-        .guardian-card .elf-btn--ghost { color: var(--crimson); border-color: var(--crimson); background: #fff; }
-        .guardian-card .guardian-type { color: var(--crimson); }
-
-        .guardian-name {
-            font-size: 16px;
-            font-weight: 700;
-            color: #111;
-        }
-
-        .guardian-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .guardian-field {
-            font-size: 13px;
-            color: #333;
-            position: relative;
-        }
-
-        .guardian-field strong {
-            display: block;
-            font-size: 10px;
-            color: #888;
-            text-transform: uppercase;
-            margin-bottom: 2px;
-        }
-
-        .request-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            font-size: 11px;
-            color: var(--crimson);
-            text-decoration: none;
-            font-weight: 700;
-            margin-top: 4px;
-            cursor: pointer;
-        }
-
-        .request-btn:hover {
-            text-decoration: underline;
-        }
-
-        /* Notice Banner */
-        .notice-banner {
-            background: var(--bg-sunken);
-            border-left: 4px solid var(--crimson);
-            padding: 12px;
-            font-size: 12px;
-            color: #444;
-            margin-bottom: var(--sp-5);
-            border-radius: 4px;
-        }
-
-        /* Part 3: Bottom (Footer / Help) */
-        .report-footer {
-            padding: var(--sp-4) var(--sp-5) var(--sp-5);
-            background: var(--bg-surface);
-            text-align: center;
-        }
-
-        .help-link {
-            margin: 0 auto;
-            font-size: var(--fs-sm);
-        }
-
-        .help-link__title {
-            margin: 0 0 4px;
-            color: var(--fg-strong);
-            font-weight: var(--fw-semibold);
-        }
-
-        .help-link__body {
-            margin: 0 0 8px;
-            color: var(--fg-muted);
-            line-height: 1.45;
-        }
-
-        .help-link a {
-            color: var(--accent);
-            font-weight: var(--fw-semibold);
-            text-decoration: none;
-        }
-
-        .help-link a:hover {
-            text-decoration: underline;
-        }
-
-        /* Print */
-        @media print {
-            body {
-                background: white !important;
-            }
-
-            .pp-frame,
-            .pp-scan,
-            .elf-topbar,
-            .elf-footer,
-            .pp-actions,
-            .report-top,
-            .report-footer,
-            .dev-panel,
-            .elf-skip {
-                display: none !important;
-            }
-
-            .pp {
-                max-width: 100% !important;
-                box-shadow: none !important;
-                border: none !important;
-                padding: 0 !important;
-                background: none !important;
-                border-radius: 0 !important;
-            }
-
-            .report-preview-area {
-                padding: 0 !important;
-                background: none !important;
-            }
-
-            .preview-container {
-                padding: 0 !important;
-                border: none !important;
-                background: none !important;
-                border-radius: 0 !important;
-            }
-
-            .preview-box {
-                transform: none !important;
-                box-shadow: none !important;
-                margin: 0 !important;
-                width: 210mm !important;
-                min-width: 210mm !important;
-                min-height: 297mm !important;
-                flex: 0 0 210mm !important;
-                border-radius: 0 !important;
-                padding: 1.27cm !important;
-            }
-
-            @page {
-                size: A4 portrait;
-                margin: 0;
-            }
-        }
-
-        /* Dev Panel */
-        .dev-panel {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 9999;
-            display: none;
-            flex-direction: column;
-            gap: 8px;
-            align-items: flex-end;
-        }
-
-        body[data-dev="1"] .dev-panel {
-            display: flex;
-        }
-
-        .dev-panel__toggle {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: #333;
-            color: #fff;
-            border: 2px solid #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-        }
-
-        .dev-panel__menu {
-            display: none;
-            background: #fff;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            padding: 12px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-            flex-direction: column;
-            gap: 6px;
-            color: #333;
-            font-family: monospace;
-            font-size: 12px;
-        }
-
-        .dev-panel[data-open="true"] .dev-panel__menu {
-            display: flex;
-        }
-
-        .dev-panel button {
-            padding: 8px 12px;
-            text-align: left;
-            background: #f0f0f0;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-family: monospace;
-        }
-
-        .dev-panel button:hover {
-            background: #ddd;
-        }
+        /* Family information: normal page, follows the portal theme (light and dark) */
+        .pp.report-card { max-width: 900px; padding: 0; background: var(--bg-surface); border-radius: var(--r-lg); }
+        .mi-wrap { padding: var(--sp-4) var(--sp-4) var(--sp-5); display: grid; gap: var(--sp-4); }
+        .mi-head h1 { margin: 0 0 4px; font-family: var(--font-serif); font-size: var(--fs-fluid-xl); color: var(--fg-strong); text-align: center; }
+        .mi-head p { margin: 0; text-align: center; color: var(--fg-muted); font-size: var(--fs-sm); }
+        .mi-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+        .mi-actions .elf-btn { flex: 1 1 140px; justify-content: center; }
+        .mi-note { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: var(--r-md); background: var(--warn-soft); color: var(--warn-fg); font-size: var(--fs-sm); }
+        .mi-sec { background: var(--bg-surface-alt); border: 1px solid var(--bd-subtle); border-radius: var(--r-md); padding: var(--sp-4); }
+        .mi-title { margin: 0 0 var(--sp-3); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-muted); }
+        .mi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--sp-3) var(--sp-4); }
+        .mi-field small { display: block; font-size: var(--fs-2xs); text-transform: uppercase; letter-spacing: .05em; color: var(--fg-muted); margin-bottom: 2px; }
+        .mi-field div { color: var(--fg-strong); font-size: var(--fs-base); overflow-wrap: anywhere; }
+        .mi-field .elf-btn { margin-top: 6px; }
+        .mi-guardian + .mi-guardian { margin-top: var(--sp-3); }
+        .mi-ghead { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--sp-3); margin-bottom: var(--sp-3); }
+        .mi-gtype { font-size: var(--fs-2xs); text-transform: uppercase; letter-spacing: .06em; color: var(--accent, var(--fg-link)); font-weight: 700; }
+        .mi-gname { font-size: var(--fs-md); font-weight: 700; color: var(--fg-strong); }
+        .mi-empty { color: var(--fg-muted); font-size: var(--fs-sm); margin: 0; }
+        .report-footer { padding: var(--sp-4) var(--sp-5) var(--sp-5); text-align: center; }
+        .help-link__title { margin: 0 0 4px; color: var(--fg-strong); font-weight: var(--fw-semibold); }
+        .help-link__body { margin: 0 0 8px; color: var(--fg-muted); font-size: var(--fs-sm); line-height: 1.45; }
+        .help-link a { color: var(--fg-link); font-weight: var(--fw-semibold); text-decoration: none; }
     </style>
+<script src="js/guard.js"></script>
 </head>
 
 <body class="elf-page lp-page" data-page="more-info">
@@ -530,157 +158,58 @@
                 });
             }
 
+            function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+            function t(k, d) { return esc(ElfI18n.t(k, d)); }
+
             function drawReport(data) {
                 var frame = Page.frame();
-
-                // --- PART 1: Header & Action Bar ---
-                var headerSection = Page.h('div', { cls: 'report-top' }, [
-                    Page.h('h1', { cls: 'report-title', text: ElfI18n.t('moreinfo.page_title', 'Family Information') }),
-                    Page.h('div', { cls: 'action-bar' }, [
-                        Page.h('div', { cls: 'action-group' }, [
-                            Page.h('a', { href: Page.url('index'), cls: 'elf-btn elf-btn--ghost elf-btn--sm' }, [
-                                Page.h('i', { cls: 'fa-solid fa-arrow-left' }), Page.h('span', { text: ElfI18n.t('moreinfo.back_to_report', 'Back to Portal') })
-                            ]),
-                            Page.h('button', { cls: 'elf-btn elf-btn--ghost elf-btn--sm', onclick: function () { window.print(); } }, [
-                                Page.h('i', { cls: 'fa-solid fa-print' }), Page.h('span', { text: ElfI18n.t('common.print', 'Print') })
-                            ])
-                        ]),
-                        Page.h('a', { href: Page.url('my-requests'), cls: 'elf-btn elf-btn--primary elf-btn--sm' }, [
-                            Page.h('i', { cls: 'fa-solid fa-list' }), Page.h('span', { text: ElfI18n.t('moreinfo.my_requests', 'My Requests') })
-                        ])
-                    ])
-                ]);
-
-                // --- PART 2: Preview Canvas ---
-                var canvas = document.createElement('div');
-                canvas.className = 'preview-box';
-                canvas.id = 'report-preview';
-
                 var address = data.address || {};
-                function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
                 var guardians = data.guardians || [];
+                function req(field, gid) { return Page.url('request-change', gid ? { field: field, guardian_id: gid } : { field: field }); }
+                function reqBtn(href) { return '<a href="' + href + '" class="elf-btn elf-btn--ghost elf-btn--sm"><i class="fa-solid fa-pen"></i> ' + t('moreinfo.request_change', 'Request change') + '</a>'; }
+                function field(label, value, btn) { return '<div class="mi-field"><small>' + label + '</small><div>' + (esc(value) || '&mdash;') + '</div>' + (btn || '') + '</div>'; }
 
-                var guardiansHtml = '';
-                guardians.forEach(function (g) {
-                    var isMother = String(g.type).toLowerCase() === 'mother';
-                    var isFather = String(g.type).toLowerCase() === 'father';
-                    var typeLabel = isMother ? ElfI18n.t('moreinfo.guardian_type.mother', 'Mother') : isFather ? ElfI18n.t('moreinfo.guardian_type.father', 'Father') : ElfI18n.t('moreinfo.guardian_type.guardian', 'Guardian');
+                var guardiansHtml = guardians.map(function (g) {
+                    var ty = String(g.type).toLowerCase();
+                    var typeLabel = ty === 'mother' ? ElfI18n.t('moreinfo.guardian_type.mother', 'Mother') : ty === 'father' ? ElfI18n.t('moreinfo.guardian_type.father', 'Father') : ElfI18n.t('moreinfo.guardian_type.guardian', 'Guardian');
+                    return '<div class="mi-guardian">' +
+                        '<div class="mi-ghead"><div><div class="mi-gtype">' + esc(typeLabel) + (g.is_primary ? ' · ' + t('moreinfo.primary', 'Primary contact') : '') + '</div>' +
+                        '<div class="mi-gname">' + (esc(g.name) || '&mdash;') + '</div></div>' +
+                        '<a href="' + req('guardian_name', g.id) + '" class="elf-btn elf-btn--ghost elf-btn--sm"><i class="fa-solid fa-pen"></i> ' + t('moreinfo.edit_name', 'Edit name') + '</a></div>' +
+                        '<div class="mi-grid">' +
+                        field(t('moreinfo.phone', 'Phone'), g.phone, reqBtn(req('guardian_phone', g.id))) +
+                        field(t('moreinfo.email', 'Email'), g.email, reqBtn(req('guardian_email', g.id))) +
+                        field(t('moreinfo.national_id', 'National ID'), g.national_id, reqBtn(req('guardian_national_id', g.id))) +
+                        '</div></div>';
+                }).join('<hr style="border:0;border-top:1px solid var(--bd-subtle);margin:var(--sp-4) 0">');
 
-                    // Build request links
-                    var reqName = Page.url('request-change', { field: 'guardian_name', guardian_id: g.id });
-                    var reqPhone = Page.url('request-change', { field: 'guardian_phone', guardian_id: g.id });
-                    var reqEmail = Page.url('request-change', { field: 'guardian_email', guardian_id: g.id });
-                    var reqId = Page.url('request-change', { field: 'guardian_national_id', guardian_id: g.id });
+                var html = '<div class="mi-wrap">' +
+                    '<div class="mi-head"><h1>' + t('moreinfo.page_title', 'Family Information') + '</h1><p>' + t('moreinfo.subtitle', 'Official record for this student') + '</p></div>' +
+                    '<div class="mi-actions"><a href="' + Page.url('index') + '" class="elf-btn elf-btn--ghost"><i class="fa-solid fa-arrow-left"></i> <span>' + t('moreinfo.back_to_report', 'Back to report') + '</span></a>' +
+                    '<a href="' + Page.url('my-requests') + '" class="elf-btn elf-btn--primary"><i class="fa-solid fa-list"></i> <span>' + t('moreinfo.my_requests', 'My requests') + '</span></a></div>' +
+                    (data.masked ? '<div class="mi-note"><i class="fa-solid fa-lock"></i><span>' + t('moreinfo.masked_notice', 'Some details are masked to protect your privacy. Full values are shown only after PIN verification (if set).') + '</span></div>' : '') +
+                    '<section class="mi-sec"><h2 class="mi-title">' + t('moreinfo.home_address', 'Home address') + '</h2><div class="mi-grid">' +
+                    field(t('moreinfo.province', 'Province'), address.province) + field(t('moreinfo.district', 'District'), address.district) +
+                    field(t('moreinfo.sector', 'Sector'), address.sector) + field(t('moreinfo.cell', 'Cell'), address.cell) +
+                    field(t('moreinfo.village', 'Village'), address.village) + field(t('moreinfo.address', 'Address'), address.address) +
+                    '</div><div style="margin-top:var(--sp-3)">' + reqBtn(req('address')) + '</div></section>' +
+                    '<section class="mi-sec"><h2 class="mi-title">' + t('moreinfo.medical_insurance', 'Medical insurance') + '</h2><div class="mi-grid">' +
+                    field(t('moreinfo.insurance_number', 'Insurance number'), data.medical_insurance, reqBtn(req('medical_insurance'))) + '</div></section>' +
+                    '<section class="mi-sec"><h2 class="mi-title">' + t('moreinfo.guardians', 'Guardians') + '</h2>' +
+                    (guardiansHtml || '<p class="mi-empty">' + t('moreinfo.no_guardians', 'No guardians are on file.') + '</p>') + '</section>' +
+                    '</div>';
 
-                    guardiansHtml += `
-                    <div class="guardian-card">
-                        <div class="guardian-header">
-                            <div>
-                                <div class="guardian-type">${esc(typeLabel)}${g.is_primary ? ' · ' + esc(ElfI18n.t('moreinfo.primary', 'Primary contact')) : ''}</div>
-                                <div class="guardian-name">${esc(g.name) || '—'}</div>
-                            </div>
-                            <a href="${reqName}" class="elf-btn elf-btn--ghost elf-btn--sm" style="font-size:11px;">${ElfI18n.t('moreinfo.edit_name', 'Edit name')}</a>
-                        </div>
-                        <div class="guardian-grid">
-                            <div class="guardian-field">
-                                <strong>${ElfI18n.t('moreinfo.phone', 'Phone')}</strong>
-                                <div>${esc(g.phone) || '—'}</div>
-                                <a href="${reqPhone}" class="request-btn"><i class="fa-solid fa-pen"></i> ${ElfI18n.t('moreinfo.request_change', 'Request change')}</a>
-                            </div>
-                            <div class="guardian-field">
-                                <strong>${ElfI18n.t('moreinfo.email', 'Email')}</strong>
-                                <div>${esc(g.email) || '—'}</div>
-                                <a href="${reqEmail}" class="request-btn"><i class="fa-solid fa-pen"></i> ${ElfI18n.t('moreinfo.request_change', 'Request change')}</a>
-                            </div>
-                            <div class="guardian-field">
-                                <strong>${ElfI18n.t('moreinfo.national_id', 'National ID')}</strong>
-                                <div>${esc(g.national_id) || '—'}</div>
-                                <a href="${reqId}" class="request-btn"><i class="fa-solid fa-pen"></i> ${ElfI18n.t('moreinfo.request_change', 'Request change')}</a>
-                            </div>
-                        </div>
-                    </div>
-                `;
-                });
-
-                var noticeHtml = data.masked
-                    ? `<div class="notice-banner"><i class="fa-solid fa-lock"></i> ${ElfI18n.t('moreinfo.masked_notice', 'Some details are masked to protect your privacy. Full values are shown only after PIN verification (if set).')}</div>`
-                    : '';
-
-                canvas.innerHTML = `
-                <div class="info-header">
-                    <h1>${ElfI18n.t('moreinfo.page_title', 'Family Information')}</h1>
-                    <p>${ElfI18n.t('moreinfo.subtitle', 'Official record for this student')}</p>
-                </div>
-                
-                ${noticeHtml}
-
-                <div class="info-section">
-                    <div class="info-section-title">${ElfI18n.t('moreinfo.home_address', 'Home address')}</div>
-                    <div class="address-card">
-                        <div class="address-item"><strong>${ElfI18n.t('moreinfo.province', 'Province')}</strong>${esc(address.province) || '—'}</div>
-                        <div class="address-item"><strong>${ElfI18n.t('moreinfo.district', 'District')}</strong>${esc(address.district) || '—'}</div>
-                        <div class="address-item"><strong>${ElfI18n.t('moreinfo.sector', 'Sector')}</strong>${esc(address.sector) || '—'}</div>
-                        <div class="address-item"><strong>${ElfI18n.t('moreinfo.cell', 'Cell')}</strong>${esc(address.cell) || '—'}</div>
-                        <div class="address-item"><strong>${ElfI18n.t('moreinfo.village', 'Village')}</strong>${esc(address.village) || '—'}</div>
-                        <div class="address-item"><strong>${ElfI18n.t('moreinfo.address', 'Address')}</strong>${esc(address.address) || '—'}</div>
-                    </div>
-                </div>
-
-                <div class="info-section">
-                    <div class="info-section-title">${ElfI18n.t('moreinfo.medical_insurance', 'Medical insurance')}</div>
-                    <div class="address-card" style="grid-template-columns: 1fr;">
-                        <div class="address-item" style="display:flex; justify-content:space-between; align-items:center;">
-                            <div><strong>${ElfI18n.t('moreinfo.insurance_number', 'Insurance number')}</strong>${esc(data.medical_insurance) || '—'}</div>
-                            <a href="${Page.url('request-change', { field: 'medical_insurance' })}" class="request-btn"><i class="fa-solid fa-pen"></i> ${ElfI18n.t('moreinfo.request_change', 'Request change')}</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="info-section">
-                    <div class="info-section-title">${ElfI18n.t('moreinfo.guardians', 'Guardians')}</div>
-                    ${guardiansHtml || '<p style="font-size:13px; color:#666;">' + esc(ElfI18n.t('moreinfo.no_guardians', 'No guardians are on file.')) + '</p>'}
-                </div>
-            `;
-
-                var previewContainer = Page.h('div', { cls: 'preview-container' }, [canvas]);
-                var previewArea = Page.h('div', { cls: 'report-preview-area' }, [previewContainer]);
-
-                // --- PART 3: Footer / Help ---
+                var body = document.createElement('div');
+                body.innerHTML = html;
                 var footerSection = Page.h('div', { cls: 'report-footer' }, [
                     Page.h('div', { cls: 'help-link' }, [
-                        Page.h('p', { cls: 'help-link__title', text: ElfI18n.t('report.need_help', 'Need help with your reports?') }),
+                        Page.h('p', { cls: 'help-link__title', text: ElfI18n.t('report.need_help', 'Need help?') }),
                         Page.h('p', { cls: 'help-link__body', text: ElfI18n.t('report.help_body', 'Read explanations or request assistance from the school.') }),
-                        Page.h('a', { href: Page.url('help'), text: ElfI18n.t('report.help_link', 'View Help & Request Assistance') })
+                        Page.h('a', { href: Page.url('help'), text: ElfI18n.t('report.help_link', 'View Help') })
                     ])
                 ]);
-
-                // --- ASSEMBLE CARD ---
-                var card = Page.h('section', { cls: 'pp report-card' },
-                    frame.concat([
-                        headerSection,
-                        previewArea,
-                        footerSection
-                    ])
-                );
-
-                Page.mount(main, card);
-                requestAnimationFrame(function () { scalePreview(); });
+                Page.mount(main, Page.h('section', { cls: 'pp report-card' }, frame.concat([body, footerSection])));
             }
-
-            function scalePreview() {
-                var wrapper = document.querySelector('.preview-container');
-                var preview = document.getElementById('report-preview');
-                if (!wrapper || !preview) return;
-
-                var availableWidth = wrapper.clientWidth;
-                var paperWidth = preview.offsetWidth;
-                if (!availableWidth || !paperWidth) return;
-
-                var scale = Math.min(availableWidth / paperWidth, 1);
-                preview.style.transform = 'scale(' + scale + ')';
-                wrapper.style.height = (preview.offsetHeight * scale) + 'px';
-            }
-            window.addEventListener('resize', scalePreview);
 
             render();
 

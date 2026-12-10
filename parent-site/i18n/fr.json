@@ -408,6 +408,53 @@
     "contact": {
       "title": "Besoin d'aide ?",
       "body": "Contactez le secrétariat. Nous sommes là pour vous aider."
+    },
+    "for": "Aide pour",
+    "quick_title": "Accès direct",
+    "a_report": "Bulletins de mon enfant",
+    "a_family": "Informations familiales",
+    "a_requests": "Mes demandes",
+    "call_title": "Contacter le secrétariat de l'école",
+    "a_call": "Appeler",
+    "a_whatsapp": "WhatsApp",
+    "a_email": "E-mail",
+    "pin_on": "Un code PIN protège les résultats de votre enfant. Saisissez le code à 6 chiffres donné par l'école lorsqu'il est demandé.",
+    "pin_off": "Aucun code PIN n'est défini pour votre enfant : certaines informations familiales restent partiellement masquées. Demandez au secrétariat de définir un code PIN si vous voulez les voir en entier.",
+    "steps_title": "Pas à pas",
+    "faq_title": "Réponses rapides",
+    "faq_items": {
+      "q1": {
+        "q": "J'ai scanné le code QR et rien ne s'ouvre.",
+        "a": "Vérifiez votre connexion internet et réessayez. Tenez le téléphone stable à 15–20 cm du code, avec une bonne lumière. Vous pouvez aussi ouvrir le lien donné par l'école. Si cela échoue encore, appelez le secrétariat."
+      },
+      "q2": {
+        "q": "Je n'ai pas de code PIN ou je l'ai oublié.",
+        "a": "L'école donne et réinitialise les codes PIN. Contactez le secrétariat et demandez le code de votre enfant. Après 5 essais erronés, le code est bloqué pendant 15 minutes."
+      },
+      "q3": {
+        "q": "Pourquoi certaines informations sont-elles masquées par des points (••••) ?",
+        "a": "Pour protéger la vie privée de votre famille, les numéros de téléphone, d'identité et d'assurance sont affichés en partie. Ils apparaissent en entier après la saisie du code PIN."
+      },
+      "q4": {
+        "q": "Pourquoi un trimestre est-il grisé ou « Non publié » ?",
+        "a": "L'école publie le bulletin de chaque trimestre après vérification des notes. Réessayez plus tard ; vous n'avez rien à faire."
+      },
+      "q5": {
+        "q": "Que signifient les notes en rouge ?",
+        "a": "Une note est en rouge lorsqu'elle est inférieure à la moitié (50 %) de son maximum. Sur le bulletin, les cases Test, Examen, Total et % sont vérifiées chacune séparément."
+      },
+      "q6": {
+        "q": "Pourquoi le détail des évaluations diffère-t-il du bulletin ?",
+        "a": "Le détail montre chaque test et examen avec son propre maximum. Le bulletin les regroupe dans les colonnes Test, Examen et Total ; les chiffres sont donc présentés autrement."
+      },
+      "q7": {
+        "q": "Comment corriger un nom, un numéro de téléphone ou une autre information ?",
+        "a": "Ouvrez Informations familiales, touchez Demander une modification à côté de l'information, saisissez la nouvelle valeur et envoyez. Le secrétariat vérifie chaque demande. Suivez la réponse dans Mes demandes : En attente, Approuvée ou Non approuvée."
+      },
+      "q8": {
+        "q": "Qui peut voir les informations de mon enfant ?",
+        "a": "Seules les personnes qui ont le lien personnel ou le code QR de votre enfant. Ne le publiez pas et ne le partagez pas. Votre accès se ferme après 30 minutes et vous pouvez le rouvrir."
+      }
     }
   },
   "entry": {

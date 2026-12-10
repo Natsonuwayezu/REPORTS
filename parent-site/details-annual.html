@@ -12,9 +12,6 @@
     <!-- Icons & Scripts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
     <link rel="stylesheet" href="shared/css/tokens.css">
     <link rel="stylesheet" href="shared/css/base.css">
     <link rel="stylesheet" href="shared/css/components.css">
@@ -22,407 +19,45 @@
     <link rel="stylesheet" href="shared/css/pages.css">
 
     <style>
-        /* ── DETAILS SPECIFIC STYLES ── */
-
-        .pp.report-card {
-            max-width: 900px;
-            padding: 0;
-            overflow: hidden;
-            background: var(--bg-surface);
-            border-radius: var(--r-lg);
-        }
-
-        /* Part 1: Top (Header & Buttons) */
-        .report-top {
-            padding: var(--sp-5) var(--sp-5) var(--sp-2);
-            background: var(--bg-surface);
-        }
-
-        .report-title {
-            text-align: center;
-            font-family: var(--font-serif);
-            font-size: var(--fs-fluid-xl);
-            font-weight: 700;
-            color: var(--fg-strong);
-            margin-bottom: var(--sp-4);
-        }
-
-        .action-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .action-group {
-            display: flex;
-            gap: 8px;
-        }
-
-        @media (max-width: 600px) {
-            .action-bar {
-                justify-content: center;
-                flex-direction: column-reverse;
-            }
-
-            .action-group {
-                width: 100%;
-                justify-content: center;
-                flex-wrap: wrap;
-            }
-
-            .action-bar .elf-btn {
-                flex: 1 1 auto;
-            }
-        }
-
-        /* Part 2: Middle (The Double Box) */
-        .report-preview-area {
-            padding: 0 var(--sp-4) var(--sp-4);
-            background: var(--bg-surface);
-        }
-
-        /* The outer box */
-        .preview-container {
-            background: var(--bg-surface-alt);
-            border: 1px solid var(--bd-subtle);
-            border-radius: var(--r-md);
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            overflow: hidden;
-            box-sizing: border-box;
-        }
-
-        [data-theme="dark"] .preview-container {
-            background: #1e293b;
-            border-color: #334155;
-        }
-
-        /* A4 Portrait Canvas */
-        .preview-box {
-            background: #ffffff;
-            width: 210mm;
-            min-width: 210mm;
-            min-height: 297mm;
-            height: auto;
-            flex: 0 0 210mm;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            transform-origin: top center;
-            border-radius: 2px;
-            box-sizing: border-box;
-            padding: 1.27cm;
-        }
-
-        /* --- PROPOSAL 3: CARD GRID DESIGN (Annual) --- */
-        .details-header {
-            text-align: center;
-            margin-bottom: var(--sp-6);
-        }
-
-        .details-header h1 {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 26px;
-            font-weight: 800;
-            color: var(--crimson);
-            margin-bottom: 4px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .details-header p {
-            font-size: 14px;
-            color: #555;
-            font-weight: 600;
-        }
-
-        .subject-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
-        }
-
-        .subject-card {
-            border: 1.5px solid var(--border-dark);
-            border-radius: 12px;
-            overflow: hidden;
-            background: #fff;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-        }
-
-        .subject-card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 12px 16px;
-            color: #fff;
-            background-color: var(--subj-color, #333);
-        }
-
-        .subject-card-header h3 {
-            margin: 0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 16px;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-        }
-
-        .subject-total {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 16px;
-            font-weight: 800;
-            background: rgba(0, 0, 0, 0.2);
-            padding: 4px 10px;
-            border-radius: 6px;
-        }
-
-        .subject-card-body {
-            padding: 10px 16px;
-        }
-
-        /* The 3-term progression row */
-        .term-progression {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 8px;
-            padding: 10px 0;
-            border-bottom: 2px solid #eee;
-            margin-bottom: 8px;
-            text-align: center;
-        }
-
-        .term-prog-item {
-            font-size: 11px;
-            color: #666;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
-
-        .term-prog-score {
-            font-size: 15px;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-weight: 800;
-            color: #111;
-            margin-top: 2px;
-        }
-
-        .assessment-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 8px 0;
-            border-bottom: 1px dashed #ddd;
-            font-size: 12px;
-        }
-
-        .assessment-row:last-child {
-            border-bottom: none;
-        }
-
-        .assess-name {
-            font-weight: 600;
-            color: #444;
-            flex: 1;
-        }
-
-        .assess-term {
-            font-size: 10px;
-            background: #eee;
-            padding: 2px 6px;
-            border-radius: 4px;
-            margin-left: 6px;
-            color: #555;
-        }
-
-        .assess-score {
-            font-weight: 700;
-            color: #111;
-            width: 60px;
-            text-align: right;
-        }
-
-        .overall-footer {
-            margin-top: 24px;
-            padding: 16px;
-            border: 1.5px solid var(--border-dark);
-            border-radius: 12px;
-            background: var(--bg-sunken);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .overall-footer strong {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 16px;
-            color: #111;
-        }
-
-        .overall-rank {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 20px;
-            font-weight: 800;
-            color: var(--crimson);
-        }
-
-        /* Part 3: Bottom (Footer / Help) */
-        .report-footer {
-            padding: var(--sp-4) var(--sp-5) var(--sp-5);
-            background: var(--bg-surface);
-            text-align: center;
-        }
-
-        .help-link {
-            margin: 0 auto;
-            font-size: var(--fs-sm);
-        }
-
-        .help-link__title {
-            margin: 0 0 4px;
-            color: var(--fg-strong);
-            font-weight: var(--fw-semibold);
-        }
-
-        .help-link__body {
-            margin: 0 0 8px;
-            color: var(--fg-muted);
-            line-height: 1.45;
-        }
-
-        .help-link a {
-            color: var(--accent);
-            font-weight: var(--fw-semibold);
-            text-decoration: none;
-        }
-
-        .help-link a:hover {
-            text-decoration: underline;
-        }
-
-        /* Print */
-        @media print {
-            body {
-                background: white !important;
-            }
-
-            .pp-frame,
-            .pp-scan,
-            .elf-topbar,
-            .elf-footer,
-            .pp-actions,
-            .report-top,
-            .report-footer,
-            .dev-panel,
-            .elf-skip {
-                display: none !important;
-            }
-
-            .pp {
-                max-width: 100% !important;
-                box-shadow: none !important;
-                border: none !important;
-                padding: 0 !important;
-                background: none !important;
-                border-radius: 0 !important;
-            }
-
-            .report-preview-area {
-                padding: 0 !important;
-                background: none !important;
-            }
-
-            .preview-container {
-                padding: 0 !important;
-                border: none !important;
-                background: none !important;
-                border-radius: 0 !important;
-            }
-
-            .preview-box {
-                transform: none !important;
-                box-shadow: none !important;
-                margin: 0 !important;
-                width: 210mm !important;
-                min-width: 210mm !important;
-                min-height: 297mm !important;
-                flex: 0 0 210mm !important;
-                border-radius: 0 !important;
-                padding: 1.27cm !important;
-            }
-
-            @page {
-                size: A4 portrait;
-                margin: 0;
-            }
-        }
-
-        /* Dev Panel */
-        .dev-panel {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 9999;
-            display: none;
-            flex-direction: column;
-            gap: 8px;
-            align-items: flex-end;
-        }
-
-        body[data-dev="1"] .dev-panel {
-            display: flex;
-        }
-
-        .dev-panel__toggle {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: #333;
-            color: #fff;
-            border: 2px solid #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-        }
-
-        .dev-panel__menu {
-            display: none;
-            background: #fff;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            padding: 12px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-            flex-direction: column;
-            gap: 6px;
-            color: #333;
-            font-family: monospace;
-            font-size: 12px;
-        }
-
-        .dev-panel[data-open="true"] .dev-panel__menu {
-            display: flex;
-        }
-
-        .dev-panel button {
-            padding: 8px 12px;
-            text-align: left;
-            background: #f0f0f0;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-family: monospace;
-        }
-
-        .dev-panel button:hover {
-            background: #ddd;
-        }
+        /* Assessment details: normal responsive cards, follow the portal theme (light and dark) */
+        .pp.report-card { max-width: 900px; padding: 0; background: var(--bg-surface); border-radius: var(--r-lg); }
+        .dt-wrap { padding: var(--sp-4) var(--sp-4) var(--sp-5); display: grid; gap: var(--sp-3); }
+        .dt-head h1 { margin: 0 0 4px; font-family: var(--font-serif); font-size: var(--fs-fluid-xl); color: var(--fg-strong); text-align: center; }
+        .dt-head p { margin: 0; text-align: center; color: var(--fg-muted); font-size: var(--fs-sm); }
+        .dt-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+        .dt-actions .elf-btn { flex: 1 1 130px; justify-content: center; }
+        .dt-summary { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--accent-soft, var(--bg-sunken)); color: var(--fg-strong); }
+        .dt-summary b { font-size: var(--fs-lg); }
+        .dt-card { background: var(--bg-surface-alt); border: 1px solid var(--bd-subtle); border-radius: var(--r-md); overflow: hidden; }
+        .dt-card-h { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); padding: 10px var(--sp-4); border-left: 6px solid var(--subj-color, var(--bd-strong)); }
+        .dt-card-h h3 { margin: 0; font-size: var(--fs-md); color: var(--fg-strong); }
+        .dt-tot { font-weight: 700; font-size: var(--fs-sm); color: var(--fg-strong); white-space: nowrap; }
+        .dt-row { padding: 10px var(--sp-4); border-top: 1px solid var(--bd-subtle); }
+        .dt-row-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-3); }
+        .dt-name { color: var(--fg-strong); font-size: var(--fs-base); font-weight: 600; overflow-wrap: anywhere; }
+        .dt-date { display: block; color: var(--fg-muted); font-size: var(--fs-2xs); font-weight: 400; margin-top: 1px; }
+        .dt-score { color: var(--fg-strong); font-weight: 700; white-space: nowrap; }
+        .dt-score.low, .dt-tot.low { color: var(--err-fg, #b3261e); }
+        .dt-bar { height: 6px; border-radius: 3px; background: var(--bg-sunken); margin-top: 6px; overflow: hidden; }
+        .dt-bar i { display: block; height: 100%; background: var(--ok-fg, #1b7f4d); border-radius: 3px; }
+        .dt-bar i.low { background: var(--err-fg, #b3261e); }
+        .dt-meta { display: flex; justify-content: space-between; color: var(--fg-muted); font-size: var(--fs-2xs); margin-top: 4px; }
+        .dt-terms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--bd-subtle); border-top: 1px solid var(--bd-subtle); }
+        .dt-terms div { background: var(--bg-surface-alt); padding: 8px 6px; text-align: center; }
+        .dt-terms small { display: block; font-size: var(--fs-2xs); text-transform: uppercase; letter-spacing: .05em; color: var(--fg-muted); }
+        .dt-terms b { font-size: var(--fs-sm); color: var(--fg-strong); }
+        .dt-terms b.low { color: var(--err-fg, #b3261e); }
+        .dt-card details summary { cursor: pointer; padding: 10px var(--sp-4); font-size: var(--fs-sm); font-weight: 600; color: var(--fg-link); list-style: none; border-top: 1px solid var(--bd-subtle); }
+        .dt-card details summary::-webkit-details-marker { display: none; }
+        .dt-term-label { padding: 6px var(--sp-4); background: var(--bg-sunken); color: var(--fg-muted); font-size: var(--fs-2xs); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+        .dt-empty { text-align: center; color: var(--fg-muted); padding: var(--sp-6) 0; font-size: var(--fs-sm); }
+        .report-footer { padding: var(--sp-4) var(--sp-5) var(--sp-5); text-align: center; }
+        .help-link__title { margin: 0 0 4px; color: var(--fg-strong); font-weight: var(--fw-semibold); }
+        .help-link__body { margin: 0 0 8px; color: var(--fg-muted); font-size: var(--fs-sm); line-height: 1.45; }
+        .help-link a { color: var(--fg-link); font-weight: var(--fw-semibold); text-decoration: none; }
+        @media print { .elf-topbar, .elf-footer, .dt-actions, .report-footer, .dev-panel { display: none !important; } .dt-card details > * { display: block !important; } body { background: #fff !important; } }
     </style>
+<script src="js/guard.js"></script>
 </head>
 
 <body class="elf-page lp-page" data-page="details-annual">
@@ -500,253 +135,112 @@
             var forcedState = null;
             var currentData = null;
 
-            function render() {
-                if (forcedState === 'unavailable') {
-                    Page.mount(main, Page.stateScreen('unavailable', {
-                        message: ElfI18n.t('details.unavailable_annual.body', 'Annual assessment details have not been published yet.')
-                    }));
+            
+        function render() {
+            if (forcedState === 'unavailable') {
+                Page.mount(main, Page.stateScreen('unavailable', { message: ElfI18n.t('details.unavailable_annual.body', 'Annual assessment details have not been published yet.') }));
+                return;
+            }
+            Page.mount(main, Page.skeleton());
+            if (forcedState === 'mock') { currentData = MOCK_DATA; setTimeout(function () { safeDraw(currentData); }, 300); return; }
+            currentData = null;
+            window.__elfDiag = '';
+            app.data.details(year, term).then(function (result) {
+                var c = Page.classify(result);
+                if (c.kind === 'pin') { location.replace(Page.url('pin', { next: 'details-annual', year: year, term: term })); return; }
+                if (c.kind === 'state') {
+                    if (c.state === 'unavailable') Page.mount(main, Page.stateScreen('unavailable', { message: ElfI18n.t('details.unavailable_annual.body', 'Annual assessment details have not been published yet.') }));
+                    else showFail(c.state);
                     return;
                 }
-
-                Page.mount(main, Page.skeleton());
-
-                if (forcedState === 'mock') {
-                    currentData = MOCK_DATA;
-                    setTimeout(function () { drawReport(currentData); }, 300);
-                    return;
-                }
-
-                currentData = null;
-                app.data.details(year, term).then(function (result) {
-                    var c = Page.classify(result);
-
-                    if (c.kind === 'pin') {
-                        location.replace(Page.url('pin', { next: 'details-annual', year: year, term: term }));
-                        return;
-                    }
-                    if (c.kind === 'state') {
-                        if (c.state === 'unavailable') {
-                            Page.mount(main, Page.stateScreen('unavailable', {
-                                message: ElfI18n.t('details.unavailable_annual.body', 'Annual assessment details have not been published yet.')
-                            }));
-                        } else {
-                            Page.mount(main, Page.stateScreen(c.state));
-                        }
-                        return;
-                    }
-                    if (c.kind === 'error') {
-                        Page.mount(main, Page.stateScreen('server_error'));
-                        return;
-                    }
-
-                    currentData = result;
-                    drawReport(currentData);
-                }).catch(function () {
-                    Page.mount(main, Page.stateScreen('network_error'));
+                if (c.kind === 'error') { showFail('server_error'); return; }
+                var data = Object.assign({}, result);
+                data.term = data.term || term;
+                data.assessments = Array.isArray(data.assessments) ? data.assessments : [];
+                return Promise.all([safe(function () { return app.data.landing(); }), safe(function () { return app.data.report(year, term); })]).then(function (r) {
+                    var l = r[0], rep = r[1], st = (l && (l.student || (l.students && l.students[0]))) || {};
+                    data.student = data.student || { name: st.name || '' };
+                    if (!data.summary && rep && rep.summary) data.summary = rep.summary;
+                    currentData = data;
+                    safeDraw(data);
                 });
-            }
+            }).catch(function (e) { if (window.console) console.error(e); showFail('server_error'); });
+        }
 
-            function drawReport(data) {
-                var frame = Page.frame();
+        function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+        function T(k, d) { return esc(ElfI18n.t(k, d)); }
+        function num(n) { return n == null || n === '' || isNaN(Number(n)) ? null : Number(n); }
+        function fmtN(n) { n = num(n); return n == null ? '—' : String(Math.round(n * 10) / 10); }
+        function isLow(s, m) { s = num(s); m = num(m); return s != null && m != null && m > 0 && s / m < 0.5; }
+        function fmtDate(d) { if (!d) return ''; var x = new Date(d); return isNaN(x) ? esc(d) : x.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }); }
+        function showFail(state) {
+            Page.mount(main, Page.stateScreen(state));
+            var d = window.__elfDiag;
+            if (d) { var p = document.createElement('p'); p.style.cssText = 'text-align:center;font-size:11px;opacity:.7;margin:8px 16px'; p.textContent = 'Technical detail: ' + d; main.appendChild(p); }
+        }
+        function safe(fn) {
+            try {
+                return Promise.resolve(fn()).then(function (x) { return x && !x.error && (x.state === 'ok' || x.student || x.students) ? x : null; }, function () { return null; });
+            } catch (e) { return Promise.resolve(null); }
+        }
+        function safeDraw(data) {
+            try { drawReport(data); } catch (e) { if (window.console) console.error(e); showFail('server_error'); }
+        }
+        function groupBySubject(list) {
+            var map = {}, order = [];
+            list.forEach(function (a) {
+                var s = a.subjects || { id: 'x', name: '—', color: 1 };
+                if (!map[s.id]) { map[s.id] = { id: s.id, name: s.name, color: s.color, sort: s.sort_order || 0, items: [] }; order.push(s.id); }
+                map[s.id].items.push(a);
+            });
+            return order.map(function (k) { return map[k]; }).sort(function (a, b) { return (a.sort - b.sort) || String(a.name).localeCompare(String(b.name)); });
+        }
+        function rowHtml(a) {
+            var s = num(a.score), m = num(a.max_marks), p = (s != null && m > 0) ? Math.max(0, Math.min(100, s / m * 100)) : 0, low = isLow(s, m);
+            return '<div class="dt-row"><div class="dt-row-top"><div class="dt-name">' + esc(a.assessment_name) + (a.assessment_date ? '<span class="dt-date">' + fmtDate(a.assessment_date) + '</span>' : '') + '</div>' +
+                '<div class="dt-score' + (low ? ' low' : '') + '">' + fmtN(s) + ' / ' + fmtN(m) + '</div></div>' +
+                (s != null && m > 0 ? '<div class="dt-bar"><i class="' + (low ? 'low' : '') + '" style="width:' + p.toFixed(0) + '%"></i></div>' : '') +
+                (a.rank ? '<div class="dt-meta"><span>' + T('details.rank', 'Class position') + '</span><span>' + esc(a.rank) + (a.class_size ? ' / ' + esc(a.class_size) : '') + '</span></div>' : '') + '</div>';
+        }
+        function sumRange(items) { var s = 0, m = 0, any = false; items.forEach(function (a) { if (num(a.score) != null) { s += num(a.score); m += num(a.max_marks) || 0; any = true; } }); return { s: any ? s : null, m: m }; }
+        function frameWith(bodyHtml) {
+            var body = document.createElement('div'); body.innerHTML = bodyHtml;
+            var footer = Page.h('div', { cls: 'report-footer' }, [Page.h('div', { cls: 'help-link' }, [
+                Page.h('p', { cls: 'help-link__title', text: ElfI18n.t('report.need_help', 'Need help?') }),
+                Page.h('p', { cls: 'help-link__body', text: ElfI18n.t('report.help_body', 'Read explanations or request assistance from the school.') }),
+                Page.h('a', { href: Page.url('help'), text: ElfI18n.t('report.help_link', 'View Help') })])]);
+            Page.mount(main, Page.h('section', { cls: 'pp report-card' }, Page.frame().concat([body, footer])));
+        }
+        function actionsHtml(backHref) {
+            return '<div class="dt-actions"><a href="' + backHref + '" class="elf-btn elf-btn--ghost"><i class="fa-solid fa-arrow-left"></i> <span>' + T('details.back_to_report', 'Back to report') + '</span></a>' +
+                '<button type="button" class="elf-btn elf-btn--ghost" onclick="window.print()"><i class="fa-solid fa-print"></i> <span>' + T('common.print', 'Print') + '</span></button></div>';
+        }
 
-                // --- PART 1: Header & Action Bar ---
-                var headerSection = Page.h('div', { cls: 'report-top' }, [
-                    Page.h('h1', { cls: 'report-title', text: ElfI18n.t('details.title', 'Assessment Details') }),
-                    Page.h('div', { cls: 'action-bar' }, [
-                        Page.h('div', { cls: 'action-group' }, [
-                            Page.h('a', { href: Page.url('report-annual', { year: data.academic_year, term: data.term }), cls: 'elf-btn elf-btn--ghost elf-btn--sm' }, [
-                                Page.h('i', { cls: 'fa-solid fa-arrow-left' }), Page.h('span', { text: ElfI18n.t('details.back_to_report', 'Back to Report') })
-                            ]),
-                            Page.h('button', { cls: 'elf-btn elf-btn--ghost elf-btn--sm', onclick: function () { window.print(); } }, [
-                                Page.h('i', { cls: 'fa-solid fa-print' }), Page.h('span', { text: ElfI18n.t('common.print', 'Print') })
-                            ])
-                        ]),
-                        Page.h('button', { cls: 'elf-btn elf-btn--primary elf-btn--sm', onclick: function () { downloadPdf(); } }, [
-                            Page.h('i', { cls: 'fa-solid fa-download' }), Page.h('span', { text: ElfI18n.t('details.export_pdf', 'Download PDF') })
-                        ])
-                    ])
-                ]);
-
-                // --- PART 2: Preview Canvas ---
-                var canvas = document.createElement('div');
-                canvas.className = 'preview-box';
-                canvas.id = 'report-preview';
-
-                // Group assessments by subject
-                var subjectsMap = {};
-                data.assessments.forEach(function (a) {
-                    if (!a.subjects) return;
-                    var subId = a.subjects.id;
-                    if (!subjectsMap[subId]) {
-                        subjectsMap[subId] = {
-                            name: a.subjects.name,
-                            color: a.subjects.color,
-                            assessments: [],
-                            totalScore: 0,
-                            totalMax: 0
-                        };
-                    }
-                    subjectsMap[subId].assessments.push(a);
-                    subjectsMap[subId].totalScore += (a.score || 0);
-                    subjectsMap[subId].totalMax += (a.max_marks || 0);
+        function drawReport(data) {
+            var groups = groupBySubject(data.assessments);
+            var cards = groups.map(function (g) {
+                var all = sumRange(g.items);
+                var termsHtml = '', listHtml = '';
+                [1, 2, 3].forEach(function (n) {
+                    var its = g.items.filter(function (a) { return String(a.term) === String(n); });
+                    its.sort(function (a, b) { return (num(a.sort_order) || 0) - (num(b.sort_order) || 0) || String(a.assessment_date || '').localeCompare(String(b.assessment_date || '')); });
+                    var t = sumRange(its);
+                    termsHtml += '<div><small>' + T('details.term_word', 'Term') + ' ' + n + '</small><b class="' + (isLow(t.s, t.m) ? 'low' : '') + '">' + (t.s == null ? '—' : fmtN(t.s) + ' / ' + fmtN(t.m)) + '</b></div>';
+                    if (its.length) listHtml += '<div class="dt-term-label">' + T('details.term_word', 'Term') + ' ' + n + '</div>' + its.map(rowHtml).join('');
                 });
+                return '<section class="dt-card"><div class="dt-card-h" style="--subj-color: var(--subj-' + (g.color || 1) + ')"><h3>' + esc(g.name) + '</h3>' +
+                    '<div class="dt-tot' + (isLow(all.s, all.m) ? ' low' : '') + '">' + fmtN(all.s) + ' / ' + fmtN(all.m) + '</div></div>' +
+                    '<div class="dt-terms">' + termsHtml + '</div>' +
+                    (listHtml ? '<details><summary>' + T('details.show_assessments', 'Show assessments') + '</summary>' + listHtml + '</details>' : '') + '</section>';
+            }).join('');
+            var sm = data.summary && data.summary.rank ? '<div class="dt-summary"><span>' + T('details.overall_annual_rank', 'Overall annual position') + '</span><b>' + esc(data.summary.rank) + ' / ' + esc(data.summary.class_size || '—') + '</b></div>' : '';
+            frameWith('<div class="dt-wrap"><div class="dt-head"><h1>' + T('details.annual_title', 'Annual assessment details') + '</h1><p>' + esc(data.academic_year) +
+                (data.student && data.student.name ? ' · ' + esc(data.student.name) : '') + '</p></div>' +
+                actionsHtml(Page.url('report-annual', { year: data.academic_year })) + sm +
+                (cards || '<div class="dt-empty">' + T('details.none_annual', 'No assessments have been published for this year yet.') + '</div>') + '</div>');
+        }
 
-                var cardsHtml = '';
-
-                Object.keys(subjectsMap).forEach(function (subId) {
-                    var sub = subjectsMap[subId];
-                    var colorVar = 'var(--subj-' + (sub.color || 1) + ')';
-
-                    // Calculate term totals for the progression row
-                    var termTotals = { '1': 0, '2': 0, '3': 0 };
-                    var termMax = { '1': 0, '2': 0, '3': 0 };
-
-                    var rowsHtml = '';
-                    sub.assessments.sort((a, b) => {
-                        if (a.term !== b.term) return String(a.term).localeCompare(String(b.term));
-                        return (a.sort_order || 0) - (b.sort_order || 0);
-                    }).forEach(function (a) {
-                        termTotals[a.term] = (termTotals[a.term] || 0) + (a.score || 0);
-                        termMax[a.term] = (termMax[a.term] || 0) + (a.max_marks || 0);
-
-                        rowsHtml += `
-                        <div class="assessment-row">
-                            <div class="assess-name">
-                                ${a.assessment_name} <span class="assess-term">T${a.term}</span>
-                            </div>
-                            <div class="assess-score">${a.score !== null ? a.score : '—'}/${a.max_marks}</div>
-                        </div>
-                    `;
-                    });
-
-                    var progressionHtml = `
-                    <div class="term-progression">
-                        <div class="term-prog-item">Term 1<div class="term-prog-score">${termTotals['1'] || '—'}/${termMax['1'] || '—'}</div></div>
-                        <div class="term-prog-item">Term 2<div class="term-prog-score">${termTotals['2'] || '—'}/${termMax['2'] || '—'}</div></div>
-                        <div class="term-prog-item">Term 3<div class="term-prog-score">${termTotals['3'] || '—'}/${termMax['3'] || '—'}</div></div>
-                    </div>
-                `;
-
-                    cardsHtml += `
-                    <div class="subject-card">
-                        <div class="subject-card-header" style="--subj-color: ${colorVar}">
-                            <h3>${sub.name}</h3>
-                            <div class="subject-total">${sub.totalScore} / ${sub.totalMax}</div>
-                        </div>
-                        <div class="subject-card-body">
-                            ${progressionHtml}
-                            ${rowsHtml}
-                        </div>
-                    </div>
-                `;
-                });
-
-                canvas.innerHTML = `
-                <div class="details-header">
-                    <h1>${ElfI18n.t('details.title_annual', 'Annual Assessment Details')}</h1>
-                    <p>${data.academic_year} · ${data.student.name}</p>
-                </div>
-                <div class="subject-grid">
-                    ${cardsHtml}
-                </div>
-                <div class="overall-footer">
-                    <strong>Overall Annual Rank</strong>
-                    <div class="overall-rank">${data.summary ? data.summary.rank : '—'} / ${data.summary ? data.summary.class_size : '—'}</div>
-                </div>
-            `;
-
-                var previewContainer = Page.h('div', { cls: 'preview-container' }, [canvas]);
-                var previewArea = Page.h('div', { cls: 'report-preview-area' }, [previewContainer]);
-
-                // --- PART 3: Footer / Help ---
-                var footerSection = Page.h('div', { cls: 'report-footer' }, [
-                    Page.h('div', { cls: 'help-link' }, [
-                        Page.h('p', { cls: 'help-link__title', text: ElfI18n.t('report.need_help', 'Need help with your reports?') }),
-                        Page.h('p', { cls: 'help-link__body', text: ElfI18n.t('report.help_body', 'Read explanations or request assistance from the school.') }),
-                        Page.h('a', { href: Page.url('help'), text: ElfI18n.t('report.help_link', 'View Help & Request Assistance') })
-                    ])
-                ]);
-
-                // --- ASSEMBLE CARD ---
-                var card = Page.h('section', { cls: 'pp report-card' },
-                    frame.concat([
-                        headerSection,
-                        previewArea,
-                        footerSection
-                    ])
-                );
-
-                Page.mount(main, card);
-                requestAnimationFrame(function () { scalePreview(); });
-            }
-
-            function scalePreview() {
-                var wrapper = document.querySelector('.preview-container');
-                var preview = document.getElementById('report-preview');
-                if (!wrapper || !preview) return;
-
-                var availableWidth = wrapper.clientWidth;
-                var paperWidth = preview.offsetWidth;
-                if (!availableWidth || !paperWidth) return;
-
-                var scale = Math.min(availableWidth / paperWidth, 1);
-                preview.style.transform = 'scale(' + scale + ')';
-                wrapper.style.height = (preview.offsetHeight * scale) + 'px';
-            }
-            window.addEventListener('resize', scalePreview);
-
-            function downloadPdf() {
-                var element = document.getElementById('report-preview');
-                if (!element) return;
-
-                var btn = document.querySelector('.action-bar .elf-btn--primary');
-                var oldHtml = btn ? btn.innerHTML : null;
-                var wasDisabled = btn ? btn.disabled : false;
-                var originalTransform = element.style.transform;
-                var wrapper = element.parentElement;
-                var originalHeight = wrapper ? wrapper.style.height : '';
-
-                if (btn) {
-                    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating...';
-                    btn.disabled = true;
-                }
-
-                element.style.transform = 'none';
-                if (wrapper) wrapper.style.height = 'auto';
-
-                html2canvas(element, {
-                    scale: 2,
-                    useCORS: true,
-                    backgroundColor: '#ffffff',
-                    logging: false
-                }).then(function (canvas) {
-                    var imgData = canvas.toDataURL('image/jpeg', 1.0);
-                    var { jsPDF } = window.jspdf;
-                    var pdf = new jsPDF('p', 'mm', 'a4');
-
-                    pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
-
-                    var studentName = currentData && currentData.student && currentData.student.name
-                        ? currentData.student.name.replace(/\s+/g, '_')
-                        : 'Student';
-                    var yearValue = currentData && currentData.academic_year ? currentData.academic_year : 'Year';
-
-                    pdf.save(studentName + '-details-annual-' + yearValue + '.pdf');
-                }).catch(function (err) {
-                    console.error('PDF generation failed:', err);
-                    alert('Could not generate PDF. Please try again.');
-                }).finally(function () {
-                    element.style.transform = originalTransform;
-                    if (wrapper) wrapper.style.height = originalHeight;
-                    if (btn) {
-                        btn.innerHTML = oldHtml;
-                        btn.disabled = wasDisabled;
-                    }
-                    requestAnimationFrame(scalePreview);
-                });
-            }
-
-            render();
+        render();
 
             // Listen for language changes
             ElfI18n.onChange(function () {

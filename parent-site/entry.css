@@ -891,3 +891,14 @@
         transition: none
     }
 }
+
+/* Scanner: frame breathes while searching, snaps onto the code when found, turns green when detected */
+.entry-camera__corners { transition: left .14s ease-out, top .14s ease-out, width .14s ease-out, height .14s ease-out; animation: entry-search 1.8s ease-in-out infinite }
+.entry-camera__corners.is-locked { animation: none }
+@keyframes entry-search { 0%, 100% { transform: scale(1) } 50% { transform: scale(.9) } }
+.entry-camera.is-found .entry-camera__corners i { border-color: #3ddc84 }
+.entry-camera__ok { display: none; position: absolute; inset: 0; place-items: center; pointer-events: none; background: rgba(16, 90, 50, .28) }
+.entry-camera__ok i { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #1faa5e; color: #fff; font-size: 30px; animation: entry-pop .3s ease-out }
+.entry-camera.is-found .entry-camera__ok { display: grid }
+@keyframes entry-pop { from { transform: scale(.4); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+@media (prefers-reduced-motion: reduce) { .entry-camera__corners { animation: none } }

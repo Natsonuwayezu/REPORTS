@@ -33,6 +33,9 @@
   var scanFrame = null;
   var scanning = false;
   var scanBusy = false;
+  var track = null, zoomCaps = null, zoomNow = 1, lastZoomAt = 0, searchStart = 0, lastTry = 0, tick = 0, pauseUntil = 0;
+  var cornersEl = scannerFrame ? scannerFrame.querySelector('.entry-camera__corners') : null;
+  var retryButton = document.getElementById('startCamera');
 
   function tr(key, fallback) {
     if (window.ElfI18n && typeof window.ElfI18n.t === 'function') {
@@ -87,7 +90,58 @@
     }
     stream = null;
     if (video) video.srcObject = null;
-    if (scannerFrame) scannerFrame.classList.remove('is-active');
+    track = null; zoomCaps = null; zoomNow = 1;
+    clearBox();
+    if (scannerFrame) scannerFrame.classList.remove('is-active', 'is-found');
+  }
+
+  /* Frame that follows the QR code: video pixels -> on-screen pixels (video uses object-fit: cover) */
+  function clearBox() {
+    if (!cornersEl) return;
+    cornersEl.classList.remove('is-locked');
+    cornersEl.style.left = cornersEl.style.top = cornersEl.style.width = cornersEl.style.height = cornersEl.style.inset = '';
+  }
+  function lockBox(box) {
+    if (!cornersEl || !box || !video.videoWidth) return;
+    var cw = scannerFrame.clientWidth, ch = scannerFrame.clientHeight;
+    var s = Math.max(cw / video.videoWidth, ch / video.videoHeight);
+    var offX = (cw - video.videoWidth * s) / 2, offY = (ch - video.videoHeight * s) / 2;
+    var pad = Math.max(box.w, box.h) * 0.12;
+    var x = (box.x - pad) * s + offX, y = (box.y - pad) * s + offY;
+    var w = (box.w + 2 * pad) * s, h = (box.h + 2 * pad) * s;
+    x = Math.max(2, x); y = Math.max(2, y); w = Math.min(cw - x - 2, w); h = Math.min(ch - y - 2, h);
+    cornersEl.style.inset = 'auto';
+    cornersEl.style.left = x + 'px'; cornersEl.style.top = y + 'px';
+    cornersEl.style.width = w + 'px'; cornersEl.style.height = h + 'px';
+    cornersEl.classList.add('is-locked');
+  }
+
+  /* Automatic zoom: if the camera supports it, sweep slowly from wide to close while no code is found */
+  function setupTrack() {
+    track = stream && stream.getVideoTracks ? stream.getVideoTracks()[0] : null;
+    zoomCaps = null; zoomNow = 1;
+    if (!track || !track.getCapabilities) return;
+    var caps = {};
+    try { caps = track.getCapabilities() || {}; } catch (e) { return; }
+    if (caps.zoom && caps.zoom.max > caps.zoom.min) {
+      zoomCaps = { min: caps.zoom.min, max: Math.min(caps.zoom.max, caps.zoom.min * 4), step: caps.zoom.step || 0.1 };
+      zoomNow = (track.getSettings && track.getSettings().zoom) || caps.zoom.min;
+    }
+    if (caps.focusMode && caps.focusMode.indexOf('continuous') !== -1) {
+      track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(function () { });
+    }
+  }
+  function applyZoom(z) {
+    if (!track || !zoomCaps) return;
+    z = Math.max(zoomCaps.min, Math.min(zoomCaps.max, z));
+    zoomNow = z;
+    track.applyConstraints({ advanced: [{ zoom: z }] }).catch(function () { });
+  }
+  function searchZoom(now) {
+    if (!zoomCaps || now - searchStart < 1500 || now - lastZoomAt < 900) return;
+    lastZoomAt = now;
+    var next = zoomNow + (zoomCaps.max - zoomCaps.min) / 5;
+    applyZoom(next > zoomCaps.max + 0.001 ? zoomCaps.min : next);
   }
 
   function scheduleScan() {
@@ -95,22 +149,35 @@
   }
 
   async function scanLoop() {
-    if (!scanning || !detector || !video || video.readyState < 2 || scanBusy) {
-      scheduleScan();
-      return;
-    }
-    scanBusy = true;
+    if (!scanning || !detector || !video || video.readyState < 2 || scanBusy) { scheduleScan(); return; }
+    var now = performance.now();
+    if (now < pauseUntil || (!detector.native && now - lastTry < 90)) { scheduleScan(); return; }
+    lastTry = now; scanBusy = true; tick++;
     try {
-      var codes = await detector.detect(video);
-      if (codes && codes.length && codes[0].rawValue) {
-        scanning = false;
-        setStatus('entry.status.qr_found', 'QR code detected. Opening the report…', false, scannerStatus);
-        submitAccess(codes[0].rawValue);
-        return;
-      }
+      var codes = await detector.detect(video, !detector.native && tick % 3 === 0 ? 'crop' : null);
+      if (codes && codes.length && codes[0].rawValue) { handleFound(codes[0]); return; }
+      searchZoom(now);
     } catch (e) { /* Ignore an occasional unreadable video frame and continue. */ }
     scanBusy = false;
     scheduleScan();
+  }
+
+  function handleFound(code) {
+    var token = extractToken(code.rawValue);
+    lockBox(code.box);
+    if (!token) {
+      /* a QR code, but not a school report code: say so and keep scanning */
+      setStatus('entry.status.qr_unknown', 'This QR code is not a school report code. Keep scanning…', true, scannerStatus);
+      pauseUntil = performance.now() + 1500;
+      setTimeout(clearBox, 1400);
+      scanBusy = false; scheduleScan();
+      return;
+    }
+    scanning = false;
+    scannerFrame.classList.add('is-found');
+    setStatus('entry.status.qr_found', 'QR code detected. Opening the report…', false, scannerStatus);
+    try { if (navigator.vibrate) navigator.vibrate(60); } catch (e) { }
+    setTimeout(function () { submitAccess(code.rawValue); }, 700);
   }
 
   /* QR decoder: the browser's own BarcodeDetector when it reads QR codes (Chrome on Android, Edge...),
@@ -132,7 +199,23 @@
       if ('BarcodeDetector' in window) {
         try {
           var formats = await window.BarcodeDetector.getSupportedFormats();
-          if (formats.indexOf('qr_code') !== -1) return new window.BarcodeDetector({ formats: ['qr_code'] });
+          if (formats.indexOf('qr_code') !== -1) {
+            var bd = new window.BarcodeDetector({ formats: ['qr_code'] });
+            return {
+              native: true,
+              detect: async function (src) {
+                var list = await bd.detect(src);
+                return list.map(function (c) {
+                  var pts = c.cornerPoints, box = c.boundingBox;
+                  if (pts && pts.length) {
+                    var xs = pts.map(function (p) { return p.x; }), ys = pts.map(function (p) { return p.y; });
+                    box = { x: Math.min.apply(null, xs), y: Math.min.apply(null, ys), w: Math.max.apply(null, xs) - Math.min.apply(null, xs), h: Math.max.apply(null, ys) - Math.min.apply(null, ys) };
+                  } else if (box) box = { x: box.x, y: box.y, w: box.width, h: box.height };
+                  return { rawValue: c.rawValue, box: box || null };
+                });
+              }
+            };
+          }
         } catch (e) { /* fall through to jsQR */ }
       }
       if (typeof window.jsQR !== 'function') {
@@ -144,16 +227,23 @@
       var canvas = document.createElement('canvas');
       var ctx = canvas.getContext('2d', { willReadFrequently: true });
       return {
-        detect: async function (src) {
+        detect: async function (src, mode) {
           var w = src.videoWidth || src.naturalWidth || src.width;
           var h = src.videoHeight || src.naturalHeight || src.height;
           if (!w || !h) return [];
-          var scale = Math.min(1, 1000 / Math.max(w, h));
-          canvas.width = Math.round(w * scale); canvas.height = Math.round(h * scale);
-          ctx.drawImage(src, 0, 0, canvas.width, canvas.height);
+          /* mode 'crop': look at the middle half of the picture at full detail, which finds small codes */
+          var sx = 0, sy = 0, sw = w, sh = h;
+          if (mode === 'crop') { sw = Math.round(w / 2); sh = Math.round(h / 2); sx = Math.round((w - sw) / 2); sy = Math.round((h - sh) / 2); }
+          var scale = Math.min(1, 1000 / Math.max(sw, sh));
+          canvas.width = Math.round(sw * scale); canvas.height = Math.round(sh * scale);
+          ctx.drawImage(src, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
           var img = ctx.getImageData(0, 0, canvas.width, canvas.height);
           var res = window.jsQR(img.data, img.width, img.height, { inversionAttempts: 'attemptBoth' });
-          return res && res.data ? [{ rawValue: res.data }] : [];
+          if (!res || !res.data) return [];
+          var l = res.location, px = [l.topLeftCorner, l.topRightCorner, l.bottomLeftCorner, l.bottomRightCorner];
+          var xs = px.map(function (p) { return p.x; }), ys = px.map(function (p) { return p.y; });
+          var x0 = Math.min.apply(null, xs), y0 = Math.min.apply(null, ys);
+          return [{ rawValue: res.data, box: { x: sx + x0 / scale, y: sy + y0 / scale, w: (Math.max.apply(null, xs) - x0) / scale, h: (Math.max.apply(null, ys) - y0) / scale } }];
         }
       };
     })();
@@ -162,6 +252,9 @@
   }
 
   async function startCamera() {
+    if (stream || scanning) return;
+    if (retryButton) retryButton.hidden = true;
+    clearBox(); if (scannerFrame) scannerFrame.classList.remove('is-found');
     setStatus('entry.status.camera_starting', 'Starting camera…', false, scannerStatus);
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -181,11 +274,14 @@
       video.srcObject = stream;
       await video.play();
       scannerFrame.classList.add('is-active');
+      setupTrack();
+      searchStart = performance.now(); lastZoomAt = searchStart; pauseUntil = 0;
       scanning = true;
       setStatus('entry.status.camera_scanning', 'Point your camera at the QR code on the report card.', false, scannerStatus);
       scheduleScan();
     } catch (error) {
       stopCamera();
+      if (retryButton) retryButton.hidden = false;
       if (error && error.name === 'NotAllowedError') {
         setStatus('entry.status.camera_denied', 'Camera permission was denied. Allow camera access or use another method.', true, scannerStatus);
       } else {
@@ -226,6 +322,7 @@
     if (!dialog) return;
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
+    startCamera();   // starts by itself: no button to press
   }
 
   function updateDocumentTitle() {

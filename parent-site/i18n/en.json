@@ -408,6 +408,53 @@
     "contact": {
       "title": "Need more help?",
       "body": "Contact the school office. We are happy to help."
+    },
+    "for": "Help for",
+    "quick_title": "Go straight to",
+    "a_report": "My child's reports",
+    "a_family": "Family information",
+    "a_requests": "My requests",
+    "call_title": "Contact the school office",
+    "a_call": "Call",
+    "a_whatsapp": "WhatsApp",
+    "a_email": "Email",
+    "pin_on": "A PIN protects your child's records. Enter the 6-digit PIN the school gave you when asked.",
+    "pin_off": "No PIN is set for your child, so some family details stay partly hidden. Ask the school office to set a PIN if you want to see them in full.",
+    "steps_title": "Step by step",
+    "faq_title": "Quick answers",
+    "faq_items": {
+      "q1": {
+        "q": "I scanned the QR code and nothing opens.",
+        "a": "Check your internet connection and try again. Hold the phone steady about 15–20 cm from the code, in good light. You can also open the link the school gave you. If it still fails, call the school office."
+      },
+      "q2": {
+        "q": "I do not have a PIN, or I forgot it.",
+        "a": "The school gives and resets PINs. Contact the school office and ask for your child's PIN. After 5 wrong tries the PIN is locked for 15 minutes."
+      },
+      "q3": {
+        "q": "Why are some details hidden with dots (••••)?",
+        "a": "To protect your family's privacy, phone numbers, ID numbers and insurance numbers are shown partly. They appear in full after you enter the PIN."
+      },
+      "q4": {
+        "q": "Why is a term greyed out or says Not published?",
+        "a": "The school publishes each term's report after checking the marks. Try again later; you do not need to do anything."
+      },
+      "q5": {
+        "q": "What do the red marks mean?",
+        "a": "A mark is red when it is below half (50%) of its maximum. On the report card the Test, Exam, Total and % cells are each checked on their own."
+      },
+      "q6": {
+        "q": "Why do the assessment details differ from the report card?",
+        "a": "The details show each test and exam with its own maximum. The report card combines them into Test, Exam and Total columns, so the numbers are arranged differently."
+      },
+      "q7": {
+        "q": "How do I correct a name, phone number or other detail?",
+        "a": "Open Family information, tap Request change next to the detail, write the new value and send it. The school office checks every request. Follow the answer in My requests: Waiting for review, Approved or Not approved."
+      },
+      "q8": {
+        "q": "Who can see my child's information?",
+        "a": "Only people who have your child's personal link or QR code. Do not post it or share it. Your access closes after 30 minutes and you can open it again."
+      }
     }
   },
   "entry": {

@@ -1,6 +1,6 @@
 import 'jsr:@supabase/functions-js/edge-runtime.d.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { buildDetails, computeAnnualClass, computeClass, NONCORE_DEFAULT, termNumber } from './compute.js';
+import { buildDetails, computeAnnualClass, computeClass, computeMidtermClass, isMidterm, NONCORE_DEFAULT, termNumber } from './compute.js';
 
 // ELF portal push. Runs INSIDE the school database project, started by pg_cron (hourly status, daily full sync).
 // It reads the school tables with the service role and pushes to the parent portal (portal-sync) as drafts:
@@ -107,15 +107,19 @@ async function jobDetails() {
 }
 
 // ── results (daily): drafts for the active academic year; annual only when all three terms have marks ──
-async function jobResults(force: boolean) {
+// A PAST year can be pushed on request: {"job":"results","year":"2025-2026"}. Its class lists are built from the marks
+// (who has marks in that class that year), because students.class_id already shows this year's class.
+async function jobResults(force: boolean, yearName?: string) {
   const years = await readAll('academic_years');
-  const year = years.find((y) => y.is_active) ?? null;
-  if (!year) return { skipped: 'no active academic year' };
+  const year = (yearName ? years.find((y) => y.name === yearName) : years.find((y) => y.is_active)) ?? null;
+  if (!year) return { skipped: yearName ? `no academic year named ${yearName}` : 'no active academic year' };
+  const history = !year.is_active;
   const terms = (await readAll('terms')).filter((t) => t.academic_year_id === year.id);
   const classes = (await readAll('classes')).filter((c) => c.is_active !== false);
   const subjects = await readAll('subjects');
   const scale = await readAll('grading_scale', 'grade,min_percentage');
-  const students = await readAll('students', 'id,student_code,class_id,status,is_deleted');
+  const allStudents = await readAll('students', 'id,student_code,class_id,status,is_deleted');
+  let students = allStudents;
   const hashes = force ? new Map<string, string>() : await getState('results');
   const numbered = new Map(terms.map((t) => [termNumber(t, terms), t]));
   const marksByAssessment = new Map<number, [number, number][]>();
@@ -129,7 +133,7 @@ async function jobResults(force: boolean) {
   }
   const marks = new Map<string, number>();
   for (const [aid, list] of marksByAssessment) for (const [sid, sc] of list) marks.set(aid + ':' + sid, sc);
-  const summary: any = { year: year.name, term_pushes: 0, annual_pushes: 0, unchanged: 0, skipped_classes: [] as string[], errors: [] as string[] };
+  const summary: any = { year: year.name, history, term_pushes: 0, annual_pushes: 0, unchanged: 0, skipped_classes: [] as string[], errors: [] as string[] };
   const newHashes: [string, string][] = [];
   const push = async (term: string, cls: any, results: any[]) => {
     if (!results.length) return;
@@ -144,11 +148,19 @@ async function jobResults(force: boolean) {
     term === 'annual' ? summary.annual_pushes++ : summary.term_pushes++;
   };
   for (const cls of classes) {
+    if (history) {   // this year's class list = the students who have marks in this class's assessments that year
+      const ids = new Set<number>();
+      for (const a of assessments.filter((x) => x.class_id === cls.id)) for (const [sid] of marksByAssessment.get(a.id) ?? []) ids.add(sid);
+      students = allStudents.filter((st) => ids.has(st.id)).map((st) => ({ ...st, class_id: cls.id, status: 'Active', is_deleted: false }));
+    }
     const perTerm: Record<string, any[]> = {};
     for (const [n, t] of numbered) perTerm[n] = assessments.filter((a) => a.class_id === cls.id && a.term_id === t.id);
     for (const [n, list] of Object.entries(perTerm)) {
       if (!list.length) continue;
       await push(n, cls, computeClass(cls, list, marks, students, subjects, scale));
+      if (list.some(isMidterm)) {   // midterm report: only the Mid-term assessments, core subjects, own maxima
+        await push('mid' + n, cls, computeMidtermClass(cls, year.name, list, marks, students, subjects, scale, NONCORE.length ? NONCORE : NONCORE_DEFAULT));
+      }
     }
     if (['1', '2', '3'].every((n) => (perTerm[n] ?? []).length > 0)) {
       await push('annual', cls, computeAnnualClass(cls, { '1': perTerm['1'], '2': perTerm['2'], '3': perTerm['3'] }, marks, students, subjects, scale, NONCORE.length ? NONCORE : NONCORE_DEFAULT));
@@ -159,13 +171,13 @@ async function jobResults(force: boolean) {
   return summary;
 }
 
-async function work(runId: number, job: string, force: boolean) {
+async function work(runId: number, job: string, force: boolean, yearName?: string) {
   const t0 = Date.now();
   try {
     const summary: any = {};
     if (job === 'status') Object.assign(summary, { status: await jobStatus(force) });
     if (job === 'details' || job === 'full') Object.assign(summary, { details: await jobDetails() });
-    if (job === 'results' || job === 'full') Object.assign(summary, { results: await jobResults(force) });
+    if (job === 'results' || job === 'full') Object.assign(summary, { results: await jobResults(force, yearName) });
     const errs = Object.values(summary).flatMap((s: any) => s?.errors ?? []);
     await db.from('portal_sync_runs').update({ status: errs.length ? 'failed' : 'ok', finished_at: new Date().toISOString(), summary: { ...summary, seconds: Math.round((Date.now() - t0) / 100) / 10 }, error: errs.length ? String(errs[0]).slice(0, 300) : null }).eq('id', runId);
   } catch (e) {
@@ -186,6 +198,6 @@ Deno.serve(async (req: Request) => {
   if (running?.length) return json({ accepted: false, skipped: 'already running', run_id: running[0].id });
   const { data: run, error } = await db.from('portal_sync_runs').insert({ job }).select('id').single();
   if (error || !run) return json({ error: 'server_error' }, 500);
-  (globalThis as any).EdgeRuntime.waitUntil(work(run.id, job, !!body.force));
+  (globalThis as any).EdgeRuntime.waitUntil(work(run.id, job, !!body.force, typeof body.year === 'string' ? body.year : undefined));
   return json({ accepted: true, run_id: run.id }, 202);
 });

@@ -212,6 +212,7 @@
         var parsed = parseJson(ex.text);
         var body = parsed.ok ? parsed.value : null;
         var c = C.classifyHttp(ex.status, body);
+        if (ex.status < 200 || ex.status >= 300) { try { window.__elfDiag = action + ': server replied HTTP ' + ex.status; } catch (e) { } }
 
         if (c.kind === 'state') return C.makeState(c.state);
 
@@ -233,7 +234,7 @@
             });
         }
         var v = C.validateResponse(action, body, requestFields);
-        if (!v.valid) return failure(ERRORS.INVALID_RESPONSE, { details: v.errors });
+        if (!v.valid) { try { window.__elfDiag = action + ': reply did not match the contract' + (v.errors && v.errors[0] ? ' (' + v.errors[0].path + ': ' + v.errors[0].message + ')' : ''); } catch (e) { } return failure(ERRORS.INVALID_RESPONSE, { details: v.errors }); }
         return body;   /* untouched: extra backend properties are kept */
     }
 
@@ -314,7 +315,10 @@
         function once() {
             return exchange(fetchFn, endpoint, init(), timeoutMs).then(
                 function (ex) { return interpret(C, action, clean, ex); },
-                function () { return C.makeState(C.STATES.NETWORK_ERROR); }
+                function (err) {
+                    try { window.__elfDiag = action + ': ' + (err && err.timeout ? 'no reply from the server in time' : 'request failed or was blocked (server crashed, CORS or no internet)'); } catch (e) { }
+                    return C.makeState(C.STATES.NETWORK_ERROR);
+                }
             );
         }
 

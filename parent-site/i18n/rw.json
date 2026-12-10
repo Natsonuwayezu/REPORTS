@@ -408,6 +408,53 @@
     "contact": {
       "title": "Ukeneye ubundi bufasha?",
       "body": "Vugana n'ibiro by'ishuri. Tuzishimira kugufasha."
+    },
+    "for": "Ubufasha kuri",
+    "quick_title": "Jya ahantu hihuse",
+    "a_report": "Raporo z'umwana wanjye",
+    "a_family": "Amakuru y'umuryango",
+    "a_requests": "Ibyo nasabye",
+    "call_title": "Vugana n'ubuyobozi bw'ishuri",
+    "a_call": "Hamagara",
+    "a_whatsapp": "WhatsApp",
+    "a_email": "Imeli",
+    "pin_on": "Amanota y'umwana wawe arinzwe na PIN. Andika PIN y'imibare 6 ishuri ryaguhaye igihe bayikubajije.",
+    "pin_off": "Nta PIN yashyizweho ku mwana wawe, bityo amakuru amwe y'umuryango agaragara igice. Saba ubuyobozi bw'ishuri kuyishyiraho niba ushaka kuyabona yose.",
+    "steps_title": "Intambwe ku yindi",
+    "faq_title": "Ibisubizo byihuse",
+    "faq_items": {
+      "q1": {
+        "q": "Nasikanye kode QR ariko nta kintu gifunguka.",
+        "a": "Genzura interineti yawe wongere ugerageze. Fata telefone idakanga nko kuri santimetero 15–20 uvuye kuri kode, mu mucyo uhagije. Ushobora no gufungura ihuza ishuri ryaguhaye. Niba bikomeje kunanirana, hamagara ishuri."
+      },
+      "q2": {
+        "q": "Nta PIN mfite, cyangwa nayibagiwe.",
+        "a": "Ishuri ni ryo ritanga kandi rigasubizaho PIN. Vugana n'ubuyobozi bw'ishuri ubasabe PIN y'umwana wawe. Nyuma yo kwibeshya inshuro 5, PIN ifungwa iminota 15."
+      },
+      "q3": {
+        "q": "Kuki amakuru amwe agaragara nk'utudomo (••••)?",
+        "a": "Kurinda ibanga ry'umuryango wawe, nimero za telefone, iz'indangamuntu n'iz'ubwishingizi zigaragazwa igice. Zigaragara zose nyuma yo kwandika PIN."
+      },
+      "q4": {
+        "q": "Kuki igihembwe cyijimye cyangwa cyanditseho ko kitaratangazwa?",
+        "a": "Ishuri ritangaza raporo y'igihembwe nyuma yo kugenzura amanota. Ongera ugerageze nyuma; nta kindi ukeneye gukora."
+      },
+      "q5": {
+        "q": "Amanota atukura asobanura iki?",
+        "a": "Inota riba umutuku iyo riri munsi y'igice (50%) cy'amanota ntarengwa yaryo. Kuri raporo, Igerageza, Ikizamini, Igiteranyo na % buri kimwe kigenzurwa ukwacyo."
+      },
+      "q6": {
+        "q": "Kuki ibisobanuro by'isuzuma bitandukanye na raporo?",
+        "a": "Ibisobanuro bigaragaza buri gerageza na buri kizamini n'amanota yacyo ntarengwa. Raporo ibihuriza mu nkingi z'Igerageza, Ikizamini n'Igiteranyo, bityo imibare iba yateguwe ukundi."
+      },
+      "q7": {
+        "q": "Nakosora nte izina, nimero ya telefone cyangwa irindi kuri?",
+        "a": "Fungura Amakuru y'umuryango, kanda Gusaba impinduka iruhande rw'ayo makuru, andika agaciro gashya ubyohereze. Ubuyobozi bw'ishuri bugenzura buri busabe. Kurikirana igisubizo muri Ibyo nasabye: Bategereje gusuzuma, Byemewe cyangwa Ntibyemewe."
+      },
+      "q8": {
+        "q": "Ni nde ushobora kubona amakuru y'umwana wanjye?",
+        "a": "Ni abafite gusa ihuza cyangwa kode QR by'umwana wawe. Ntuyishyire ku mbuga cyangwa ngo uyiha abandi. Uburenganzira bwawe bufunga nyuma y'iminota 30 ukongera kubufungura."
+      }
     }
   },
   "entry": {

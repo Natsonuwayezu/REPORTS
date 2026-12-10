@@ -19,176 +19,34 @@
     <link rel="stylesheet" href="shared/css/pages.css">
 
     <style>
-        /* ── HELP SPECIFIC STYLES ── */
-
-        .pp.report-card {
-            max-width: 900px;
-            padding: 0;
-            overflow: hidden;
-            background: var(--bg-surface);
-            border-radius: var(--r-lg);
-        }
-
-        .report-top {
-            padding: var(--sp-5) var(--sp-5) var(--sp-2);
-            background: var(--bg-surface);
-        }
-
-        .report-title {
-            text-align: center;
-            font-family: var(--font-serif);
-            font-size: var(--fs-fluid-xl);
-            font-weight: 700;
-            color: var(--fg-strong);
-            margin-bottom: var(--sp-4);
-        }
-
-        .action-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .action-group {
-            display: flex;
-            gap: 8px;
-        }
-
-        @media (max-width: 600px) {
-            .action-bar {
-                justify-content: center;
-                flex-direction: column-reverse;
-            }
-
-            .action-group {
-                width: 100%;
-                justify-content: center;
-                flex-wrap: wrap;
-            }
-
-            .action-bar .elf-btn {
-                flex: 1 1 auto;
-            }
-        }
-
-        .report-preview-area {
-            padding: 0 var(--sp-4) var(--sp-4);
-            background: var(--bg-surface);
-        }
-
-        .preview-container {
-            background: var(--bg-surface-alt);
-            border: 1px solid var(--bd-subtle);
-            border-radius: var(--r-md);
-            padding: 20px;
-            box-sizing: border-box;
-        }
-
-        [data-theme="dark"] .preview-container {
-            background: #1e293b;
-            border-color: #334155;
-        }
-
-        /* Guide Steps */
-        .help-step {
-            display: flex;
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-
-        .help-step__number {
-            flex: 0 0 auto;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: var(--accent-soft);
-            color: var(--accent-solid-hover);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-weight: 800;
-            font-size: 14px;
-        }
-
-        .help-step__content h3 {
-            margin: 0 0 4px;
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--fg-strong);
-        }
-
-        .help-step__content p {
-            margin: 0;
-            font-size: 13px;
-            color: var(--fg-base);
-            line-height: 1.5;
-        }
-
-        /* Message Glossary */
-        .glossary {
-            margin-top: 32px;
-            padding-top: 20px;
-            border-top: 2px solid var(--bd-subtle);
-        }
-
-        .glossary h2 {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 16px;
-            font-weight: 800;
-            color: var(--fg-strong);
-            margin-bottom: 16px;
-        }
-
-        .glossary-item {
-            margin-bottom: 12px;
-            font-size: 13px;
-            line-height: 1.5;
-            color: var(--fg-base);
-        }
-
-        .glossary-item strong {
-            display: block;
-            color: var(--fg-strong);
-            font-weight: 700;
-            margin-bottom: 2px;
-        }
-
-        .report-footer {
-            padding: var(--sp-4) var(--sp-5) var(--sp-5);
-            background: var(--bg-surface);
-            text-align: center;
-        }
-
-        .help-link {
-            margin: 0 auto;
-            font-size: var(--fs-sm);
-        }
-
-        .help-link__title {
-            margin: 0 0 4px;
-            color: var(--fg-strong);
-            font-weight: var(--fw-semibold);
-        }
-
-        .help-link__body {
-            margin: 0 0 8px;
-            color: var(--fg-muted);
-            line-height: 1.45;
-        }
-
-        .help-link a {
-            color: var(--accent);
-            font-weight: var(--fw-semibold);
-            text-decoration: none;
-        }
-
-        .help-link a:hover {
-            text-decoration: underline;
-        }
+        /* Help: normal page that follows the portal theme (light and dark) */
+        .pp.report-card { max-width: 900px; padding: 0; background: var(--bg-surface); border-radius: var(--r-lg); }
+        .hp-wrap { padding: var(--sp-4) var(--sp-4) var(--sp-5); display: grid; gap: var(--sp-4); }
+        .hp-head h1 { margin: 0 0 4px; font-family: var(--font-serif); font-size: var(--fs-fluid-xl); color: var(--fg-strong); text-align: center; }
+        .hp-head p { margin: 0; text-align: center; color: var(--fg-muted); font-size: var(--fs-sm); }
+        .hp-note { padding: 10px 12px; border-radius: var(--r-md); background: var(--bg-sunken); color: var(--fg-base); font-size: var(--fs-sm); line-height: 1.5; display: flex; gap: 8px; }
+        .hp-sec { background: var(--bg-surface-alt); border: 1px solid var(--bd-subtle); border-radius: var(--r-md); padding: var(--sp-4); }
+        .hp-title { margin: 0 0 var(--sp-3); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-muted); }
+        .hp-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--sp-2); }
+        .hp-btns .elf-btn { justify-content: center; text-align: center; }
+        .hp-step { display: flex; gap: var(--sp-3); padding: var(--sp-3) 0; border-top: 1px solid var(--bd-subtle); }
+        .hp-step:first-of-type { border-top: 0; padding-top: 0; }
+        .hp-num { flex: 0 0 28px; height: 28px; border-radius: 50%; background: var(--accent-soft, var(--bg-sunken)); color: var(--fg-strong); display: grid; place-items: center; font-weight: 700; font-size: var(--fs-sm); }
+        .hp-step h3 { margin: 0 0 2px; font-size: var(--fs-base); color: var(--fg-strong); }
+        .hp-step p { margin: 0; font-size: var(--fs-sm); color: var(--fg-base); line-height: 1.55; }
+        .hp-faq { border-top: 1px solid var(--bd-subtle); }
+        .hp-faq:first-of-type { border-top: 0; }
+        .hp-faq summary { cursor: pointer; padding: 12px 0; font-weight: 600; font-size: var(--fs-base); color: var(--fg-strong); list-style: none; display: flex; justify-content: space-between; gap: var(--sp-3); }
+        .hp-faq summary::-webkit-details-marker { display: none; }
+        .hp-faq summary::after { content: '+'; color: var(--fg-link); font-weight: 700; }
+        .hp-faq[open] summary::after { content: '\2212'; }
+        .hp-faq p { margin: 0 0 12px; font-size: var(--fs-sm); color: var(--fg-base); line-height: 1.55; }
+        .hp-msg { padding: 8px 0; border-top: 1px solid var(--bd-subtle); font-size: var(--fs-sm); color: var(--fg-base); line-height: 1.5; }
+        .hp-msg:first-of-type { border-top: 0; }
+        .hp-msg b { color: var(--fg-strong); }
+        .hp-contact { text-align: center; color: var(--fg-muted); font-size: var(--fs-sm); margin: 0 0 var(--sp-3); }
     </style>
+<script src="js/guard.js"></script>
 </head>
 
 <body class="elf-page lp-page" data-page="help">
@@ -216,108 +74,75 @@
 
     <script>
         ElfPage.start(function (app, Page) {
-
             var main = document.getElementById('main');
+            var PHONE_TEL = '+250788534320', PHONE_SHOW = '+250 788 534 320', EMAIL = 'ecoleslafontaine@gmail.com';
+            var student = null, pinOn = null;
+
+            function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+            function T(k, d) { var v = ElfI18n.t(k); return esc(v && v !== k ? v : d); }
 
             function render() {
-                var frame = Page.frame();
+                var steps = ['start', 'language_theme', 'view_records', 'pin', 'choose_term', 'report', 'details', 'family', 'change'];
+                var stepsHtml = steps.map(function (k) {
+                    var title = ElfI18n.t('help.' + k + '.title'), body = ElfI18n.t('help.' + k + '.body');
+                    var m = String(title).match(/^\s*(\d+)\.\s*(.*)$/);
+                    return '<div class="hp-step"><div class="hp-num">' + esc(m ? m[1] : '•') + '</div><div><h3>' + esc(m ? m[2] : title) + '</h3><p>' + esc(body) + '</p></div></div>';
+                }).join('');
 
-                var headerSection = Page.h('div', { cls: 'report-top' }, [
-                    Page.h('h1', { cls: 'report-title', text: ElfI18n.t('help.title', 'How to use the Parent Portal') }),
-                    Page.h('div', { cls: 'action-bar' }, [
-                        Page.h('div', { cls: 'action-group' }, [
-                            Page.h('a', { href: 'javascript:history.back()', cls: 'elf-btn elf-btn--ghost elf-btn--sm' }, [
-                                Page.h('i', { cls: 'fa-solid fa-arrow-left' }), Page.h('span', { text: ElfI18n.t('common.back', 'Back') })
-                            ])
-                        ])
+                var faqHtml = '';
+                for (var i = 1; i <= 8; i++) {
+                    faqHtml += '<details class="hp-faq"><summary>' + T('help.faq_items.q' + i + '.q', '') + '</summary><p>' + T('help.faq_items.q' + i + '.a', '') + '</p></details>';
+                }
+
+                var msgKeys = ['paused', 'not_found', 'locked', 'inactive', 'pin_locked', 'network', 'server'];
+                var msgHtml = msgKeys.map(function (k) {
+                    var t = String(ElfI18n.t('help.messages.' + k)), i = t.indexOf(': ');
+                    return '<div class="hp-msg">' + (i > 0 ? '<b>' + esc(t.slice(0, i)) + '</b> — ' + esc(t.slice(i + 2)) : esc(t)) + '</div>';
+                }).join('');
+
+                var pinNote = pinOn === true ? T('help.pin_on', '') : pinOn === false ? T('help.pin_off', '') : '';
+                var who = student && student.name ? '<p>' + T('help.for', 'Help for') + ' <b>' + esc(student.name) + '</b>' + (student.class_name ? ' · ' + esc(student.class_name) : '') + '</p>' : '<p>' + T('help.intro', '') + '</p>';
+
+                var html = '<div class="hp-wrap">' +
+                    '<div class="hp-head"><h1>' + T('help.title', 'How to use the Parent Portal') + '</h1>' + who + '</div>' +
+                    (pinNote ? '<div class="hp-note"><i class="fa-solid fa-lock"></i><span>' + pinNote + '</span></div>' : '') +
+                    '<section class="hp-sec"><h2 class="hp-title">' + T('help.quick_title', 'Go straight to') + '</h2><div class="hp-btns">' +
+                    '<a class="elf-btn elf-btn--primary" href="' + Page.url('select') + '"><i class="fa-solid fa-file-lines"></i> <span>' + T('help.a_report', "My child's reports") + '</span></a>' +
+                    '<a class="elf-btn elf-btn--ghost" href="' + Page.url('more-info') + '"><i class="fa-solid fa-people-roof"></i> <span>' + T('help.a_family', 'Family information') + '</span></a>' +
+                    '<a class="elf-btn elf-btn--ghost" href="' + Page.url('my-requests') + '"><i class="fa-solid fa-list"></i> <span>' + T('help.a_requests', 'My requests') + '</span></a></div></section>' +
+                    '<section class="hp-sec"><h2 class="hp-title">' + T('help.steps_title', 'Step by step') + '</h2>' + stepsHtml + '</section>' +
+                    '<section class="hp-sec"><h2 class="hp-title">' + T('help.faq_title', 'Quick answers') + '</h2>' + faqHtml + '</section>' +
+                    '<section class="hp-sec"><h2 class="hp-title">' + T('help.messages.title', 'What the messages mean') + '</h2>' + msgHtml + '</section>' +
+                    '<section class="hp-sec"><h2 class="hp-title">' + T('help.call_title', 'Contact the school office') + '</h2>' +
+                    '<p class="hp-contact">' + T('help.contact.body', 'Contact the school office. We are happy to help.') + '<br>' + esc(PHONE_SHOW) + ' · ' + esc(EMAIL) + '</p>' +
+                    '<div class="hp-btns"><a class="elf-btn elf-btn--primary" href="tel:' + PHONE_TEL + '"><i class="fa-solid fa-phone"></i> <span>' + T('help.a_call', 'Call') + '</span></a>' +
+                    '<a class="elf-btn elf-btn--ghost" href="https://wa.me/' + PHONE_TEL.replace('+', '') + '" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> <span>' + T('help.a_whatsapp', 'WhatsApp') + '</span></a>' +
+                    '<a class="elf-btn elf-btn--ghost" href="mailto:' + EMAIL + '"><i class="fa-solid fa-envelope"></i> <span>' + T('help.a_email', 'Email') + '</span></a></div></section>' +
+                    '</div>';
+
+                var body = document.createElement('div'); body.innerHTML = html;
+                var back = Page.h('div', { style: 'padding:var(--sp-4) var(--sp-4) 0' }, [
+                    Page.h('a', { href: 'javascript:history.back()', cls: 'elf-btn elf-btn--ghost elf-btn--sm' }, [
+                        Page.h('i', { cls: 'fa-solid fa-arrow-left' }), Page.h('span', { text: ElfI18n.t('common.back', 'Back') })
                     ])
                 ]);
-
-                var steps = [
-                    { title: 'help.start.title', body: 'help.start.body' },
-                    { title: 'help.language_theme.title', body: 'help.language_theme.body' },
-                    { title: 'help.view_records.title', body: 'help.view_records.body' },
-                    { title: 'help.pin.title', body: 'help.pin.body' },
-                    { title: 'help.choose_term.title', body: 'help.choose_term.body' },
-                    { title: 'help.report.title', body: 'help.report.body' },
-                    { title: 'help.details.title', body: 'help.details.body' },
-                    { title: 'help.family.title', body: 'help.family.body' },
-                    { title: 'help.change.title', body: 'help.change.body' }
-                ];
-
-                var stepsHtml = '';
-                steps.forEach(function (step, index) {
-                    stepsHtml += `
-                    <div class="help-step">
-                        <div class="help-step__number">${index + 1}</div>
-                        <div class="help-step__content">
-                            <h3>${ElfI18n.t(step.title, 'Step ' + (index + 1))}</h3>
-                            <p>${ElfI18n.t(step.body, '')}</p>
-                        </div>
-                    </div>
-                `;
-                });
-
-                var glossaryHtml = `
-                <div class="glossary">
-                    <h2>${ElfI18n.t('help.messages.title', 'What the messages mean')}</h2>
-                    <div class="glossary-item">
-                        <strong>${ElfI18n.t('state.paused.title', 'Temporarily unavailable')}</strong>
-                        ${ElfI18n.t('help.messages.paused', 'The school has paused the portal for a short time. Try again later.')}
-                    </div>
-                    <div class="glossary-item">
-                        <strong>${ElfI18n.t('state.not_found.title', 'Link not recognised')}</strong>
-                        ${ElfI18n.t('help.messages.not_found', 'The link is wrong or no longer valid. Check your booklet or contact the school office.')}
-                    </div>
-                    <div class="glossary-item">
-                        <strong>${ElfI18n.t('state.locked.title', 'Records not available')}</strong>
-                        ${ElfI18n.t('help.messages.locked', 'The school office can tell you more. Please contact them.')}
-                    </div>
-                    <div class="glossary-item">
-                        <strong>${ElfI18n.t('state.inactive.title', 'Student record is inactive')}</strong>
-                        ${ElfI18n.t('help.messages.inactive', 'Please contact the school office for more information.')}
-                    </div>
-                    <div class="glossary-item">
-                        <strong>${ElfI18n.t('pin.locked_title', 'Too many attempts')}</strong>
-                        ${ElfI18n.t('help.messages.pin_locked', 'Wait 15 minutes, then try again.')}
-                    </div>
-                    <div class="glossary-item">
-                        <strong>${ElfI18n.t('state.network_error.title', 'Cannot connect')}</strong>
-                        ${ElfI18n.t('help.messages.network', 'Check your internet connection and try again.')}
-                    </div>
-                    <div class="glossary-item">
-                        <strong>${ElfI18n.t('state.server_error.title', 'Something went wrong')}</strong>
-                        ${ElfI18n.t('help.messages.server', 'Wait a moment and try again.')}
-                    </div>
-                </div>
-            `;
-
-                var contentContainer = Page.h('div', { cls: 'preview-container' }, [
-                    Page.h('p', { cls: 'elf-muted', style: 'margin-bottom:24px; font-size:14px;', text: ElfI18n.t('help.intro', 'A short, step-by-step guide.') }),
-                    Page.h('div', { html: stepsHtml + glossaryHtml })
-                ]);
-
-                var previewArea = Page.h('div', { cls: 'report-preview-area' }, [contentContainer]);
-
-                var footerSection = Page.h('div', { cls: 'report-footer' }, [
-                    Page.h('div', { cls: 'help-link' }, [
-                        Page.h('p', { cls: 'help-link__title', text: ElfI18n.t('help.contact.title', 'Need more help?') }),
-                        Page.h('p', { cls: 'help-link__body', text: ElfI18n.t('help.contact.body', 'Contact the school office. We are happy to help.') })
-                    ])
-                ]);
-
-                var card = Page.h('section', { cls: 'pp report-card' },
-                    frame.concat([headerSection, previewArea, footerSection])
-                );
-
-                Page.mount(main, card);
+                Page.mount(main, Page.h('section', { cls: 'pp report-card' }, Page.frame().concat([back, body])));
             }
 
             render();
 
-            ElfI18n.onChange(function () {
-                render();
-            });
+            /* Bind the student's own data when the visitor came from their link: name, class and whether a PIN is set */
+            try {
+                Promise.resolve(app.data.landing()).then(function (l) {
+                    if (!l) return;
+                    if (l.state === 'pin_required') { pinOn = true; }
+                    else if (l.state === 'ok') { student = l.student || null; pinOn = typeof l.pin_enabled === 'boolean' ? l.pin_enabled : null; }
+                    else return;
+                    render();
+                }).catch(function () { });
+            } catch (e) { }
+
+            ElfI18n.onChange(function () { render(); });
         });
     </script>
 </body>

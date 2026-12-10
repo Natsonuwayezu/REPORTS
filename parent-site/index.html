@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="shared/css/layout.css">
     <link rel="stylesheet" href="shared/css/pages.css">
     <link rel="stylesheet" href="entry.css">
+<script src="js/guard.js"></script>
 </head>
 
 <body class="elf-page lp-page" data-page="index">
@@ -171,14 +172,14 @@
             <div class="entry-camera__placeholder" id="scannerPlaceholder">
                 <i class="fa-solid fa-qrcode" aria-hidden="true"></i>
                 <b data-i18n="entry.camera_ready">Camera is ready</b>
-                <small data-i18n="entry.camera_start_hint">Press Start camera to begin scanning.</small>
             </div>
             <video id="cameraVideo" playsinline muted></video>
             <div class="entry-camera__corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="entry-camera__ok" aria-hidden="true"><i class="fa-solid fa-check"></i></div>
         </div>
         <p class="entry-status" id="scannerStatus" role="status" aria-live="polite"
             data-i18n="entry.status.camera_idle">Camera is not active.</p>
-        <button class="entry-primary entry-primary--modal" id="startCamera" type="button"><i class="fa-solid fa-camera"
+        <button class="entry-primary entry-primary--modal" id="startCamera" type="button" hidden><i class="fa-solid fa-camera"
                 aria-hidden="true"></i><span data-i18n="entry.start_camera">Start camera</span></button>
     </dialog>
 
