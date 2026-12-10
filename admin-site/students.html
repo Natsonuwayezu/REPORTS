@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Students · ELF Admin</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div id="app" style="display:block">
+  <aside id="nav"></aside>
+  <main id="view"><div class="mute">Loading…</div></main>
+</div>
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<div id="printpin" style="display:none"></div>
+<script src="admin.js"></script>
+<script>
+async function vStu(){
+  const classes=(meta.classes||[]).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  V(`<h2>Students</h2><div class="row" style="margin-bottom:12px"><input class="grow" id="q" placeholder="Search name or code"><select id="cl" style="width:auto"><option value="">All classes</option>${classes}</select><button class="btn" id="go">Search</button></div><div id="sl" class="mute">Type a name or pick a class.</div>`);
+  const run=async()=>{
+    $('#sl').textContent='Loading…';
+    try{
+      const r=await api({action:'student_search',search:$('#q').value,class_id:$('#cl').value||undefined});
+      $('#sl').innerHTML=r.students.length?`<div class="tw"><table><tr><th>Name</th><th>Code</th><th>Class</th><th>QR</th><th>PIN</th><th></th></tr>${r.students.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.student_code)}</td><td>${esc(s.class_name)}</td><td><span class="tag ${s.qr_status==='active'?'ok':'bad'}">${esc(s.qr_status||'—')}</span>${s.hide_records?' <span class="tag warn">hidden</span>':''}</td><td>${s.pin_enabled?'<span class="tag ok">set</span>':'<span class="tag warn">none</span>'}</td><td><button class="btn alt sm" data-c="${esc(s.student_code)}">Open</button></td></tr>`).join('')}</table></div>`:'<div class="card mute">No students found.</div>';
+      document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>stuOpen(b.dataset.c));
+    }catch(x){fail(x)}
+  };
+  $('#go').onclick=run;$('#q').onkeydown=e=>{if(e.key==='Enter')run()};$('#cl').onchange=run;
+}
+async function stuOpen(code){
+  try{
+    const r=await api({action:'student_get',student_code:code}),a=r.access||{},s=r.student,sup=me.role==='super_admin';
+    modal(`<h2 style="margin:0">${esc(s.name)}</h2><div class="mute">${esc(s.student_code)} · ${esc(s.class_name)}</div>
+     <div class="card" style="margin-top:12px"><div class="row"><span>QR link: <span class="tag ${a.qr_status==='active'?'ok':'bad'}">${esc(a.qr_status)}</span></span><span>PIN: ${a.pin_enabled?'<span class="tag ok">set</span>':'<span class="tag warn">none</span>'}</span><span>Records: ${a.hide_records?'<span class="tag warn">hidden</span>':'visible'}</span></div></div>
+     <div class="row" style="margin-bottom:8px">${a.qr_status==='active'?'<button class="btn alt sm" id="lk">Lock QR</button>':'<button class="btn alt sm" id="ul">Unlock QR</button>'}<button class="btn alt sm" id="hd">${a.hide_records?'Show records':'Hide records'}</button></div>
+     <div class="row" style="margin-bottom:8px"><button class="btn sm" id="sp">${a.pin_enabled?'New random PIN':'Set random PIN'}</button>${a.pin_enabled?'<button class="btn alt sm" id="rp">Remove PIN</button>':''}${sup?'<button class="btn bad sm" id="rq">Regenerate QR</button>':''}</div>
+     <div class="mute" style="font-size:13px">Recent scans: ${(r.recent_scans||[]).slice(0,5).map(x=>esc(x.result)+' '+fdt(x.created_at)).join(' · ')||'none'}</div>
+     <div class="row" style="margin-top:12px"><button class="btn alt" id="cm" style="margin-left:auto">Close</button></div>`);
+    const upd=async(b,m)=>{try{await api(b);toast(m);stuOpen(code)}catch(x){toast(x.message)}};
+    $('#cm').onclick=closeModal;
+    if($('#lk'))$('#lk').onclick=()=>{const why=prompt('Reason for locking (optional)');if(why!==null)upd({action:'student_update',student_code:code,qr_status:'locked',lock_reason:why},'QR locked')};
+    if($('#ul'))$('#ul').onclick=()=>upd({action:'student_update',student_code:code,qr_status:'active'},'QR unlocked');
+    $('#hd').onclick=()=>upd({action:'student_update',student_code:code,hide_records:!a.hide_records},'Saved');
+    $('#sp').onclick=async()=>{const n=new Uint32Array(1);crypto.getRandomValues(n);const pin=String(n[0]%1000000).padStart(6,'0');try{await api({action:'set_pin',student_code:code,pin});showPin(s,pin)}catch(x){toast(x.message)}};
+    if($('#rp'))$('#rp').onclick=()=>{if(confirm('Remove the PIN? Parents will see masked details again.'))upd({action:'remove_pin',student_code:code},'PIN removed')};
+    if($('#rq'))$('#rq').onclick=()=>{if(confirm('The printed QR code of this learner will stop working at once and a new one must be printed. Continue?'))upd({action:'regenerate_qr',student_code:code},'QR regenerated')};
+  }catch(x){toast(x.message)}
+}
+function showPin(s,pin){
+  modal(`<h2 style="margin:0">PIN for ${esc(s.name)}</h2><div class="mute">Shown once. Give it to the parent, then close this.</div><div class="pin" id="pv">${pin}</div>
+   <div class="row" style="justify-content:center"><button class="btn alt" id="cp">Copy</button><button class="btn alt" id="pr">Print</button><button class="btn" id="ok">Done</button></div>`);
+  $('#cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(pin).then(()=>toast('Copied'))};
+  $('#pr').onclick=()=>{$('#printpin').innerHTML=`<div style="font:16px system-ui;padding:30px"><b>Ecole La Fontaine</b><p>${esc(s.name)} · ${esc(s.student_code)}</p><p>Parent portal PIN:</p><div style="font:700 40px monospace;letter-spacing:.2em">${pin}</div><p>Keep it private.</p></div>`;$('#printpin').style.display='block';print();$('#printpin').style.display='none'};
+  $('#ok').onclick=()=>{closeModal();vStu()};
+}
+boot('students',vStu,true);
+</script>
+</body>
+</html>

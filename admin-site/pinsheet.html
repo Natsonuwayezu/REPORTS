@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>PIN sheet · ELF Admin</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div id="app" style="display:block">
+  <aside id="nav"></aside>
+  <main id="view"><div class="mute">Loading…</div></main>
+</div>
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<div id="printpin" style="display:none"></div>
+<script src="admin.js"></script>
+<script>
+const PINFN='portal-admin-pins';
+async function vPin(){
+  V(`<h2>PIN sheet</h2><p class="mute">Create random 6-digit PINs for a whole class and print one sheet. PINs are shown once, here, and are stored only as hashes.</p><div class="row" style="margin-bottom:12px"><select id="cl" style="width:auto">${(meta.classes||[]).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><button class="btn" id="go">Load class</button></div><div id="pl" class="mute">Choose a class.</div>`);
+  $('#go').onclick=async()=>{
+    $('#pl').textContent='Loading…';
+    try{
+      const r=await call(PINFN,{action:'class_pins',class_id:+$('#cl').value});
+      const rows=r.students;
+      $('#pl').innerHTML=`<div class="row" style="margin-bottom:10px"><button class="btn ok sm" id="mk">Create PINs for checked</button><label><input type="checkbox" style="width:auto" id="allb"> check all</label><label><input type="checkbox" style="width:auto" id="nop" checked> only learners without a PIN</label><span class="mute">${rows.filter(x=>x.pin_enabled).length} of ${rows.length} already have a PIN</span></div><div class="tw"><table><tr><th></th><th>Name</th><th>Code</th><th>Status</th><th>PIN</th></tr>${rows.map(x=>`<tr><td><input type="checkbox" class="ck" style="width:auto" value="${esc(x.student_code)}" data-has="${x.pin_enabled?1:0}" ${!x.pin_enabled&&x.has_access?'checked':''} ${x.has_access?'':'disabled'}></td><td>${esc(x.name)}</td><td>${esc(x.student_code)}</td><td>${esc(x.status)}</td><td>${!x.has_access?'<span class="tag bad">not on portal</span>':x.pin_enabled?'<span class="tag ok">set</span>':'<span class="tag warn">none</span>'}</td></tr>`).join('')}</table></div>`;
+      $('#allb').onchange=e=>document.querySelectorAll('.ck:not(:disabled)').forEach(k=>{if(!$('#nop').checked||k.dataset.has==='0')k.checked=e.target.checked});
+      $('#mk').onclick=async()=>{
+        const codes=[...document.querySelectorAll('.ck:checked')].map(k=>k.value);
+        if(!codes.length)return toast('Check at least one learner');
+        const had=[...document.querySelectorAll('.ck:checked')].filter(k=>k.dataset.has==='1').length;
+        if(!confirm('Create new PINs for '+codes.length+' learner(s)?'+(had?'\n'+had+' of them already have a PIN. Their old PIN will stop working.':'')))return;
+        $('#mk').disabled=true;const all=[];
+        try{for(let i=0;i<codes.length;i+=40){const x=await call(PINFN,{action:'bulk_set_pins',student_codes:codes.slice(i,i+40)});all.push(...x.pins)}}catch(x){toast(x.message)}
+        $('#mk').disabled=false;
+        if(all.length)showSheet(all,$('#cl').selectedOptions[0].textContent);
+        if(all.length<codes.length)toast((codes.length-all.length)+' learner(s) were skipped');
+      };
+    }catch(x){fail(x)}
+  };
+}
+function showSheet(pins,cls){
+  window._pins=pins;
+  V(`<h2>PINs created · ${esc(cls)}</h2><div class="card"><b>${pins.length} PINs</b> <span class="mute">are shown only on this page. Print now. Leaving the page removes them from the screen.</span><div class="row" style="margin-top:10px"><button class="btn" id="pp">Print sheet</button><button class="btn alt" id="cv">Copy as table</button><a class="btn alt" href="pinsheet.html" style="text-decoration:none">Back</a></div></div><div class="tw"><table><tr><th>Name</th><th>Code</th><th>PIN</th></tr>${pins.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.student_code)}</td><td><b style="font-family:ui-monospace,monospace;letter-spacing:.15em">${esc(p.pin)}</b></td></tr>`).join('')}</table></div>`);
+  $('#pp').onclick=()=>{
+    $('#printpin').innerHTML=`<div style="font:14px system-ui;padding:16px"><div style="margin-bottom:10px"><b>Ecole La Fontaine · Parent portal PINs · ${esc(cls)}</b></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${pins.map(p=>`<div style="border:1px dashed #666;padding:10px;break-inside:avoid"><div><b>${esc(p.name)}</b></div><div style="color:#555">${esc(p.student_code)}</div><div style="font:700 26px ui-monospace,monospace;letter-spacing:.18em;margin-top:6px">${esc(p.pin)}</div><div style="color:#555;font-size:11px;margin-top:4px">Keep this PIN private.</div></div>`).join('')}</div></div>`;
+    $('#printpin').style.display='block';print();$('#printpin').style.display='none';
+  };
+  $('#cv').onclick=()=>{const t=pins.map(p=>[p.name,p.student_code,p.pin].join('\t')).join('\n');navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>toast('Copied'))};
+}
+boot('pinsheet',vPin,true);
+</script>
+</body>
+</html>

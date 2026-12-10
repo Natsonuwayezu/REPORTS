@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Publishing · ELF Admin</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div id="app" style="display:block">
+  <aside id="nav"></aside>
+  <main id="view"><div class="mute">Loading…</div></main>
+</div>
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<div id="printpin" style="display:none"></div>
+<script src="admin.js"></script>
+<script>
+async function vPub(){
+  const periods=[...(meta.periods||[])];[...new Set(periods.map(p=>p.academic_year))].forEach(y=>{if(!periods.some(p=>p.academic_year===y&&p.term==='annual'))periods.push({academic_year:y,term:'annual'})});periods.sort((a,b)=>b.academic_year.localeCompare(a.academic_year)||String(a.term).localeCompare(String(b.term)));const classes=(meta.classes||[]).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  V(`<h2>Publishing</h2><div class="row" style="margin-bottom:12px"><select id="pp" style="width:auto">${periods.map((p,i)=>`<option value="${i}">${esc(p.academic_year)} · ${p.term==='annual'?'Annual':'Term '+esc(p.term)}</option>`).join('')}</select><select id="pc" style="width:auto"><option value="">All classes</option>${classes}</select><select id="ps" style="width:auto"><option value="">Any state</option><option value="published">Published</option><option value="unpublished">Unpublished</option></select><button class="btn" id="pgo">Show</button></div><div id="pl" class="mute">Choose a term and press Show.</div>`);
+  $('#pgo').onclick=async()=>{
+    const p=periods[+$('#pp').value];if(!p)return;$('#pl').textContent='Loading…';
+    try{
+      const r=await api({action:'records_list',academic_year:p.academic_year,term:p.term,class_id:$('#pc').value||undefined,status:$('#ps').value||undefined});
+      const by={};r.rows.forEach(x=>(by[x.class_name||'No class']=by[x.class_name||'No class']||[]).push(x));
+      $('#pl').innerHTML=`<div class="row" style="margin-bottom:10px"><button class="btn ok sm" id="pb">Publish checked</button><button class="btn alt sm" id="ub">Unpublish checked</button><span class="mute" id="pc2"></span></div>`+Object.keys(by).map(cn=>`<details class="card" open><summary><b>${esc(cn)}</b> <span class="mute">(${by[cn].length})</span> <label style="margin-left:10px"><input type="checkbox" style="width:auto" data-all="${esc(cn)}"> all</label></summary><div class="tw"><table><tr><th></th><th>Name</th><th>Code</th><th>State</th><th></th></tr>${by[cn].map(x=>`<tr><td>${x.result_id?`<input type="checkbox" style="width:auto" class="ck" data-cl="${esc(cn)}" value="${x.result_id}">`:''}</td><td>${esc(x.name)}</td><td>${esc(x.student_code)}</td><td><span class="tag ${x.state==='published'?'ok':x.state==='not_synced'?'':'warn'}">${esc(x.state.replace('_',' '))}</span>${x.changed_since_published?' <span class="tag warn">changed</span>':''}</td><td>${x.result_id?`<button class="btn alt sm" data-h="${x.result_id}" data-n="${esc(x.name)}">History</button>`:''}</td></tr>`).join('')}</table></div></details>`).join('');
+      document.querySelectorAll('[data-all]').forEach(c=>c.onchange=()=>document.querySelectorAll('.ck[data-cl="'+c.dataset.all+'"]').forEach(k=>k.checked=c.checked));
+      document.querySelectorAll('[data-h]').forEach(b=>b.onclick=async()=>{try{const h=await api({action:'publication_history',result_id:+b.dataset.h});modal(`<h2 style="margin:0">${b.dataset.n}</h2><div class="mute">Publication history</div><div style="margin:10px 0">${h.events.map(e=>`<div class="row"><span class="tag">${esc(e.action)}</span><span class="grow mute">${esc(e.admin_email)}</span><span class="mute">${fdt(e.created_at)}</span></div>`).join('')||'<span class="mute">No events yet.</span>'}</div><button class="btn alt" id="cm">Close</button>`);$('#cm').onclick=closeModal}catch(x){toast(x.message)}});
+      const act=async pub=>{const ids=[...document.querySelectorAll('.ck:checked')].map(k=>+k.value);if(!ids.length)return toast('Check at least one learner');if(!confirm((pub?'Publish ':'Unpublish ')+ids.length+' report(s)?'))return;try{const x=await api({action:'publish',ids,publish:pub});toast(x.changed+' changed');$('#pgo').click()}catch(e){toast(e.message)}};
+      $('#pb').onclick=()=>act(true);$('#ub').onclick=()=>act(false);
+    }catch(x){fail(x)}
+  };
+}
+boot('publishing',vPub,true);
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Controls · ELF Admin</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div id="app" style="display:block">
+  <aside id="nav"></aside>
+  <main id="view"><div class="mute">Loading…</div></main>
+</div>
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<div id="printpin" style="display:none"></div>
+<script src="admin.js"></script>
+<script>
+async function vCtl(){
+  if(me.role!=='super_admin')return V('<div class="card">Super admin only.</div>');
+  V('<h2>Controls</h2><div class="mute">Loading…</div>');
+  try{
+    const r=await api({action:'settings_get'}),s=r.settings||{},pm=s.pause_message||{};
+    V(`<h2>Controls</h2><div class="card"><div class="row"><b class="grow">Pause the whole portal</b><span class="tag ${s.global_pause?'bad':'ok'}">${s.global_pause?'Paused':'Live'}</span><button class="btn sm ${s.global_pause?'ok':'bad'}" id="gp">${s.global_pause?'Resume portal':'Pause portal'}</button></div></div>
+     <div class="card"><div class="row"><b class="grow">Hide all results</b><span class="tag ${s.hide_all_results?'warn':'ok'}">${s.hide_all_results?'Hidden':'Visible'}</span><button class="btn alt sm" id="ha">${s.hide_all_results?'Show all results':'Hide all results'}</button></div></div>
+     <div class="card"><b>Pause message</b>${['en','fr','rw'].map(l=>`<div style="margin-top:8px"><span class="mute">${l.toUpperCase()}</span><textarea rows="2" id="pm_${l}">${esc(pm[l]||'')}</textarea></div>`).join('')}<div style="margin-top:10px"><button class="btn sm" id="sm">Save message</button></div></div>
+     <div class="card"><b>Hide a term or annual report for parents</b><div class="mute" style="font-size:13px">Hidden reports stay published but parents cannot open them.</div><div class="row" style="margin-top:8px"><select id="vy" style="width:auto">${[...new Set((meta.periods||[]).map(p=>p.academic_year))].map(y=>`<option>${esc(y)}</option>`).join('')}</select><select id="vt" style="width:auto"><option value="1">Term 1</option><option value="2">Term 2</option><option value="3">Term 3</option><option value="annual">Annual</option></select><select id="vc" style="width:auto"><option value="0">All classes</option>${(meta.classes||[]).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><button class="btn bad sm" id="vh">Hide</button><button class="btn alt sm" id="vs">Show</button></div><div style="margin-top:10px">${(r.term_visibility||[]).filter(v=>v.hidden).map(v=>`<span class="tag warn" style="margin:2px">${esc(v.academic_year)} · ${v.term==='annual'?'Annual':'T'+esc(v.term)} · ${v.class_id?esc(((meta.classes||[]).find(c=>c.id===v.class_id)||{}).name||v.class_id):'all classes'}</span>`).join('')||'<span class="mute">Nothing is hidden.</span>'}</div></div>
+     <div class="card"><b>Bulk lock a class</b><div class="row" style="margin-top:8px"><select id="bc" style="width:auto">${(meta.classes||[]).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><input class="grow" id="br" placeholder="Reason (optional)"><button class="btn bad sm" id="bl">Lock class</button><button class="btn alt sm" id="bu">Unlock class</button></div></div>`);
+    const set=async b=>{try{await api({action:'settings_set',...b});toast('Saved');vCtl()}catch(x){toast(x.message)}};
+    $('#gp').onclick=()=>{if(confirm(s.global_pause?'Resume the portal for parents?':'Pause the portal? Parents will see the pause message.'))set({global_pause:!s.global_pause})};
+    $('#ha').onclick=()=>set({hide_all_results:!s.hide_all_results});
+    $('#sm').onclick=()=>set({pause_message:{en:$('#pm_en').value,fr:$('#pm_fr').value,rw:$('#pm_rw').value}});
+    const bulk=async st=>{if(!confirm((st==='locked'?'Lock':'Unlock')+' every learner in this class?'))return;try{const x=await api({action:'bulk_lock',class_id:+$('#bc').value,qr_status:st,reason:$('#br').value});toast(x.count+' learners updated')}catch(e){toast(e.message)}};
+    const vis=async h=>{try{await api({action:'visibility_set',academic_year:$('#vy').value,term:$('#vt').value,class_id:+$('#vc').value,hidden:h});toast('Saved');vCtl()}catch(x){toast(x.message)}};
+    $('#vh').onclick=()=>vis(true);$('#vs').onclick=()=>vis(false);
+    $('#bl').onclick=()=>bulk('locked');$('#bu').onclick=()=>bulk('active');
+  }catch(x){fail(x)}
+}
+boot('controls',vCtl,true);
+</script>
+</body>
+</html>

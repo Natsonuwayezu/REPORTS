@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dashboard · ELF Admin</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div id="app" style="display:block">
+  <aside id="nav"></aside>
+  <main id="view"><div class="mute">Loading…</div></main>
+</div>
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<div id="printpin" style="display:none"></div>
+<script src="admin.js"></script>
+<script>
+async function vDash(){
+  V('<h2>Dashboard</h2><div class="mute">Loading…</div>');
+  try{
+    const d=await api({action:'dashboard'}),c=d.counts,s=d.settings||{};
+    const st=[['Students',c.students],['Active',c.active],['Published reports',c.published_reports],['Draft reports',c.draft_reports],['PIN protected',c.pin_protected],['QR locked',c.locked],['Records hidden',c.records_hidden],['Scans today',c.scans_today],['Failed PINs (24h)',c.failed_pins_24h],['Pending requests',c.pending_change_requests]];
+    V('<h2>Dashboard</h2>'+(s.global_pause?'<div class="card"><span class="tag bad">Portal is paused</span> Parents see the pause message.</div>':'')+(s.hide_all_results?'<div class="card"><span class="tag warn">All results hidden</span></div>':'')+
+     '<div class="grid">'+st.map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('')+'</div>'+
+     '<h2 style="font-size:16px">Recent syncs</h2><div class="tw"><table><tr><th>Type</th><th>Year</th><th>Term</th><th>When</th></tr>'+(d.recent_syncs||[]).map(r=>`<tr><td>${esc(r.sync_type)}</td><td>${esc(r.academic_year)}</td><td>${esc(r.term)}</td><td>${fdt(r.created_at)}</td></tr>`).join('')+'</table></div>');
+  }catch(x){fail(x)}
+}
+boot('dashboard',vDash,false);
+</script>
+</body>
+</html>

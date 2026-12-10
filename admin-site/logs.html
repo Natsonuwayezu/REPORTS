@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Logs · ELF Admin</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div id="app" style="display:block">
+  <aside id="nav"></aside>
+  <main id="view"><div class="mute">Loading…</div></main>
+</div>
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<div id="printpin" style="display:none"></div>
+<script src="admin.js"></script>
+<script>
+let logKind='admin';
+async function vLog(){
+  V(`<h2>Logs</h2><div class="row" style="margin-bottom:12px">${[['admin','Admin actions'],['scan','Scans'],['sync','Syncs']].map(k=>`<button class="btn sm ${k[0]===logKind?'':'alt'}" data-k="${k[0]}">${k[1]}</button>`).join('')}</div><div id="ll" class="mute">Loading…</div>`);
+  document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{logKind=b.dataset.k;vLog()});
+  try{
+    const r=await api({action:'logs',kind:logKind,limit:150});
+    const cols=r.rows[0]?Object.keys(r.rows[0]).filter(k=>!['id','admin_id'].includes(k)):[];
+    $('#ll').innerHTML=r.rows.length?`<div class="tw"><table><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${r.rows.map(x=>`<tr>${cols.map(c=>`<td>${esc(c==='created_at'?fdt(x[c]):typeof x[c]==='object'&&x[c]?JSON.stringify(x[c]):x[c])}</td>`).join('')}</tr>`).join('')}</table></div>`:'<div class="card mute">Nothing logged yet.</div>';
+  }catch(x){fail(x)}
+}
+async function vAdm(){
+  if(me.role!=='super_admin')return V('<div class="card">Super admin only.</div>');
+  V('<h2>Sign-ins</h2><div class="mute">Loading…</div>');
+  try{
+    const r=await api({action:'admins_list'});
+    V(`<h2>Sign-ins</h2><p class="mute">Admin accounts come from the school system. Change a password or role there and it changes here.</p><h3 style="font-size:16px">Registered fingerprint or face devices</h3><div class="tw"><table><tr><th>Account</th><th>Device</th><th>Added</th><th>Last used</th></tr>${r.passkeys.map(k=>`<tr><td>${esc(k.admin_key)}</td><td>${esc(k.id)}…</td><td>${fdt(k.created_at)}</td><td>${fdt(k.last_used)}</td></tr>`).join('')||'<tr><td colspan="4" class="mute">None</td></tr>'}</table></div>
+     <h3 style="font-size:16px">Recent sign-ins</h3><div class="tw"><table><tr><th>Name</th><th>Role</th><th>Verified</th><th>Signed in</th><th>Last active</th></tr>${r.sessions.map(x=>`<tr><td>${esc(x.label)}</td><td>${esc(x.role)}</td><td>${x.mfa_ok?'yes':'no'}</td><td>${fdt(x.created_at)}</td><td>${fdt(x.last_seen)}</td></tr>`).join('')}</table></div>`);
+  }catch(x){fail(x)}
+}
+boot('logs',vLog,false);
+</script>
+</body>
+</html>
