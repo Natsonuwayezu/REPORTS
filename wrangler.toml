@@ -1,4 +1,5 @@
-name = "elf-parent-portal"
+# wrangler.toml
+name = 'reports'
 compatibility_date = "2026-11-28"
 
 [assets]
