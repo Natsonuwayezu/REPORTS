@@ -81,6 +81,7 @@
             background: #ddd;
         }
     </style>
+<script src="js/guard.js"></script>
 </head>
 
 <body class="elf-page lp-page" data-page="landing">
@@ -120,7 +121,7 @@
                 isLoading = false;
 
                 var c = Page.classify(result);
-                if (c.kind === 'pin') { location.replace(Page.url('pin', { next: 'select' })); return; }
+                if (c.kind === 'pin') { location.replace(Page.url('pin', { next: 'landing' })); return; }
                 if (c.kind === 'state') { Page.mount(main, Page.stateScreen(c.state)); return; }
                 if (c.kind === 'error') { Page.mount(main, Page.stateScreen('server_error')); return; }
 

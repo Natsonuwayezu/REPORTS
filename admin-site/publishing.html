@@ -12,35 +12,50 @@
 <script src="admin.js"></script>
 <script>
 const orderT=t=>({mid1:0,'1':1,mid2:2,'2':3,mid3:4,'3':5,annual:6})[t]??9;
-
+let pubSel=null,_per=[];
 async function vPub(){
-  const periods=[...(meta.periods||[])];[...new Set(periods.map(p=>p.academic_year))].forEach(y=>{if(!periods.some(p=>p.academic_year===y&&p.term==='annual'))periods.push({academic_year:y,term:'annual'})});
-  periods.sort((a,b)=>b.academic_year.localeCompare(a.academic_year)||orderT(a.term)-orderT(b.term));
-  V(pageHead('Publish reports','Choose what parents can see. Check learners, then publish or unpublish them.',`<a class="btn alt" href="marks.html">${ic('chart-column')} Marks overview</a>`)
-   +`<div class="bar-row"><select id="pp" style="width:auto;min-width:220px">${periods.map((p,i)=>`<option value="${i}">${esc(periodName(p.academic_year,p.term))}</option>`).join('')}</select><select id="pc" style="width:auto;min-width:160px"><option value="">All classes</option>${(meta.classes||[]).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><select id="ps" style="width:auto"><option value="">Any state</option><option value="unpublished">Not published</option><option value="published">Published</option></select><button class="btn" id="pgo">${ic('magnifying-glass')} Show</button></div><div id="pl">${emptyBox('bullhorn','Choose a period and press Show.')}</div>`);
+  V(pageHead('Publish reports','Choose the period first, then the learners. Parents see a report only after you publish it.',`<a class="btn alt" href="marks.html">${ic('chart-column')} Marks overview</a>`)+skeleton(3));
+  const ov=await insight({action:'overview'});
+  _per=ov.periods.slice().sort((a,b)=>b.academic_year.localeCompare(a.academic_year)||orderT(a.term)-orderT(b.term));
+  if(pubSel&&!_per.some(p=>p.academic_year===pubSel.academic_year&&p.term===pubSel.term))pubSel=null;
+  drawPub();
+}
+function drawPub(){
+  const years=[...new Set(_per.map(p=>p.academic_year))];
+  const sel=pubSel&&_per.find(p=>p.academic_year===pubSel.academic_year&&p.term===pubSel.term);
+  V(pageHead('Publish reports','Choose the period first, then the learners. Parents see a report only after you publish it.',`<a class="btn alt" href="marks.html">${ic('chart-column')} Marks overview</a>`)
+   +`<div class="card"><h2>${ic('calendar-check')} 1. Choose the period</h2>`+years.map(y=>`<div class="yr">${ic('calendar')} ${esc(y)}</div><div class="pcards">${_per.filter(p=>p.academic_year===y).map(p=>{const k=termKind(p.term),pp=pct(p.published,p.total),on=sel&&sel===p;return `<button class="pc ${on?'on':''}" data-y="${esc(p.academic_year)}" data-t="${esc(p.term)}"><span class="tag ${k[1]}">${k[0]}</span><b>${esc(termName(p.term))}</b><div class="bar"><i class="p" style="width:${pp}%"></i><i class="u" style="width:${100-pp}%"></i></div><div class="sm-stats"><span><span class="dot p"></span>${p.published} published</span><span><span class="dot u"></span>${p.unpublished} not</span>${p.changed?`<span><span class="dot c"></span>${p.changed} changed</span>`:''}</div></button>`}).join('')}</div>`).join('')+`</div><div id="pl">${sel?'':emptyBox('hand-pointer','Pick a period above to see its learners.')}</div>`);
+  $$('.pc').forEach(b=>b.onclick=()=>{pubSel={academic_year:b.dataset.y,term:b.dataset.t};drawPub()});
+  if(sel)loadPub(sel);
+}
+async function loadPub(p){
+  const label=periodName(p.academic_year,p.term),k=termKind(p.term);
+  const box=$('#pl');
+  box.innerHTML=`<div class="pick"><span>${ic('bullhorn')}</span><div><div style="opacity:.8;font-size:12px">You are working on</div><b>${esc(label)}</b></div><span class="tag">${k[0]}</span></div>
+   <div class="bar-row"><select id="pc" style="width:auto;min-width:160px"><option value="">All classes</option>${(meta.classes||[]).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><select id="ps" style="width:auto"><option value="">All learners</option><option value="unpublished">Not published</option><option value="published">Published</option></select></div><div id="lst">${skeleton(3)}</div>`;
   const load=async()=>{
-    const p=periods[+$('#pp').value];if(!p)return;$('#pl').innerHTML=skeleton(3);
+    $('#lst').innerHTML=skeleton(3);
     try{
       const r=await api({action:'records_list',academic_year:p.academic_year,term:p.term,class_id:$('#pc').value||undefined,status:$('#ps').value||undefined});
       const by={};r.rows.forEach(x=>(by[x.class_name||'No class']=by[x.class_name||'No class']||[]).push(x));
-      if(!r.rows.length)return $('#pl').innerHTML=emptyBox('inbox','No learners match.');
-      $('#pl').innerHTML=`<div class="bar-row" style="position:sticky;top:58px;z-index:5;background:var(--bg);padding:8px 0"><button class="btn ok" id="pb">${ic('bullhorn')} Publish checked</button><button class="btn alt" id="ub">${ic('eye-slash')} Unpublish checked</button><button class="btn ghost" id="ckU">Check all not published</button><span class="mute" id="cnt"></span></div>`+Object.keys(by).map(cn=>{const rows=by[cn],np=rows.filter(x=>x.state!=='published'&&x.result_id).length;return `<details class="card" ${Object.keys(by).length<4?'open':''}><summary style="cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>${esc(cn)}</b><span class="mute">${rows.length} learners</span>${np?`<span class="tag warn">${np} not published</span>`:'<span class="tag ok">All published</span>'}<label class="chk" style="margin-left:auto" onclick="event.stopPropagation()"><input type="checkbox" data-all="${esc(cn)}"> all</label></summary><div class="tw" style="margin-top:12px;box-shadow:none"><table><tbody>${rows.map(x=>`<tr><td style="width:36px">${x.result_id?`<input type="checkbox" class="ck" data-cl="${esc(cn)}" data-pub="${x.state==='published'?1:0}" value="${x.result_id}">`:''}</td><td><div class="who"><span class="av">${esc(initials(x.name))}</span><div><b>${esc(x.name)}</b></div></div></td><td><span class="tag ${x.state==='published'?'ok':x.state==='not_synced'?'':'warn'}">${x.state==='published'?'Published':x.state==='not_synced'?'No marks':'Not published'}</span>${x.changed_since_published?' <span class="tag bad">changed</span>':''}</td><td class="num">${x.result_id?`<button class="btn alt sm" data-v="${x.result_id}">${ic('eye')} Preview</button> <button class="btn ghost sm" data-h="${x.result_id}" data-n="${esc(x.name)}">${ic('clock-rotate-left')}</button>`:''}</td></tr>`).join('')}</tbody></table></div></details>`}).join('');
+      if(!r.rows.length)return $('#lst').innerHTML=emptyBox('inbox','No learners match.');
+      $('#lst').innerHTML=`<div class="bar-row" style="position:sticky;top:${/* below the period banner */''}130px;z-index:5;background:var(--bg);padding:8px 0"><button class="btn ok" id="pb">${ic('bullhorn')} Publish checked</button><button class="btn alt" id="ub">${ic('eye-slash')} Unpublish checked</button><button class="btn ghost" id="ckU">Check all not published</button><span class="mute" id="cnt"></span></div>`+Object.keys(by).map(cn=>{const rows=by[cn],np=rows.filter(x=>x.state!=='published'&&x.result_id).length;return `<details class="card" ${Object.keys(by).length<4?'open':''}><summary style="cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>${esc(cn)}</b><span class="mute">${rows.length} learners</span>${np?`<span class="tag warn">${np} not published</span>`:'<span class="tag ok">All published</span>'}<label class="chk" style="margin-left:auto" onclick="event.stopPropagation()"><input type="checkbox" data-all="${esc(cn)}"> all</label></summary><div class="tw" style="margin-top:12px;box-shadow:none"><table><tbody>${rows.map(x=>`<tr><td style="width:36px">${x.result_id?`<input type="checkbox" class="ck" data-cl="${esc(cn)}" data-pub="${x.state==='published'?1:0}" value="${x.result_id}">`:''}</td><td><div class="who"><span class="av">${esc(initials(x.name))}</span><div><b>${esc(x.name)}</b></div></div></td><td><span class="tag ${x.state==='published'?'ok':x.state==='not_synced'?'':'warn'}">${x.state==='published'?'Published':x.state==='not_synced'?'No marks':'Not published'}</span>${x.changed_since_published?' <span class="tag bad">changed</span>':''}</td><td class="num">${x.result_id?`<button class="btn alt sm" data-v="${x.result_id}">${ic('eye')} Preview</button> <button class="btn ghost sm" data-h="${x.result_id}" data-n="${esc(x.name)}">${ic('clock-rotate-left')}</button>`:''}</td></tr>`).join('')}</tbody></table></div></details>`}).join('');
       const upd=()=>{$('#cnt').textContent=$$('.ck:checked').length+' checked'};
-      $$('.ck').forEach(k=>k.onchange=upd);upd();
-      $$('[data-all]').forEach(c=>c.onchange=()=>{$$('.ck[data-cl="'+c.dataset.all+'"]').forEach(k=>k.checked=c.checked);upd()});
-      $('#ckU').onclick=()=>{$$('.ck').forEach(k=>k.checked=k.dataset.pub==='0');upd()};
+      $$('.ck').forEach(c=>c.onchange=upd);upd();
+      $$('[data-all]').forEach(c=>c.onchange=()=>{$$('.ck[data-cl="'+c.dataset.all+'"]').forEach(x=>x.checked=c.checked);upd()});
+      $('#ckU').onclick=()=>{$$('.ck').forEach(x=>x.checked=x.dataset.pub==='0');upd()};
       $$('[data-v]').forEach(b=>b.onclick=()=>showLearner(+b.dataset.v));
-      $$('[data-h]').forEach(b=>b.onclick=async()=>{try{const h=await api({action:'publication_history',result_id:+b.dataset.h});modal(`<div class="mh"><h3>${esc(b.dataset.n)}</h3><span class="sp"></span><button class="btn alt sm" id="cm">${ic('xmark')}</button></div><div class="mute" style="margin-bottom:6px">Publication history</div><ul class="feed">${h.events.map(e=>`<li><span class="ic t-${e.action==='unpublished'?'warn':'ok'}">${ic(e.action==='unpublished'?'eye-slash':'bullhorn')}</span><div class="tx"><b>${esc(human(e.action))}</b><div class="mute" style="font-size:13px">${esc(e.admin_email||'')}</div></div><span class="tm">${when(e.created_at)}</span></li>`).join('')||'<li class="mute">No events yet.</li>'}</ul>`);$('#cm').onclick=closeModal}catch(x){oops(x.message)}});
+      $$('[data-h]').forEach(b=>b.onclick=async()=>{try{const h=await api({action:'publication_history',result_id:+b.dataset.h});modal(`<div class="mh"><h3>${esc(b.dataset.n)}</h3><span class="sp"></span><button class="btn alt sm" id="cm">${ic('xmark')}</button></div><div class="mute" style="margin-bottom:6px">${esc(label)} · publication history</div><ul class="feed">${h.events.map(e=>`<li><span class="ic t-${e.action==='unpublished'?'warn':'ok'}">${ic(e.action==='unpublished'?'eye-slash':'bullhorn')}</span><div class="tx"><b>${esc(human(e.action))}</b><div class="mute" style="font-size:13px">${esc(e.admin_email||'')}</div></div><span class="tm">${when(e.created_at)}</span></li>`).join('')||'<li class="mute">No events yet.</li>'}</ul>`);$('#cm').onclick=closeModal}catch(x){oops(x.message)}});
       const act=async pub=>{
-        const ids=$$('.ck:checked').map(k=>+k.value);if(!ids.length)return toast('Check at least one learner','info');
-        if(!await confirmBox({title:(pub?'Publish ':'Unpublish ')+ids.length+' report'+(ids.length==1?'':'s')+'?',text:pub?'Parents will see these reports straight away.':'Parents will no longer see these reports.',confirm:pub?'Publish':'Unpublish',danger:!pub,icon:pub?'bullhorn':'eye-slash'}))return;
-        try{const x=await api({action:'publish',ids,publish:pub});ok(x.changed+' report'+(x.changed==1?'':'s')+(pub?' published':' unpublished'));load()}catch(e){oops(e.message)}
+        const ids=$$('.ck:checked').map(x=>+x.value);if(!ids.length)return toast('Check at least one learner','info');
+        if(!await confirmBox({title:(pub?'Publish ':'Unpublish ')+ids.length+' report'+(ids.length==1?'':'s')+'?',text:`Period: ${label} (${k[0].toLowerCase()}). ${pub?'Parents will see these reports straight away.':'Parents will no longer see these reports.'}`,confirm:pub?'Publish':'Unpublish',danger:!pub,icon:pub?'bullhorn':'eye-slash'}))return;
+        try{const x=await api({action:'publish',ids,publish:pub});ok(x.changed+' report'+(x.changed==1?'':'s')+(pub?' published':' unpublished')+' · '+label);vPub()}catch(e){oops(e.message)}
       };
       $('#pb').onclick=()=>act(true);$('#ub').onclick=()=>act(false);
     }catch(x){fail(x)}
   };
-  window.onReportChanged=load;
-  $('#pgo').onclick=load;
+  window.onReportChanged=()=>vPub();
+  $('#pc').onchange=load;$('#ps').onchange=load;load();
 }
 boot('publishing',vPub,true);
 </script>
