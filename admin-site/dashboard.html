@@ -5,27 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Dashboard · ELF Admin</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="admin.css">
 </head>
 <body>
-<div id="app" style="display:block">
-  <aside id="nav"></aside>
-  <main id="view"><div class="mute">Loading…</div></main>
-</div>
-<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
-<div class="toast" id="toast"></div>
-<div id="printpin" style="display:none"></div>
 <script src="admin.js"></script>
 <script>
+const orderT=t=>({mid1:0,'1':1,mid2:2,'2':3,mid3:4,'3':5,annual:6})[t]??9;
 async function vDash(){
-  V('<h2>Dashboard</h2><div class="mute">Loading…</div>');
-  try{
-    const d=await api({action:'dashboard'}),c=d.counts,s=d.settings||{};
-    const st=[['Students',c.students],['Active',c.active],['Published reports',c.published_reports],['Draft reports',c.draft_reports],['PIN protected',c.pin_protected],['QR locked',c.locked],['Records hidden',c.records_hidden],['Scans today',c.scans_today],['Failed PINs (24h)',c.failed_pins_24h],['Pending requests',c.pending_change_requests]];
-    V('<h2>Dashboard</h2>'+(s.global_pause?'<div class="card"><span class="tag bad">Portal is paused</span> Parents see the pause message.</div>':'')+(s.hide_all_results?'<div class="card"><span class="tag warn">All results hidden</span></div>':'')+
-     '<div class="grid">'+st.map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('')+'</div>'+
-     '<h2 style="font-size:16px">Recent syncs</h2><div class="tw"><table><tr><th>Type</th><th>Year</th><th>Term</th><th>When</th></tr>'+(d.recent_syncs||[]).map(r=>`<tr><td>${esc(r.sync_type)}</td><td>${esc(r.academic_year)}</td><td>${esc(r.term)}</td><td>${fdt(r.created_at)}</td></tr>`).join('')+'</table></div>');
-  }catch(x){fail(x)}
+  V(pageHead('Dashboard','Loading your school overview…')+skeleton(6));
+  const [d,ov,lg]=await Promise.all([api({action:'dashboard'}),insight({action:'overview'}),api({action:'logs',kind:'admin',limit:8})]);
+  await lookupNames(lg.rows.map(r=>r.target));
+  const c=d.counts,s=d.settings||{};
+  const hr=new Date().getHours(),greet=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
+  const periods=ov.periods.slice().sort((a,b)=>b.academic_year.localeCompare(a.academic_year)||orderT(b.term)-orderT(a.term)).slice(0,6);
+  const changed=ov.periods.reduce((n,p)=>n+p.changed,0);
+  const kpi=(href,icon,tone,val,label)=>`<a class="kpi" href="${href}"><span class="ic t-${tone}">${ic(icon)}</span><div><b>${val}</b><span>${label}</span></div></a>`;
+  const attn=[
+    [c.pending_change_requests,'inbox','warn',`${c.pending_change_requests} parent request${c.pending_change_requests==1?'':'s'} waiting for review`,'requests.html'],
+    [c.students-c.pin_protected,'key','warn',`${c.students-c.pin_protected} learners have no PIN yet`,'pinsheet.html'],
+    [changed,'rotate','bad',`${changed} report${changed==1?'':'s'} changed after being published`,'publishing.html'],
+    [c.failed_pins_24h,'shield-halved','bad',`${c.failed_pins_24h} wrong PIN attempts in the last 24 hours`,'logs.html'],
+    [c.locked,'lock','info',`${c.locked} QR codes are locked`,'students.html'],
+    [c.records_hidden,'eye-slash','info',`${c.records_hidden} learners have records hidden`,'students.html']
+  ].filter(a=>a[0]>0);
+  V(pageHead(`${greet}, ${esc(me.label.split(' ')[0])}`,new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))
+   +(s.global_pause?`<div class="alert bad">${ic('pause')} The portal is paused. Parents see the pause message. <a class="btn alt sm" style="margin-left:auto" href="controls.html">Open controls</a></div>`:'')
+   +(s.hide_all_results?`<div class="alert warn">${ic('eye-slash')} All results are hidden from parents.</div>`:'')
+   +`<div class="grid g6" style="margin-bottom:16px">`
+   +kpi('students.html','user-graduate','brand',c.active,`Active learners <small>of ${c.students}</small>`)
+   +kpi('requests.html','inbox',c.pending_change_requests?'warn':'ok',c.pending_change_requests,'Requests to review')
+   +kpi('publishing.html','bullhorn','ok',c.published_reports,'Reports published')
+   +kpi('marks.html','hourglass-half','warn',c.draft_reports,'Waiting to be published')
+   +kpi('pinsheet.html','key','brand',c.pin_protected,'Learners with a PIN')
+   +kpi('logs.html','qrcode','brand',c.scans_today,'QR scans today')
+   +`</div><div class="grid g2"><div>
+   <div class="card"><h2>${ic('chart-column')} Marks readiness <span class="sp"></span><a class="btn alt sm" href="marks.html">All periods</a></h2>
+   ${periods.map(p=>{const pp=pct(p.published,p.total),up=100-pp;return `<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>${esc(periodName(p.academic_year,p.term))}</b><span class="tag ${p.unpublished?'warn':'ok'}">${p.unpublished?p.unpublished+' to publish':'All published'}</span>${p.changed?`<span class="tag bad">${p.changed} changed</span>`:''}<span class="sp" style="flex:1"></span><a class="btn alt sm" href="marks.html?y=${encodeURIComponent(p.academic_year)}&t=${encodeURIComponent(p.term)}">Review</a></div><div class="bar" style="margin-top:9px"><i class="p" style="width:${pp}%"></i><i class="u" style="width:${up}%"></i></div><div class="sm-stats"><span><span class="dot p"></span>${p.published} published</span><span><span class="dot u"></span>${p.unpublished} not published</span><span class="mute">${p.total} learners synced · ${ago(p.last_synced)}</span></div></div>`}).join('')||emptyBox('chart-column','No marks have been synced yet.')}</div>
+   <div class="card"><h2>${ic('clock-rotate-left')} Recent activity <span class="sp"></span><a class="btn alt sm" href="logs.html">Full log</a></h2><ul class="feed">${lg.rows.map(r=>{const a=ACTIONS[r.action]||['circle-info','info',human(r.action)];const tg=/^STU-/i.test(r.target||'')?nameOf(r.target):/^\d+$/.test(r.target||'')?'request #'+r.target:'';return `<li><span class="ic t-${a[1]=='info'?'brand':a[1]}">${ic(a[0])}</span><div class="tx"><b>${esc(r.admin_email||'System')}</b> · ${esc(a[2])}${tg?` · ${esc(tg)}`:''}<div class="mute" style="font-size:13px">${esc(detailText(r.action,r.details))}</div></div><span class="tm">${ago(r.created_at)}</span></li>`}).join('')||emptyBox('clock','Nothing yet.')}</ul></div>
+   </div><div>
+   <div class="card"><h2>${ic('bell')} Needs your attention</h2>${attn.length?`<ul class="feed">${attn.map(a=>`<li><span class="ic t-${a[2]=='info'?'brand':a[2]}">${ic(a[1])}</span><div class="tx">${esc(a[3])}</div><a class="btn alt sm" href="${a[4]}">${ic('arrow-right')}</a></li>`).join('')}</ul>`:emptyBox('circle-check','Everything is up to date.')}</div>
+   <div class="card"><h2>${ic('rotate')} Latest syncs</h2><ul class="feed">${(d.recent_syncs||[]).map(x=>`<li><span class="ic t-ok">${ic('cloud-arrow-up')}</span><div class="tx"><b>${esc(SYNCS[x.sync_type]||human(x.sync_type))}</b><div class="mute" style="font-size:13px">${esc(x.academic_year?periodName(x.academic_year,x.term):'')}</div></div><span class="tm">${ago(x.created_at)}</span></li>`).join('')||emptyBox('cloud','No sync yet.')}</ul></div>
+   </div></div>`);
 }
 boot('dashboard',vDash,false);
 </script>

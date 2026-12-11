@@ -5,27 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Not synced · ELF Admin</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="admin.css">
 </head>
 <body>
-<div id="app" style="display:block">
-  <aside id="nav"></aside>
-  <main id="view"><div class="mute">Loading…</div></main>
-</div>
-<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
-<div class="toast" id="toast"></div>
-<div id="printpin" style="display:none"></div>
 <script src="admin.js"></script>
 <script>
 async function vNs(){
   const periods=[...(meta.periods||[])];
-  V(`<h2>Not synced</h2><p class="mute">Learners who have no results on the portal for the chosen period. They are not yet sent by the school system, or have no marks.</p><div class="row" style="margin-bottom:12px"><select id="pp" style="width:auto">${periods.map((p,i)=>`<option value="${i}">${esc(p.academic_year)} · Term ${esc(p.term)}</option>`).join('')}</select><select id="pc" style="width:auto"><option value="">All classes</option>${(meta.classes||[]).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><button class="btn" id="go">Show</button></div><div id="pl" class="mute">Choose a period and press Show.</div>`);
+  V(pageHead('Not synced','Active learners with no results on the portal for a period. Their marks are missing or not yet sent from the school system.')
+   +`<div class="bar-row"><select id="pp" style="width:auto;min-width:220px">${periods.map((p,i)=>`<option value="${i}">${esc(periodName(p.academic_year,p.term))}</option>`).join('')}</select><select id="pc" style="width:auto;min-width:170px"><option value="">All classes</option>${(meta.classes||[]).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><button class="btn" id="go">${ic('magnifying-glass')} Show</button></div><div id="pl">${emptyBox('link-slash','Choose a period and press Show.')}</div>`);
   $('#go').onclick=async()=>{
-    const p=periods[+$('#pp').value];if(!p)return;$('#pl').textContent='Loading…';
+    const p=periods[+$('#pp').value];if(!p)return;$('#pl').innerHTML=skeleton(3);
     try{
       const r=await api({action:'records_list',academic_year:p.academic_year,term:p.term,class_id:$('#pc').value||undefined,status:'not_synced'});
       const act=r.rows.filter(x=>x.student_status==='Active');
-      $('#pl').innerHTML=`<div class="card"><b>${act.length}</b> active learner(s) without results${r.rows.length!==act.length?` <span class="mute">(${r.rows.length-act.length} not active are hidden below)</span>`:''}</div>`+(act.length?`<div class="tw"><table><tr><th>Name</th><th>Code</th><th>Class</th></tr>${act.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.student_code)}</td><td>${esc(x.class_name)}</td></tr>`).join('')}</table></div>`:'<div class="card mute">Everyone has results.</div>');
+      $('#pl').innerHTML=`<div class="alert ${act.length?'warn':'info'}">${ic(act.length?'triangle-exclamation':'circle-check')} ${act.length?`${act.length} active learner${act.length==1?'':'s'} without results for ${esc(periodName(p.academic_year,p.term))}`:'Every active learner has results for this period.'}</div>`+(act.length?`<div class="tw"><table><thead><tr><th>Learner</th><th>Class</th></tr></thead><tbody>${act.map(x=>`<tr><td><div class="who"><span class="av">${esc(initials(x.name))}</span><div><b>${esc(x.name)}</b></div></div></td><td>${esc(x.class_name)}</td></tr>`).join('')}</tbody></table></div>`:'');
     }catch(x){fail(x)}
   };
 }

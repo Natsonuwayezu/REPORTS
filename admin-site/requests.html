@@ -5,34 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Change requests · ELF Admin</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="admin.css">
 </head>
 <body>
-<div id="app" style="display:block">
-  <aside id="nav"></aside>
-  <main id="view"><div class="mute">Loading…</div></main>
-</div>
-<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
-<div class="toast" id="toast"></div>
-<div id="printpin" style="display:none"></div>
 <script src="admin.js"></script>
 <script>
-const FIELD={student_name:'Student name',date_of_birth:'Date of birth',birthplace:'Birthplace',nationality:'Nationality',guardian_name:'Guardian name',guardian_phone:'Guardian phone',guardian_email:'Guardian email',guardian_national_id:'Guardian national ID',address:'Address',medical_insurance:'Medical insurance',other:'Other'};
-let reqFilter='pending';
+let reqFilter='pending',_reqAll=[];
 async function vReq(){
-  V(`<h2>Change requests</h2><div class="row" style="margin-bottom:12px">${['pending','approved','rejected','applied'].map(s=>`<button class="btn sm ${s===reqFilter?'':'alt'}" data-s="${s}">${s[0].toUpperCase()+s.slice(1)}</button>`).join('')}</div><div id="rl" class="mute">Loading…</div>`);
-  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{reqFilter=b.dataset.s;vReq()});
-  try{
-    const r=await api({action:'requests_list',status:reqFilter==='applied'?'approved':reqFilter});
-    let rows=r.requests.filter(x=>reqFilter==='applied'?!!x.applied_at:reqFilter==='approved'?!x.applied_at:true);
-    $('#rl').innerHTML=rows.length?rows.map(x=>`<div class="card"><div class="row"><b class="grow">${esc(FIELD[x.field_name]||x.field_name||x.field)}</b><span class="tag">${esc(x.student_code)}</span><span class="mute">${fdt(x.created_at)}</span></div>
-      <div style="margin:8px 0">${x.current_value?`<span class="mute">Current:</span> ${esc(x.current_value)} &nbsp;→&nbsp; `:''}<span class="mute">Requested:</span> <b>${esc(x.requested_value)}</b></div>${x.note||x.parent_note?`<div class="mute">Parent note: ${esc(x.note||x.parent_note)}</div>`:''}
-      ${x.review_note?`<div class="mute">Your note: ${esc(x.review_note)}</div>`:''}
-      <div class="row" style="margin-top:10px">${x.status==='pending'?`<input class="grow" placeholder="Message to the parent (optional)" id="n${x.id}"><button class="btn ok sm" data-a="approved" data-id="${x.id}">Approve</button><button class="btn bad sm" data-a="rejected" data-id="${x.id}">Reject</button>`:
-      `<span class="tag ${x.status==='approved'?'ok':'bad'}">${esc(x.status)}</span>${x.applied_at?`<span class="tag ok">Applied to school record ${fdt(x.applied_at)}</span>`:x.status==='approved'?`<button class="btn sm" data-apply="${x.id}">Apply to school record</button>`:''}`}</div></div>`).join(''):'<div class="card mute">Nothing here.</div>';
-    document.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await api({action:'request_review',id:+b.dataset.id,status:b.dataset.a,note:($('#n'+b.dataset.id)||{}).value||''});toast('Saved');vReq()}catch(x){toast(x.message);b.disabled=false}});
-    document.querySelectorAll('[data-apply]').forEach(b=>b.onclick=async()=>{if(!confirm('Write this change into the school record now?'))return;b.disabled=true;try{await call('portal-admin-apply',{action:'request_apply',id:+b.dataset.apply});toast('Applied to the school record');vReq()}catch(x){toast(x.message);b.disabled=false}});
-  }catch(x){fail(x)}
+  V(pageHead('Change requests','Corrections that parents asked for. Approve, reject, then apply approved changes to the school record.')+skeleton(2));
+  const r=await api({action:'requests_list'});_reqAll=r.requests||[];
+  await lookupNames(_reqAll.map(x=>x.student_code));draw();
+}
+const reqState=x=>x.status==='pending'?'pending':x.status==='rejected'?'rejected':x.applied_at?'applied':'approved';
+function draw(){
+  const cnt=k=>_reqAll.filter(x=>reqState(x)===k).length;
+  const tabs=[['pending','Waiting'],['approved','Approved'],['applied','Applied'],['rejected','Rejected']];
+  const rows=_reqAll.filter(x=>reqState(x)===reqFilter);
+  V(pageHead('Change requests','Corrections that parents asked for. Approve, reject, then apply approved changes to the school record.')
+   +`<div class="bar-row"><div class="seg">${tabs.map(t=>`<button class="${t[0]===reqFilter?'on':''}" data-s="${t[0]}">${t[1]}<span class="n">${cnt(t[0])}</span></button>`).join('')}</div></div>`
+   +(rows.length?`<div class="grid">${rows.map(x=>{const st=reqState(x);return `<div class="card rq" style="margin:0"><div class="hd">${whoCell(x.student_code)}<span class="sp"></span><span class="tag ${st==='pending'?'warn':st==='rejected'?'bad':st==='applied'?'ok':'info'}">${st==='pending'?'Waiting for review':st==='approved'?'Approved, not applied':st==='applied'?'Applied to school record':'Rejected'}</span></div>
+     <div><span class="mute">Asked to change</span> <b>${esc(fieldName(x.field))}</b> <span class="mute">· ${when(x.created_at)}</span></div>
+     <div class="chg">${x.current_value?`<span class="old">${esc(x.current_value)}</span>${ic('arrow-right','mute')}`:''}<span class="new">${esc(x.requested_value)}</span></div>
+     ${x.parent_note?`<div class="mute">${ic('comment')} Parent's note: ${esc(x.parent_note)}</div>`:''}
+     ${x.review_note?`<div class="mute">${ic('reply')} Your message: ${esc(x.review_note)}</div>`:''}
+     ${x.applied_at?`<div class="mute">${ic('check-double')} Applied ${when(x.applied_at)} by ${esc(x.applied_by||'')}</div>`:''}
+     <div class="bar-row" style="margin:0">${st==='pending'?`<input class="grow" id="n${x.id}" placeholder="Message to the parent (optional)"><button class="btn ok" data-a="approved" data-id="${x.id}">${ic('check')} Approve</button><button class="btn bad" data-a="rejected" data-id="${x.id}">${ic('xmark')} Reject</button>`:st==='approved'?`<button class="btn" data-apply="${x.id}">${ic('database')} Apply to school record</button>`:''}</div></div>`}).join('')}</div>`:emptyBox('inbox','Nothing here.')));
+  $$('[data-s]').forEach(b=>b.onclick=()=>{reqFilter=b.dataset.s;draw()});
+  $$('[data-a]').forEach(b=>b.onclick=async()=>{
+    const id=+b.dataset.id,a=b.dataset.a;
+    if(a==='rejected'&&!await confirmBox({title:'Reject this request?',text:'The parent will see it as not approved with your message.',confirm:'Reject',danger:true,icon:'xmark'}))return;
+    b.disabled=true;try{await api({action:'request_review',id,status:a,note:($('#n'+id)||{}).value||''});ok(a==='approved'?'Request approved. You can now apply it to the school record.':'Request rejected');vReq()}catch(x){oops(x.message);b.disabled=false}
+  });
+  $$('[data-apply]').forEach(b=>b.onclick=async()=>{
+    const x=_reqAll.find(r=>r.id==b.dataset.apply);
+    if(!await confirmBox({title:'Write this change to the school record?',text:`${nameOf(x.student_code)}: ${fieldName(x.field)} will become "${x.requested_value}". The school system will show it at once.`,confirm:'Apply change',icon:'database'}))return;
+    b.disabled=true;try{await call('portal-admin-apply',{action:'request_apply',id:x.id});ok('Applied to the school record');vReq()}catch(e){oops(e.message);b.disabled=false}
+  });
 }
 boot('requests',vReq,false);
 </script>

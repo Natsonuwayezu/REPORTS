@@ -5,19 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Sign in · ELF Admin</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="admin.css">
 </head>
 <body>
 <div class="login" id="login">
   <div class="box">
+    <div class="logo"><i class="fa-solid fa-graduation-cap"></i></div>
     <h1>ELF Admin</h1>
     <p class="mute" id="lmsg">Sign in with your school system admin password.</p>
-    <form id="lform" autocomplete="off"><input type="password" id="pw" placeholder="Password" autocomplete="current-password" required><div class="err" id="lerr"></div><button class="btn" style="width:100%" id="lbtn">Sign in</button></form>
+    <form id="lform" autocomplete="off"><input type="password" id="pw" placeholder="Admin password" autocomplete="current-password" required><div class="err" id="lerr"></div><button class="btn" style="width:100%" id="lbtn">Sign in</button></form>
     <div id="pk" style="display:none"><div class="err" id="perr"></div><button class="btn" style="width:100%" id="pbtn"></button></div>
   </div>
 </div>
 <div class="modal" id="modal"><div class="box" id="mbox"></div></div>
-<div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@10.0.0/dist/bundle/index.umd.min.js"></script>
 <script src="admin.js"></script>
 <script>
@@ -35,7 +36,7 @@ function passkeyStep(kind){
   $('#lform').style.display='none';$('#pk').style.display='block';$('#perr').textContent='';
   const reg=kind==='passkey_register';
   $('#lmsg').textContent=reg?'First time on this account: set up fingerprint or face so only you can open the super admin dashboard.':'Confirm it is you with fingerprint or face.';
-  $('#pbtn').textContent=reg?'Set up fingerprint or face':'Confirm with fingerprint or face';
+  $('#pbtn').innerHTML=reg?'<i class="fa-solid fa-fingerprint"></i> Set up fingerprint or face':'<i class="fa-solid fa-fingerprint"></i> Confirm with fingerprint or face';
   $('#pbtn').onclick=async()=>{
     $('#perr').textContent='';$('#pbtn').disabled=true;
     try{
@@ -43,7 +44,7 @@ function passkeyStep(kind){
       if(reg){const o=await auth({action:'passkey_register_begin'});const resp=await SimpleWebAuthnBrowser.startRegistration(o.options);await auth({action:'passkey_register_finish',response:resp})}
       else{const o=await auth({action:'passkey_auth_begin'});const resp=await SimpleWebAuthnBrowser.startAuthentication(o.options);await auth({action:'passkey_auth_finish',response:resp})}
       location.href='dashboard.html';
-    }catch(x){$('#perr').textContent=x.name==='NotAllowedError'?'The check was cancelled or timed out. Try again.':x.message}
+    }catch(x){if(x.code==='no_passkey'){passkeyStep('passkey_register');return}$('#perr').textContent=x.name==='NotAllowedError'?'The check was cancelled or timed out. Try again.':x.message}
     $('#pbtn').disabled=false;
   };
   if(!reg)$('#pbtn').click();
